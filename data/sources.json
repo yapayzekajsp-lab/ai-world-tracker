@@ -1,0 +1,56 @@
+[
+  {
+    "id": "openai",
+    "name": "OpenAI News",
+    "url": "https://openai.com/news/rss.xml",
+    "category": "Models & research"
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic News",
+    "url": "https://www.anthropic.com/news/rss.xml",
+    "category": "Models & research"
+  },
+  {
+    "id": "google_ai",
+    "name": "Google AI Blog",
+    "url": "https://blog.google/technology/ai/rss/",
+    "category": "Models & research"
+  },
+  {
+    "id": "deepmind",
+    "name": "Google DeepMind",
+    "url": "https://deepmind.google/blog/rss.xml",
+    "category": "Models & research"
+  },
+  {
+    "id": "microsoft_research",
+    "name": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/feed/",
+    "category": "Research & enterprise"
+  },
+  {
+    "id": "nvidia",
+    "name": "NVIDIA Blog",
+    "url": "https://blogs.nvidia.com/feed/",
+    "category": "Industry & infrastructure"
+  },
+  {
+    "id": "huggingface",
+    "name": "Hugging Face Blog",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "category": "Open source & tools"
+  },
+  {
+    "id": "arxiv_ai",
+    "name": "arXiv cs.AI",
+    "url": "https://export.arxiv.org/rss/cs.AI",
+    "category": "Research papers"
+  },
+  {
+    "id": "arxiv_ml",
+    "name": "arXiv cs.LG",
+    "url": "https://export.arxiv.org/rss/cs.LG",
+    "category": "Research papers"
+  }
+]

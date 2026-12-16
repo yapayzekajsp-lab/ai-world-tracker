@@ -1,0 +1,425 @@
+{
+  "occupations": [
+    {
+      "id": "software_developer",
+      "name": "Software developer",
+      "sector": "Technology",
+      "keywords": [
+        "software",
+        "coding",
+        "code generation",
+        "developer",
+        "programming",
+        "debugging",
+        "agentic coding"
+      ]
+    },
+    {
+      "id": "customer_support",
+      "name": "Customer support agent",
+      "sector": "Services",
+      "keywords": [
+        "customer support",
+        "customer service",
+        "call center",
+        "chatbot",
+        "support agent"
+      ]
+    },
+    {
+      "id": "graphic_designer",
+      "name": "Graphic designer",
+      "sector": "Creative",
+      "keywords": [
+        "graphic design",
+        "image generation",
+        "visual design",
+        "creative assets"
+      ]
+    },
+    {
+      "id": "accountant",
+      "name": "Accountant",
+      "sector": "Finance",
+      "keywords": [
+        "accounting",
+        "bookkeeping",
+        "invoice",
+        "financial reporting",
+        "tax preparation"
+      ]
+    },
+    {
+      "id": "marketing_specialist",
+      "name": "Marketing specialist",
+      "sector": "Marketing",
+      "keywords": [
+        "marketing",
+        "advertising",
+        "campaign",
+        "content creation",
+        "personalization",
+        "seo"
+      ]
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "sector": "Education",
+      "keywords": [
+        "teacher",
+        "education",
+        "tutoring",
+        "lesson plan",
+        "classroom"
+      ]
+    },
+    {
+      "id": "lawyer",
+      "name": "Lawyer",
+      "sector": "Legal",
+      "keywords": [
+        "legal",
+        "law firm",
+        "contract review",
+        "litigation",
+        "compliance"
+      ]
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse",
+      "sector": "Healthcare",
+      "keywords": [
+        "nurse",
+        "nursing",
+        "clinical documentation",
+        "patient care",
+        "hospital workflow"
+      ]
+    },
+    {
+      "id": "data_analyst",
+      "name": "Data analyst",
+      "sector": "Technology",
+      "keywords": [
+        "data analyst",
+        "analytics",
+        "business intelligence",
+        "dashboard",
+        "data analysis"
+      ]
+    },
+    {
+      "id": "sales_representative",
+      "name": "Sales representative",
+      "sector": "Commerce",
+      "keywords": [
+        "sales",
+        "crm",
+        "lead generation",
+        "customer relationship"
+      ]
+    },
+    {
+      "id": "translator",
+      "name": "Translator",
+      "sector": "Media",
+      "keywords": [
+        "translation",
+        "translator",
+        "localization",
+        "multilingual",
+        "language model"
+      ]
+    },
+    {
+      "id": "industrial_worker",
+      "name": "Industrial production worker",
+      "sector": "Manufacturing",
+      "keywords": [
+        "manufacturing",
+        "factory",
+        "industrial robot",
+        "quality inspection",
+        "production line"
+      ]
+    },
+    {
+      "id": "research_scientist",
+      "name": "Research scientist",
+      "sector": "Research",
+      "keywords": [
+        "scientific research",
+        "researcher",
+        "drug discovery",
+        "scientist",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "hr_specialist",
+      "name": "HR specialist",
+      "sector": "Business services",
+      "keywords": [
+        "human resources",
+        "recruitment",
+        "hiring",
+        "resume screening",
+        "talent acquisition"
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "id": "technology",
+      "name": "Technology",
+      "keywords": [
+        "software",
+        "cloud",
+        "developer",
+        "coding",
+        "cybersecurity",
+        "data center",
+        "chip",
+        "semiconductor"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "keywords": [
+        "bank",
+        "finance",
+        "financial",
+        "payment",
+        "insurance",
+        "accounting",
+        "trading"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare",
+      "keywords": [
+        "health",
+        "medical",
+        "hospital",
+        "clinical",
+        "patient",
+        "drug discovery",
+        "pharma"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "keywords": [
+        "education",
+        "school",
+        "university",
+        "teacher",
+        "student",
+        "learning",
+        "tutoring"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": "Manufacturing",
+      "keywords": [
+        "manufacturing",
+        "factory",
+        "industrial",
+        "robotics",
+        "supply chain",
+        "quality inspection"
+      ]
+    },
+    {
+      "id": "retail",
+      "name": "Retail & commerce",
+      "keywords": [
+        "retail",
+        "ecommerce",
+        "e-commerce",
+        "shopping",
+        "consumer",
+        "sales",
+        "customer service"
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "Transport & logistics",
+      "keywords": [
+        "transport",
+        "logistics",
+        "shipping",
+        "fleet",
+        "autonomous vehicle",
+        "warehouse"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media & marketing",
+      "keywords": [
+        "media",
+        "marketing",
+        "advertising",
+        "publishing",
+        "content",
+        "translation",
+        "design"
+      ]
+    },
+    {
+      "id": "legal",
+      "name": "Legal services",
+      "keywords": [
+        "legal",
+        "law",
+        "lawyer",
+        "contract",
+        "compliance",
+        "regulation"
+      ]
+    },
+    {
+      "id": "public_sector",
+      "name": "Public sector",
+      "keywords": [
+        "government",
+        "public sector",
+        "municipal",
+        "public service"
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "keywords": [
+        "energy",
+        "power grid",
+        "electricity",
+        "oil",
+        "gas",
+        "renewable"
+      ]
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture",
+      "keywords": [
+        "agriculture",
+        "farming",
+        "crop",
+        "livestock",
+        "precision agriculture"
+      ]
+    }
+  ],
+  "countries": [
+    {
+      "name": "United States",
+      "aliases": [
+        "US",
+        "U.S.",
+        "USA",
+        "American"
+      ]
+    },
+    {
+      "name": "United Kingdom",
+      "aliases": [
+        "UK",
+        "U.K.",
+        "Britain",
+        "British"
+      ]
+    },
+    {
+      "name": "Canada",
+      "aliases": [
+        "Canadian"
+      ]
+    },
+    {
+      "name": "Germany",
+      "aliases": [
+        "German"
+      ]
+    },
+    {
+      "name": "France",
+      "aliases": [
+        "French"
+      ]
+    },
+    {
+      "name": "Japan",
+      "aliases": [
+        "Japanese"
+      ]
+    },
+    {
+      "name": "South Korea",
+      "aliases": [
+        "Korea",
+        "South Korean"
+      ]
+    },
+    {
+      "name": "China",
+      "aliases": [
+        "Chinese"
+      ]
+    },
+    {
+      "name": "India",
+      "aliases": [
+        "Indian"
+      ]
+    },
+    {
+      "name": "Türkiye",
+      "aliases": [
+        "Turkey",
+        "Turkish"
+      ]
+    },
+    {
+      "name": "Brazil",
+      "aliases": [
+        "Brazilian"
+      ]
+    },
+    {
+      "name": "Australia",
+      "aliases": [
+        "Australian"
+      ]
+    },
+    {
+      "name": "Singapore",
+      "aliases": [
+        "Singaporean"
+      ]
+    },
+    {
+      "name": "United Arab Emirates",
+      "aliases": [
+        "UAE",
+        "Emirati"
+      ]
+    },
+    {
+      "name": "European Union",
+      "aliases": [
+        "EU",
+        "European Commission"
+      ]
+    }
+  ]
+}
