@@ -66,6 +66,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#
 .card p{font-size:13px;margin:8px 0 14px}
 .card a{color:var(--blue);font-size:13px;text-decoration:none;font-weight:600}.card a:hover{text-decoration:underline}
 @media(max-width:720px){.grid,.top-stats{grid-template-columns:1fr}}
+
+.newsletter{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#123345,#0d1d2f);border:1px solid #2b5367;border-radius:16px;padding:20px 22px;margin:28px 0 8px}
+.newsletter h3{margin:0 0 4px;font-size:18px;color:#edf5ff}
+.newsletter p{margin:0;font-size:13px;color:#b4c5d4;max-width:560px}
+.newsletter a.nl-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#3ec29d,#5ce2b9);color:#06131f;font-weight:800;font-size:13px;text-decoration:none;padding:11px 18px;border-radius:10px;white-space:nowrap;transition:transform .15s,opacity .15s}
+.newsletter a.nl-btn:hover{transform:translateY(-1px);opacity:.94}
 </style>
 </head>
 <body>
@@ -98,6 +104,14 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#
 </section>
 
 <section class="grid" id="cards"></section>
+<section class="newsletter" aria-label="Weekly newsletter">
+  <div>
+    <div class="eyebrow" style="margin:0 0 5px">FREE WEEKLY DIGEST</div>
+    <h3>AI World Tracker Weekly</h3>
+    <p>Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
+  </div>
+  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer">Subscribe free ↗</a>
+</section>
 <footer>AI WORLD TRACKER · Automated rule-based curation · Open the original source for full context.</footer>
 </main>
 <script>
