@@ -1,7 +1,177 @@
 {
-  "generated_at": "2026-12-16T20:54:35.442190+00:00",
-  "note": "Editorially approved topic mappings; keyword matches do not prove real-world impact.",
+  "generated_at": "2026-12-18T09:03:31.231363+00:00",
+  "note": "Includes rule-based strong (multi-word) topic matches; mentions do not prove workplace adoption or job displacement.",
   "impacts": [
+    {
+      "id": "b80c4c8522a82c5e1ee766054952aa445bbb852b0f3d9fe1b1a594ddcb1f2078",
+      "article_id": "2be71c957c06311959d7efa24697f7a04e64a6da37ea530ee406b4affceec528",
+      "title": "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
+      "url": "https://arxiv.org/abs/2612.27260",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "translator",
+          "name": "Translator",
+          "matched_terms": [
+            "language model"
+          ],
+          "match_strength": "strong",
+          "sector": "Media"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-18T09:03:32.808211+00:00"
+    },
+    {
+      "id": "3b0f7710c5ddb1c747d2e814cdf30309209170a930f3f9a5443c2e292702d9c0",
+      "article_id": "db4a0cb4e02e81f2220241646f7c9bd125691809f0af8e89a74cf53e7cde2de1",
+      "title": "Reliable Activation Steering under Sampling",
+      "url": "https://arxiv.org/abs/2612.27282",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "translator",
+          "name": "Translator",
+          "matched_terms": [
+            "language model"
+          ],
+          "match_strength": "strong",
+          "sector": "Media"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "education",
+          "name": "Education",
+          "matched_terms": [
+            "learning"
+          ],
+          "match_strength": "single-term"
+        }
+      ],
+      "countries": [],
+      "impact_type": "AI adoption signal",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-18T09:03:32.822920+00:00"
+    },
+    {
+      "id": "1ff5a8b99162c298beda076ec3b06582452ace13b44a824b906f1fbbf74ef45e",
+      "article_id": "f6e4b34b6bf3226be8e33afdcbdca053c039f57551aaf9172b288a36febf5263",
+      "title": "Model Compression and Inference Acceleration for Large Language Models: A Survey",
+      "url": "https://arxiv.org/abs/2612.27335",
+      "source": "arXiv cs.LG",
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "translator",
+          "name": "Translator",
+          "matched_terms": [
+            "language model"
+          ],
+          "match_strength": "strong",
+          "sector": "Media"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "AI adoption signal",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-18T09:03:33.033159+00:00"
+    },
+    {
+      "id": "e0d6622a94eb8192aa912bd5139fa4b44c3188595c48b27d20d56c7222969589",
+      "article_id": "5c9dcec20b1256f56ecac7b493b0d2788fe5ccbfe69eb7bba6767444e98ad921",
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "source": "Anthropic News",
+      "published_at": "2026-12-16T00:00:00+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "developer",
+            "software"
+          ],
+          "match_strength": "single-term",
+          "sector": "Technology"
+        },
+        {
+          "id": "industrial_worker",
+          "name": "Industrial production worker",
+          "matched_terms": [
+            "manufacturing",
+            "factory"
+          ],
+          "match_strength": "single-term",
+          "sector": "Manufacturing"
+        },
+        {
+          "id": "research_scientist",
+          "name": "Research scientist",
+          "matched_terms": [
+            "drug discovery",
+            "researcher"
+          ],
+          "match_strength": "strong",
+          "sector": "Research"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "semiconductor",
+            "data center",
+            "developer",
+            "software",
+            "cloud",
+            "chip"
+          ],
+          "match_strength": "strong"
+        },
+        {
+          "id": "healthcare",
+          "name": "Healthcare",
+          "matched_terms": [
+            "drug discovery"
+          ],
+          "match_strength": "strong"
+        },
+        {
+          "id": "manufacturing",
+          "name": "Manufacturing",
+          "matched_terms": [
+            "manufacturing",
+            "robotics",
+            "factory"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "transport",
+          "name": "Transport & logistics",
+          "matched_terms": [
+            "fleet"
+          ],
+          "match_strength": "single-term"
+        }
+      ],
+      "countries": [],
+      "impact_type": "Task automation signal",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-18T09:03:31.962928+00:00"
+    },
     {
       "id": "112de54ebb6e646360f187a52d5f602b61742de6ca81cac638960035667578ee",
       "article_id": "b9e5fec142626c47881431d90fd731c8c9d6ce69bdd1d8392ac2a3002be3f6b8",
@@ -26,6 +196,262 @@
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
       "created_at": "2026-12-16T19:25:16.311627+00:00"
+    },
+    {
+      "id": "c8ea41c6ee1321d0bed28dc7e93e1ec4759ae1b53c401643243cf2a59a696f88",
+      "article_id": "d91eccde267dad3a5b0e1e881700e99d8f88c0063098c6e68f3185595f783e9c",
+      "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "source": "Anthropic News",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "debugging",
+            "software"
+          ],
+          "match_strength": "single-term",
+          "sector": "Technology"
+        },
+        {
+          "id": "customer_support",
+          "name": "Customer support agent",
+          "matched_terms": [
+            "chatbot"
+          ],
+          "match_strength": "single-term",
+          "sector": "Services"
+        },
+        {
+          "id": "marketing_specialist",
+          "name": "Marketing specialist",
+          "matched_terms": [
+            "marketing",
+            "campaign"
+          ],
+          "match_strength": "single-term",
+          "sector": "Marketing"
+        },
+        {
+          "id": "data_analyst",
+          "name": "Data analyst",
+          "matched_terms": [
+            "dashboard"
+          ],
+          "match_strength": "single-term",
+          "sector": "Technology"
+        },
+        {
+          "id": "sales_representative",
+          "name": "Sales representative",
+          "matched_terms": [
+            "customer relationship",
+            "crm"
+          ],
+          "match_strength": "strong",
+          "sector": "Commerce"
+        },
+        {
+          "id": "research_scientist",
+          "name": "Research scientist",
+          "matched_terms": [
+            "researcher"
+          ],
+          "match_strength": "single-term",
+          "sector": "Research"
+        },
+        {
+          "id": "hr_specialist",
+          "name": "HR specialist",
+          "matched_terms": [
+            "recruitment"
+          ],
+          "match_strength": "single-term",
+          "sector": "Business services"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "software",
+            "cloud"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "matched_terms": [
+            "financial",
+            "insurance",
+            "finance",
+            "payment",
+            "bank"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "healthcare",
+          "name": "Healthcare",
+          "matched_terms": [
+            "medical"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "education",
+          "name": "Education",
+          "matched_terms": [
+            "student"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "transport",
+          "name": "Transport & logistics",
+          "matched_terms": [
+            "logistics",
+            "fleet"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "media",
+          "name": "Media & marketing",
+          "matched_terms": [
+            "publishing",
+            "marketing",
+            "content",
+            "design",
+            "media"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "legal",
+          "name": "Legal services",
+          "matched_terms": [
+            "contract"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "public_sector",
+          "name": "Public sector",
+          "matched_terms": [
+            "government"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "energy",
+          "name": "Energy",
+          "matched_terms": [
+            "energy"
+          ],
+          "match_strength": "single-term"
+        }
+      ],
+      "countries": [
+        {
+          "name": "United States",
+          "matched_terms": [
+            "US"
+          ]
+        },
+        {
+          "name": "France",
+          "matched_terms": [
+            "French"
+          ]
+        },
+        {
+          "name": "China",
+          "matched_terms": [
+            "China"
+          ]
+        },
+        {
+          "name": "Singapore",
+          "matched_terms": [
+            "Singapore"
+          ]
+        }
+      ],
+      "impact_type": "Task automation signal",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-18T09:03:32.470446+00:00"
+    },
+    {
+      "id": "81b4ce4762a9534fe63d6260bb5c37fa296bc4b19aa5cd926650c5d87bf99fdb",
+      "article_id": "524450362f227dc36f565d6702f6fadbadae39bb94cdc9f14173cd256a7c784c",
+      "title": "Easing power grid congestion",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "source": "Google DeepMind",
+      "published_at": "2026-12-11T14:59:34+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "energy",
+          "name": "Energy",
+          "matched_terms": [
+            "power grid"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-18T09:03:31.587695+00:00"
+    },
+    {
+      "id": "f9c2d2109a3ab51902e9ec0314ec1fb832c2fc1ec92a47fb013248c7a2960a78",
+      "article_id": "73171add5a3c4ea806053e5278cb59be6f38f575ffcae00c0e0f622f20d128a4",
+      "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+      "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+      "source": "NVIDIA Blog",
+      "published_at": "2026-12-03T23:41:53+00:00",
+      "occupations": [
+        {
+          "id": "industrial_worker",
+          "name": "Industrial production worker",
+          "matched_terms": [
+            "factory"
+          ],
+          "match_strength": "single-term",
+          "sector": "Manufacturing"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        },
+        {
+          "id": "manufacturing",
+          "name": "Manufacturing",
+          "matched_terms": [
+            "factory"
+          ],
+          "match_strength": "single-term"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-18T09:03:31.681182+00:00"
     }
   ]
 }
