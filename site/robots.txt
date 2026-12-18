@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yapayzekajsp-lab.github.io/ai-world-tracker/sitemap.xml

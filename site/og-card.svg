@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="85%" cy="10%" r="70%">
+      <stop offset="0%" stop-color="#1b4d6e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#07111e" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="mint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3ec29d"/>
+      <stop offset="100%" stop-color="#5ce2b9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#0d1e30" stroke="#284764" stroke-width="2"/>
+  <circle cx="122" cy="130" r="10" fill="#5ce2b9"/>
+  <text x="148" y="138" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#edf5ff" letter-spacing="3">AI WORLD TRACKER</text>
+  <text x="112" y="255" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="76" font-weight="800" fill="#edf5ff">AI's impact,</text>
+  <text x="112" y="340" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="76" font-weight="800" fill="url(#mint)">day by day.</text>
+  <text x="112" y="405" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="26" fill="#9fb2c8">Evidence-first signals across 14 occupations, 12 sectors &amp; countries.</text>
+  <rect x="112" y="458" width="220" height="52" rx="12" fill="#102536" stroke="#2b5367"/>
+  <text x="136" y="492" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#5ce2b9">9 RSS Sources</text>
+  <rect x="352" y="458" width="240" height="52" rx="12" fill="#102536" stroke="#2b5367"/>
+  <text x="376" y="492" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#5ce2b9">14 Job Profiles</text>
+  <rect x="612" y="458" width="290" height="52" rx="12" fill="#102536" stroke="#2b5367"/>
+  <text x="636" y="492" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#5ce2b9">Daily 08:15 TRT Update</text>
+</svg>
