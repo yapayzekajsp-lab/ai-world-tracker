@@ -1,6 +1,140 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI World Tracker — Impact Explorer</title><style>
-body{margin:0;background:#07111e;color:#edf5ff;font:15px/1.5 system-ui}.wrap{max-width:1050px;margin:auto;padding:24px 18px}.mint{color:#5ce2b9}.meta{font-size:11px;color:#8ea4bb}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{background:#0e1e30;border:1px solid #223a52;border-radius:14px;padding:17px}.card h2{font-size:17px}.card p{font-size:12px;color:#9fb2c8}.chip{display:inline-block;border:1px solid #34516c;border-radius:20px;padding:4px 8px;font-size:10px;margin:3px}.search{width:100%;background:#0b1a29;color:white;border:1px solid #29435b;padding:10px;border-radius:9px;margin:15px 0}.warn{background:#302819;border:1px solid #5b4829;color:#f4d39a;padding:12px;border-radius:10px;font-size:11px}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main class="wrap"><b class="mint">◉ AI WORLD TRACKER</b><h1>Impact Explorer</h1><p class="meta">Approved topic mappings across occupations, sectors and countries.</p><div class="warn">Topic matching is not proof of adoption, causality, automation or job loss.</div><input id="q" class="search" placeholder="Search story, job, sector or country"><div class="grid" id="cards"></div></main><script>
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let items=[];function render(){let q=document.getElementById("q").value.toLowerCase();let a=items.filter(x=>(x.title+JSON.stringify(x.occupations)+JSON.stringify(x.sectors)+JSON.stringify(x.countries)).toLowerCase().includes(q));document.getElementById("cards").innerHTML=a.map(x=>`<article class="card"><div class="meta">${esc(x.impact_type)} · ${esc(x.evidence_level)}</div><h2>${esc(x.title)}</h2><div>${[...(x.occupations||[]).map(y=>y.name),...(x.sectors||[]).map(y=>y.name),...(x.countries||[]).map(y=>y.name)].map(y=>`<span class="chip">${esc(y)}</span>`).join("")}</div><p>${esc(x.source)} · <a href="${esc(x.url)}" target="_blank" rel="noopener">Original source ↗</a></p></article>`).join("")||"No approved mappings yet."}
-fetch("data/approved_impacts.json").then(r=>r.json()).then(d=>{items=d.impacts||[];render()}).catch(()=>document.getElementById("cards").textContent="No approved impact data yet.");document.getElementById("q").addEventListener("input",render);
-</script></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI World Tracker — Impact Explorer</title>
+<style>
+:root{
+  --bg:#07111e;--bg2:#0b192b;--panel:#0e1e30;--panel2:#12253a;--line:#223a52;--line2:#2f4e6b;
+  --text:#edf5ff;--muted:#9fb2c8;--mint:#5ce2b9;--mint-soft:rgba(92,226,185,.12);
+  --blue:#8ebcff;--gold:#f4d39a;--gold-bg:#2c2416;--gold-line:#5e4a28;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 520px at 88% -8%,#17395a,transparent 65%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1160px;margin:auto;padding:22px 18px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0 18px;margin-bottom:18px}
+.brand{font-weight:850;letter-spacing:.05em;color:var(--text);text-decoration:none;font-size:15px}
+.brand span{color:var(--mint)}
+.brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin-top:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 13px;border-radius:9px;border:1px solid transparent;transition:all .15s}
+nav a:hover{color:var(--text);background:var(--panel2)}
+nav a.active{color:var(--mint);border-color:#2b5367;background:#102536}
+.eyebrow{font-size:10px;color:var(--mint);letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(34px,4.8vw,54px);line-height:1.05;letter-spacing:-.035em;margin:10px 0}
+h1 em{font-style:normal;color:var(--mint)}
+h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:16px;margin:6px 0}
+p{color:var(--muted);margin:0 0 10px}
+.muted{color:var(--muted)}
+.panel,.metric,.card{background:linear-gradient(155deg,#112338,#0c1928);border:1px solid var(--line);border-radius:16px;padding:18px}
+.notice{font-size:12px;color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-bg);padding:12px 15px;border-radius:11px;margin:18px 0}
+.search{width:100%;background:#0b1a29;color:var(--text);border:1px solid var(--line2);padding:11px 13px;border-radius:10px;font-size:14px;outline:none}
+.search:focus{border-color:var(--mint);box-shadow:0 0 0 2px rgba(92,226,185,.15)}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #34516c;background:#0c1c2e;border-radius:999px;padding:4px 10px;font-size:11px;color:#cfe2f4;text-decoration:none;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.chip.active{background:var(--mint-soft);border-color:var(--mint);color:var(--mint)}
+.chip.sec{border-color:#2e4f68;color:#9fc6ea}
+.chip.cty{border-color:#4d4b2f;color:#eed7a1}
+.btn-link{display:inline-flex;align-items:center;gap:6px;color:var(--mint);text-decoration:none;font-size:13px;font-weight:600}
+.btn-link:hover{text-decoration:underline}
+.empty{border:1px dashed #456078;padding:18px;border-radius:12px;color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#8297ae;font-size:12px}
+
+.top-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat label{font-size:10px;color:var(--muted);letter-spacing:.1em;display:block}
+.stat b{font-size:24px;color:var(--mint)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.meta{font-size:11px;color:#8fa6bd;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.card-foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #1f344a;padding-top:10px;margin-top:8px}
+.card-foot a{color:var(--blue);text-decoration:none;font-weight:600}.card-foot a:hover{text-decoration:underline}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.top-stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>IMPACT EXPLORER</small></a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Dashboard</a>
+    <a href="job-profile.html">Job Profiles</a>
+    <a href="daily-brief.html">Daily Brief</a>
+    <a class="active" href="impact-explorer.html">Impact Explorer</a>
+  </nav>
+</header>
+
+<div class="eyebrow">Occupations · Sectors · Countries</div>
+<h1>Impact <em>Explorer</em></h1>
+<p>Curated strong (multi-word) topic matches linking AI developments to jobs, industries, and countries.</p>
+<div class="notice">Topic matching is not proof of workplace adoption, causality, automation, or job displacement. Always verify the original source.</div>
+
+<section class="top-stats">
+  <div class="panel stat"><label>MATCHING RECORDS</label><b id="iTotal">—</b></div>
+  <div class="panel stat"><label>OCCUPATIONS</label><b id="iOcc">—</b></div>
+  <div class="panel stat"><label>SECTORS</label><b id="iSec">—</b></div>
+  <div class="panel stat"><label>COUNTRIES</label><b id="iCty">—</b></div>
+</section>
+
+<input id="q" class="search" placeholder="Search story, occupation, sector, or country…">
+<div id="sigFilters" class="filters"></div>
+<div class="grid" id="cards"></div>
+
+<footer>AI WORLD TRACKER · Click any occupation chip to jump directly to its profile.</footer>
+</main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let items=[], activeSig="All";
+
+function renderFilters(){
+  const sigs=["All",...new Set(items.map(x=>x.impact_type||"General AI development"))];
+  document.getElementById("sigFilters").innerHTML=sigs.map(sig=>
+    `<button type="button" class="chip ${activeSig===sig?"active":""}" data-sig="${esc(sig)}">${esc(sig)}</button>`
+  ).join("");
+  document.querySelectorAll("#sigFilters button").forEach(btn=>{
+    btn.addEventListener("click",()=>{activeSig=btn.dataset.sig;renderFilters();render();});
+  });
+}
+
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const list=items.filter(x=>{
+    if(activeSig!=="All"&&(x.impact_type||"General AI development")!==activeSig)return false;
+    if(!q)return true;
+    return `${x.title||""} ${JSON.stringify(x.occupations||[])} ${JSON.stringify(x.sectors||[])} ${JSON.stringify(x.countries||[])}`.toLowerCase().includes(q);
+  });
+  const occSet=new Set(), secSet=new Set(), ctySet=new Set();
+  list.forEach(x=>{
+    (x.occupations||[]).forEach(y=>occSet.add(y.name||y.id));
+    (x.sectors||[]).forEach(y=>secSet.add(y.name||y.id));
+    (x.countries||[]).forEach(y=>ctySet.add(y.name));
+  });
+  document.getElementById("iTotal").textContent=list.length;
+  document.getElementById("iOcc").textContent=occSet.size;
+  document.getElementById("iSec").textContent=secSet.size;
+  document.getElementById("iCty").textContent=ctySet.size;
+
+  document.getElementById("cards").innerHTML=list.map(x=>{
+    const occ=(x.occupations||[]).map(y=>`<a class="chip" href="job-profile.html?job=${encodeURIComponent(y.name||y.id||"")}">${esc(y.name)} ↗</a>`).join("");
+    const sec=(x.sectors||[]).map(y=>`<span class="chip sec">${esc(y.name)}</span>`).join("");
+    const cty=(x.countries||[]).map(y=>`<span class="chip cty">${esc(y.name)}</span>`).join("");
+    return `<article class="card"><div class="meta">${esc(x.impact_type||"AI development")} · ${esc(x.evidence_level||"")}</div><h3>${esc(x.title)}</h3><div class="chips">${occ}${sec}${cty}</div><div class="card-foot"><span>${esc(x.source||"Source")} · ${esc((x.published_at||"").slice(0,10))}</span><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Original source ↗</a></div></article>`;
+  }).join("")||'<div class="empty">No matching approved impact records found.</div>';
+}
+
+fetch("data/approved_impacts.json",{cache:"no-store"})
+  .then(r=>{if(!r.ok)throw new Error("missing");return r.json();})
+  .then(d=>{
+    items=Array.isArray(d.impacts)?d.impacts:[];
+    renderFilters();
+    render();
+  })
+  .catch(()=>{
+    document.getElementById("cards").innerHTML='<div class="empty">No approved impact data yet.</div>';
+  });
+document.getElementById("q").addEventListener("input",render);
+</script>
+</body>
+</html>
