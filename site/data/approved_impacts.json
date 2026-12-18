@@ -1,4 +1,31 @@
 {
-  "generated_at": null,
-  "impacts": []
+  "generated_at": "2026-12-16T20:54:35.442190+00:00",
+  "note": "Editorially approved topic mappings; keyword matches do not prove real-world impact.",
+  "impacts": [
+    {
+      "id": "112de54ebb6e646360f187a52d5f602b61742de6ca81cac638960035667578ee",
+      "article_id": "b9e5fec142626c47881431d90fd731c8c9d6ce69bdd1d8392ac2a3002be3f6b8",
+      "title": "How scientists really use AI, according to new data",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "source": "Google AI Blog",
+      "published_at": "2026-12-15T15:00:00+00:00",
+      "occupations": [
+        {
+          "id": "research_scientist",
+          "name": "Research scientist",
+          "matched_terms": [
+            "scientist"
+          ],
+          "match_strength": "single-term",
+          "sector": "Research"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-16T19:25:16.311627+00:00"
+    }
+  ]
 }

@@ -1,4 +1,24 @@
 {
-  "generated_at": null,
-  "snapshots": []
+  "generated_at": "2026-12-16T20:55:07.006577+00:00",
+  "definition": {
+    "approved_news_count": "Approved news published on this date.",
+    "approved_impact_count": "All editorially approved impact records as of this snapshot.",
+    "occupation_topics_count": "Distinct occupations linked to approved evidence.",
+    "sector_topics_count": "Distinct sectors linked to approved evidence.",
+    "country_mentions_count": "Distinct countries mentioned in approved evidence.",
+    "warning": "These are reviewed evidence counts, not estimates of automation, adoption, or job displacement."
+  },
+  "snapshots": [
+    {
+      "snapshot_date": "2026-12-16",
+      "approved_news_count": 0,
+      "approved_impact_count": 1,
+      "occupation_topics_count": 1,
+      "sector_topics_count": 0,
+      "country_mentions_count": 0,
+      "category_breakdown": {},
+      "created_at": "2026-12-16T20:55:07.006577+00:00",
+      "definition_version": "v2-daily-news-cumulative-approved-impacts"
+    }
+  ]
 }

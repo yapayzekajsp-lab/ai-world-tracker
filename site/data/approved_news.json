@@ -1,4 +1,32 @@
 {
-  "generated_at": null,
-  "articles": []
+  "generated_at": "2026-12-16T16:19:18.560211+00:00",
+  "articles": [
+    {
+      "id": "b9e5fec142626c47881431d90fd731c8c9d6ce69bdd1d8392ac2a3002be3f6b8",
+      "source": "Google AI Blog",
+      "title": "How scientists really use AI, according to new data",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "description": "New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.",
+      "published_at": "2026-12-15T15:00:00+00:00",
+      "category": "Models & research"
+    },
+    {
+      "id": "018ba0cd44791d3dc865caf131c3cdda00c1425e7f8fac20a8ea32718bb2b21e",
+      "source": "Google AI Blog",
+      "title": "3 things we learned from 60 million AI interactions",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "description": "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.",
+      "published_at": "2026-12-15T14:00:00+00:00",
+      "category": "Models & research"
+    },
+    {
+      "id": "72d247966bbcad6ad22473e9eeef3a99bcbb19eae31d0d86ad8a58a91f218cee",
+      "source": "OpenAI News",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "url": "https://openai.com/index/enterprise-ai-in-2027",
+      "description": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+      "published_at": "2026-12-15T06:00:00+00:00",
+      "category": "Models & research"
+    }
+  ]
 }
