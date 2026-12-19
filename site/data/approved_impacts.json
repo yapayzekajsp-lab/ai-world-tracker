@@ -1,15 +1,25 @@
 {
-  "generated_at": "2026-12-18T09:03:31.231363+00:00",
+  "generated_at": "2026-12-19T05:50:23.187788+00:00",
   "note": "Includes rule-based strong (multi-word) topic matches; mentions do not prove workplace adoption or job displacement.",
   "impacts": [
     {
-      "id": "b80c4c8522a82c5e1ee766054952aa445bbb852b0f3d9fe1b1a594ddcb1f2078",
-      "article_id": "2be71c957c06311959d7efa24697f7a04e64a6da37ea530ee406b4affceec528",
-      "title": "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
-      "url": "https://arxiv.org/abs/2612.27260",
-      "source": "arXiv cs.AI",
-      "published_at": "2026-12-18T05:00:00+00:00",
+      "id": "952aaab88de67d96381bcbd8058cc947ec481fb0903235a1ea76263a652d8571",
+      "article_id": "5db6272260b5b1d6439e8fa6e204fd394d6280cfd16b318754f7dcafb62b10cd",
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "Anthropic News",
+      "published_at": "2026-12-18T00:00:00+00:00",
       "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "developer",
+            "coding"
+          ],
+          "match_strength": "single-term",
+          "sector": "Technology"
+        },
         {
           "id": "translator",
           "name": "Translator",
@@ -18,34 +28,45 @@
           ],
           "match_strength": "strong",
           "sector": "Media"
-        }
-      ],
-      "sectors": [],
-      "countries": [],
-      "impact_type": "General AI development",
-      "evidence_level": "Research/report mentioned — inspect method and population",
-      "review_status": "approved",
-      "created_at": "2026-12-18T09:03:32.808211+00:00"
-    },
-    {
-      "id": "3b0f7710c5ddb1c747d2e814cdf30309209170a930f3f9a5443c2e292702d9c0",
-      "article_id": "db4a0cb4e02e81f2220241646f7c9bd125691809f0af8e89a74cf53e7cde2de1",
-      "title": "Reliable Activation Steering under Sampling",
-      "url": "https://arxiv.org/abs/2612.27282",
-      "source": "arXiv cs.AI",
-      "published_at": "2026-12-18T05:00:00+00:00",
-      "occupations": [
+        },
         {
-          "id": "translator",
-          "name": "Translator",
+          "id": "industrial_worker",
+          "name": "Industrial production worker",
           "matched_terms": [
-            "language model"
+            "factory"
           ],
-          "match_strength": "strong",
-          "sector": "Media"
+          "match_strength": "single-term",
+          "sector": "Manufacturing"
+        },
+        {
+          "id": "research_scientist",
+          "name": "Research scientist",
+          "matched_terms": [
+            "researcher"
+          ],
+          "match_strength": "single-term",
+          "sector": "Research"
         }
       ],
       "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "developer",
+            "coding",
+            "chip"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "matched_terms": [
+            "financial"
+          ],
+          "match_strength": "single-term"
+        },
         {
           "id": "education",
           "name": "Education",
@@ -53,38 +74,86 @@
             "learning"
           ],
           "match_strength": "single-term"
+        },
+        {
+          "id": "manufacturing",
+          "name": "Manufacturing",
+          "matched_terms": [
+            "factory"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "legal",
+          "name": "Legal services",
+          "matched_terms": [
+            "law"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "public_sector",
+          "name": "Public sector",
+          "matched_terms": [
+            "government"
+          ],
+          "match_strength": "single-term"
         }
       ],
-      "countries": [],
-      "impact_type": "AI adoption signal",
-      "evidence_level": "General news signal — evidence not established",
+      "countries": [
+        {
+          "name": "United States",
+          "matched_terms": [
+            "US"
+          ]
+        },
+        {
+          "name": "China",
+          "matched_terms": [
+            "Chinese",
+            "China"
+          ]
+        }
+      ],
+      "impact_type": "General AI development",
+      "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:32.822920+00:00"
+      "created_at": "2026-12-19T05:50:23.405849+00:00"
     },
     {
-      "id": "1ff5a8b99162c298beda076ec3b06582452ace13b44a824b906f1fbbf74ef45e",
-      "article_id": "f6e4b34b6bf3226be8e33afdcbdca053c039f57551aaf9172b288a36febf5263",
-      "title": "Model Compression and Inference Acceleration for Large Language Models: A Survey",
-      "url": "https://arxiv.org/abs/2612.27335",
-      "source": "arXiv cs.LG",
-      "published_at": "2026-12-18T05:00:00+00:00",
+      "id": "c0f2e97dd2ae0775e8f4db509fcc274f861ddf8273ad2f050a362ec059478d51",
+      "article_id": "8c9f330a46e73988f5539ae5f4b40164589ab486efde9c7d89ea5d7ae1f2d367",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "source": "Hugging Face Blog",
+      "published_at": "2026-12-18T00:00:00+00:00",
       "occupations": [
         {
-          "id": "translator",
-          "name": "Translator",
+          "id": "software_developer",
+          "name": "Software developer",
           "matched_terms": [
-            "language model"
+            "agentic coding",
+            "coding"
           ],
           "match_strength": "strong",
-          "sector": "Media"
+          "sector": "Technology"
         }
       ],
-      "sectors": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "coding"
+          ],
+          "match_strength": "single-term"
+        }
+      ],
       "countries": [],
-      "impact_type": "AI adoption signal",
-      "evidence_level": "Research/report mentioned — inspect method and population",
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:33.033159+00:00"
+      "created_at": "2026-12-19T05:50:24.804189+00:00"
     },
     {
       "id": "e0d6622a94eb8192aa912bd5139fa4b44c3188595c48b27d20d56c7222969589",
@@ -170,32 +239,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:31.962928+00:00"
-    },
-    {
-      "id": "112de54ebb6e646360f187a52d5f602b61742de6ca81cac638960035667578ee",
-      "article_id": "b9e5fec142626c47881431d90fd731c8c9d6ce69bdd1d8392ac2a3002be3f6b8",
-      "title": "How scientists really use AI, according to new data",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "source": "Google AI Blog",
-      "published_at": "2026-12-15T15:00:00+00:00",
-      "occupations": [
-        {
-          "id": "research_scientist",
-          "name": "Research scientist",
-          "matched_terms": [
-            "scientist"
-          ],
-          "match_strength": "single-term",
-          "sector": "Research"
-        }
-      ],
-      "sectors": [],
-      "countries": [],
-      "impact_type": "General AI development",
-      "evidence_level": "Research/report mentioned — inspect method and population",
-      "review_status": "approved",
-      "created_at": "2026-12-16T19:25:16.311627+00:00"
+      "created_at": "2026-12-19T05:50:23.717365+00:00"
     },
     {
       "id": "c8ea41c6ee1321d0bed28dc7e93e1ec4759ae1b53c401643243cf2a59a696f88",
@@ -385,31 +429,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:32.470446+00:00"
-    },
-    {
-      "id": "81b4ce4762a9534fe63d6260bb5c37fa296bc4b19aa5cd926650c5d87bf99fdb",
-      "article_id": "524450362f227dc36f565d6702f6fadbadae39bb94cdc9f14173cd256a7c784c",
-      "title": "Easing power grid congestion",
-      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-      "source": "Google DeepMind",
-      "published_at": "2026-12-11T14:59:34+00:00",
-      "occupations": [],
-      "sectors": [
-        {
-          "id": "energy",
-          "name": "Energy",
-          "matched_terms": [
-            "power grid"
-          ],
-          "match_strength": "strong"
-        }
-      ],
-      "countries": [],
-      "impact_type": "General AI development",
-      "evidence_level": "General news signal — evidence not established",
-      "review_status": "approved",
-      "created_at": "2026-12-18T09:03:31.587695+00:00"
+      "created_at": "2026-12-19T05:50:24.351624+00:00"
     },
     {
       "id": "f9c2d2109a3ab51902e9ec0314ec1fb832c2fc1ec92a47fb013248c7a2960a78",
@@ -451,7 +471,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:31.681182+00:00"
+      "created_at": "2026-12-19T05:50:24.795416+00:00"
     }
   ]
 }
