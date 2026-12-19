@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-19T05:50:24.856078+00:00",
+  "generated_at": "2026-12-19T21:17:52.411273+00:00",
   "definition": {
-    "approved_news_count": "Approved news published on this date.",
-    "approved_impact_count": "All editorially approved impact records as of this snapshot.",
-    "occupation_topics_count": "Distinct occupations linked to approved evidence.",
-    "sector_topics_count": "Distinct sectors linked to approved evidence.",
-    "country_mentions_count": "Distinct countries mentioned in approved evidence.",
-    "warning": "These are reviewed evidence counts, not estimates of automation, adoption, or job displacement."
+    "approved_news_count": "Merged curated news published on this date (UTC).",
+    "approved_impact_count": "All merged strong impact records as of this snapshot.",
+    "occupation_topics_count": "Distinct occupations linked to merged evidence.",
+    "sector_topics_count": "Distinct sectors linked to merged evidence.",
+    "country_mentions_count": "Distinct countries mentioned in merged evidence.",
+    "warning": "These are reviewed/rule-based evidence counts, not estimates of automation, adoption, or job displacement."
   },
   "snapshots": [
     {
       "snapshot_date": "2026-12-19",
       "approved_news_count": 0,
-      "approved_impact_count": 5,
+      "approved_impact_count": 10,
       "occupation_topics_count": 9,
       "sector_topics_count": 10,
       "country_mentions_count": 4,
       "category_breakdown": {},
-      "created_at": "2026-12-19T05:50:24.856078+00:00",
-      "definition_version": "v2-daily-news-cumulative-approved-impacts"
+      "created_at": "2026-12-19T21:17:52.411273+00:00",
+      "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc"
     }
   ]
 }

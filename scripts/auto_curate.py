@@ -1,32 +1,50 @@
 ﻿#!/usr/bin/env python3
-"""Conservative zero-cost auto-curator for AI World Tracker.
-- Publishes recent articles per source (balanced cap so arXiv does not drown out blogs).
-- Auto-approves ONLY 'strong' (multi-word exact phrase) impact mappings.
-- Labels automated items honestly with review_status='auto_approved' or exports cleanly.
+"""Conservative zero-cost auto-curator with safe JSON merge.
+Never wipes existing site/data/approved_news.json, approved_impacts.json, or
+daily_snapshots.json when running on a fresh GitHub Actions runner or when an
+RSS feed temporarily fails.
 """
 import json
 import sqlite3
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "aiwt.sqlite"
 SITE_DATA = ROOT / "site" / "data"
+NEWS_JSON = SITE_DATA / "approved_news.json"
+IMPACTS_JSON = SITE_DATA / "approved_impacts.json"
+SNAP_JSON = SITE_DATA / "daily_snapshots.json"
+
 MAX_PER_SOURCE = 8
-MAX_NEWS_TOTAL = 80
-MAX_IMPACTS_TOTAL = 120
+MAX_NEWS_TOTAL = 120
+MAX_IMPACTS_TOTAL = 180
 
 
-def safe_json(val):
+def load_json(path, default):
+    if not path.exists():
+        return default
     try:
-        return json.loads(val or "[]")
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def safe_list(val):
+    if isinstance(val, list):
+        return val
+    try:
+        parsed = json.loads(val or "[]")
+        return parsed if isinstance(parsed, list) else []
     except Exception:
         return []
 
 
 def has_strong_match(row):
     for col in ("occupations", "sectors"):
-        for item in safe_json(row[col]):
+        for item in safe_list(row[col]):
             if item.get("match_strength") == "strong":
                 return True
     return False
@@ -36,12 +54,18 @@ def main():
     if not DB.exists():
         raise SystemExit("Database not found. Run scripts/collect_news.py first.")
 
+    SITE_DATA.mkdir(parents=True, exist_ok=True)
+    now_dt = datetime.now(timezone.utc)
+    now = now_dt.isoformat()
+    today_utc = now_dt.date().isoformat()
+
+    existing_news_data = load_json(NEWS_JSON, {"articles": []})
+    existing_impacts_data = load_json(IMPACTS_JSON, {"impacts": []})
+    existing_snap_data = load_json(SNAP_JSON, {"snapshots": []})
+
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
-    SITE_DATA.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc).isoformat()
 
-    # 1. Pick recent balanced articles per source and mark pending -> approved (skip rejected)
     sources = [r["source_id"] for r in conn.execute("SELECT DISTINCT source_id FROM articles").fetchall()]
     for sid in sources:
         ids = [
@@ -55,24 +79,21 @@ def main():
             ).fetchall()
         ]
         if ids:
-            placeholders = ",".join("?" * len(ids))
+            ph = ",".join("?" * len(ids))
             conn.execute(
-                f"UPDATE articles SET review_status='approved' WHERE id IN ({placeholders}) AND review_status='pending'",
+                f"UPDATE articles SET review_status='approved' WHERE id IN ({ph}) AND review_status='pending'",
                 ids,
             )
     conn.commit()
     conn.close()
 
-    # 2. Run existing impact analyzer on approved articles
-    import subprocess, sys
     subprocess.run([sys.executable, str(ROOT / "scripts" / "analyze_impact.py")], check=True)
 
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
 
-    # 3. Auto-approve only STRONG (multi-word phrase) impact candidates
     candidates = conn.execute(
-        "SELECT id, occupations, sectors, review_status FROM impact_candidates WHERE review_status='pending'"
+        "SELECT id, occupations, sectors FROM impact_candidates WHERE review_status='pending'"
     ).fetchall()
     auto_count = 0
     for c in candidates:
@@ -81,24 +102,36 @@ def main():
             auto_count += 1
     conn.commit()
 
-    # 4. Export balanced news feed
-    news_rows = [
-        dict(r)
-        for r in conn.execute(
-            """SELECT id, source_name AS source, title, url, description, published_at, category
-               FROM articles
-               WHERE review_status='approved'
-               ORDER BY COALESCE(published_at, collected_at) DESC
-               LIMIT ?""",
-            (MAX_NEWS_TOTAL,),
-        ).fetchall()
-    ]
-    (SITE_DATA / "approved_news.json").write_text(
+    news_map = {}
+    for item in existing_news_data.get("articles", []):
+        key = item.get("url") or item.get("id")
+        if key:
+            news_map[key] = item
+
+    new_news_rows = conn.execute(
+        """SELECT id, source_name AS source, title, url, description, published_at, category
+           FROM articles
+           WHERE review_status='approved'
+           ORDER BY COALESCE(published_at, collected_at) DESC"""
+    ).fetchall()
+    for r in new_news_rows:
+        d = dict(r)
+        key = d.get("url") or d.get("id")
+        if key:
+            news_map[key] = d
+
+    merged_news = sorted(
+        news_map.values(),
+        key=lambda x: (x.get("published_at") or "", x.get("title") or ""),
+        reverse=True,
+    )[:MAX_NEWS_TOTAL]
+
+    NEWS_JSON.write_text(
         json.dumps(
             {
                 "generated_at": now,
-                "curation_mode": "automated_rule_based_per_source_cap",
-                "articles": news_rows,
+                "curation_mode": "automated_rule_based_merge_per_source_cap",
+                "articles": merged_news,
             },
             ensure_ascii=False,
             indent=2,
@@ -106,26 +139,37 @@ def main():
         encoding="utf-8",
     )
 
-    # 5. Export approved impacts
-    impacts = []
-    for r in conn.execute(
+    impact_map = {}
+    for item in existing_impacts_data.get("impacts", []):
+        key = item.get("url") or item.get("id")
+        if key:
+            impact_map[key] = item
+
+    new_impact_rows = conn.execute(
         """SELECT * FROM impact_candidates
            WHERE review_status='approved'
-           ORDER BY COALESCE(published_at, created_at) DESC
-           LIMIT ?""",
-        (MAX_IMPACTS_TOTAL,),
-    ).fetchall():
+           ORDER BY COALESCE(published_at, created_at) DESC"""
+    ).fetchall()
+    for r in new_impact_rows:
         d = dict(r)
         for k in ("occupations", "sectors", "countries"):
-            d[k] = safe_json(d[k])
-        impacts.append(d)
+            d[k] = safe_list(d[k])
+        key = d.get("url") or d.get("id")
+        if key:
+            impact_map[key] = d
 
-    (SITE_DATA / "approved_impacts.json").write_text(
+    merged_impacts = sorted(
+        impact_map.values(),
+        key=lambda x: (x.get("published_at") or x.get("created_at") or "", x.get("title") or ""),
+        reverse=True,
+    )[:MAX_IMPACTS_TOTAL]
+
+    IMPACTS_JSON.write_text(
         json.dumps(
             {
                 "generated_at": now,
-                "note": "Includes rule-based strong (multi-word) topic matches; mentions do not prove workplace adoption or job displacement.",
-                "impacts": impacts,
+                "note": "Merged rule-based strong (multi-word) topic matches; mentions do not prove workplace adoption or job displacement.",
+                "impacts": merged_impacts,
             },
             ensure_ascii=False,
             indent=2,
@@ -134,9 +178,68 @@ def main():
     )
     conn.close()
 
-    # 6. Refresh daily snapshot
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "snapshot_daily.py")], check=True)
-    print(f"Auto-curation complete: {len(news_rows)} news exported, {auto_count} new strong impacts approved ({len(impacts)} total).")
+    today_news = [a for a in merged_news if (a.get("published_at") or "").startswith(today_utc)]
+    categories = {}
+    for a in today_news:
+        cat = a.get("category") or "Uncategorized"
+        categories[cat] = categories.get(cat, 0) + 1
+
+    occ_set, sec_set, cty_set = set(), set(), set()
+    for item in merged_impacts:
+        for x in safe_list(item.get("occupations")):
+            k = x.get("id") or x.get("name")
+            if k:
+                occ_set.add(k)
+        for x in safe_list(item.get("sectors")):
+            k = x.get("id") or x.get("name")
+            if k:
+                sec_set.add(k)
+        for x in safe_list(item.get("countries")):
+            k = x.get("id") or x.get("name")
+            if k:
+                cty_set.add(k)
+
+    today_snap = {
+        "snapshot_date": today_utc,
+        "approved_news_count": len(today_news),
+        "approved_impact_count": len(merged_impacts),
+        "occupation_topics_count": len(occ_set),
+        "sector_topics_count": len(sec_set),
+        "country_mentions_count": len(cty_set),
+        "category_breakdown": categories,
+        "created_at": now,
+        "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc",
+    }
+
+    snap_by_date = {s["snapshot_date"]: s for s in existing_snap_data.get("snapshots", []) if s.get("snapshot_date")}
+    snap_by_date[today_utc] = today_snap
+    history = [snap_by_date[d] for d in sorted(snap_by_date)]
+
+    SNAP_JSON.write_text(
+        json.dumps(
+            {
+                "generated_at": now,
+                "definition": {
+                    "approved_news_count": "Merged curated news published on this date (UTC).",
+                    "approved_impact_count": "All merged strong impact records as of this snapshot.",
+                    "occupation_topics_count": "Distinct occupations linked to merged evidence.",
+                    "sector_topics_count": "Distinct sectors linked to merged evidence.",
+                    "country_mentions_count": "Distinct countries mentioned in merged evidence.",
+                    "warning": "These are reviewed/rule-based evidence counts, not estimates of automation, adoption, or job displacement.",
+                },
+                "snapshots": history,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
+
+    print(
+        f"Merge auto-curation complete: {len(merged_news)} news total "
+        f"({len(today_news)} dated {today_utc}), {auto_count} new strong impacts approved "
+        f"({len(merged_impacts)} total), {len(occ_set)} occupations, {len(sec_set)} sectors, {len(cty_set)} countries."
+    )
 
 
 if __name__ == "__main__":
