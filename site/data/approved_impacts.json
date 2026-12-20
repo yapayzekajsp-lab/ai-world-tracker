@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:17:52.411273+00:00",
+  "generated_at": "2026-12-20T05:49:42.158879+00:00",
   "note": "Merged rule-based strong (multi-word) topic matches; mentions do not prove workplace adoption or job displacement.",
   "impacts": [
     {
@@ -119,7 +119,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-19T05:50:24.804189+00:00"
+      "created_at": "2026-12-20T05:49:43.277135+00:00"
     },
     {
       "id": "952aaab88de67d96381bcbd8058cc947ec481fb0903235a1ea76263a652d8571",
@@ -237,7 +237,7 @@
       "impact_type": "General AI development",
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
-      "created_at": "2026-12-19T05:50:23.405849+00:00"
+      "created_at": "2026-12-20T05:49:42.301004+00:00"
     },
     {
       "id": "e0d6622a94eb8192aa912bd5139fa4b44c3188595c48b27d20d56c7222969589",
@@ -323,7 +323,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:31.962928+00:00"
+      "created_at": "2026-12-20T05:49:42.526465+00:00"
     },
     {
       "id": "112de54ebb6e646360f187a52d5f602b61742de6ca81cac638960035667578ee",
@@ -538,7 +538,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:32.470446+00:00"
+      "created_at": "2026-12-20T05:49:42.957743+00:00"
     },
     {
       "id": "81b4ce4762a9534fe63d6260bb5c37fa296bc4b19aa5cd926650c5d87bf99fdb",
@@ -562,7 +562,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:31.587695+00:00"
+      "created_at": "2026-12-20T05:49:43.198373+00:00"
     },
     {
       "id": "f9c2d2109a3ab51902e9ec0314ec1fb832c2fc1ec92a47fb013248c7a2960a78",
@@ -604,7 +604,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:31.681182+00:00"
+      "created_at": "2026-12-20T05:49:43.271142+00:00"
     }
   ]
 }

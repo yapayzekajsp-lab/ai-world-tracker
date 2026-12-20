@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:17:52.411273+00:00",
+  "generated_at": "2026-12-20T05:49:42.158879+00:00",
   "curation_mode": "automated_rule_based_merge_per_source_cap",
   "articles": [
     {
@@ -262,6 +262,15 @@
       "description": "",
       "published_at": "2026-12-17T17:52:43+00:00",
       "category": "Open source & tools"
+    },
+    {
+      "id": "e861ce4852d5e10e427c70f7766a663f12bcde68b78db1ef13b924ab6c6fc31a",
+      "source": "NVIDIA Blog",
+      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+      "description": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. Developers direct AI agents through […]",
+      "published_at": "2026-12-17T17:00:35+00:00",
+      "category": "Industry & infrastructure"
     },
     {
       "id": "5b855144520ec7b8eba80adb801a9fc3548e3752081beb81bdbe18076ea487d3",
@@ -577,15 +586,6 @@
       "description": "",
       "published_at": "2026-12-10T17:06:40+00:00",
       "category": "Models & research"
-    },
-    {
-      "id": "e861ce4852d5e10e427c70f7766a663f12bcde68b78db1ef13b924ab6c6fc31a",
-      "source": "NVIDIA Blog",
-      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
-      "description": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. Developers direct AI agents through […]",
-      "published_at": "2026-12-10T17:00:35+00:00",
-      "category": "Industry & infrastructure"
     },
     {
       "id": "609e139263df6466537817b33c01ff1bd3ba31930356ff7f207171156b2a447b",
