@@ -1,7 +1,100 @@
 {
-  "generated_at": "2026-12-20T05:49:42.158879+00:00",
+  "generated_at": "2026-12-21T06:13:06.471805+00:00",
   "note": "Merged rule-based strong (multi-word) topic matches; mentions do not prove workplace adoption or job displacement.",
   "impacts": [
+    {
+      "id": "6e669967a665d277381c826679f6b621a6471b9c75955fdf99e24ea1d95c6142",
+      "article_id": "8ea08089aecaa3eebf348793ff84d821b21f2c4252c468440b64a8392da05247",
+      "title": "TTS-Route: Query-Adaptive Test-Time Scaling Graphs on the Fly",
+      "url": "https://arxiv.org/abs/2612.29495",
+      "source": "arXiv cs.LG",
+      "published_at": "2026-12-21T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "translator",
+          "name": "Translator",
+          "matched_terms": [
+            "language model"
+          ],
+          "match_strength": "strong",
+          "sector": "Media"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "education",
+          "name": "Education",
+          "matched_terms": [
+            "learning"
+          ],
+          "match_strength": "single-term"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
+      "review_status": "approved",
+      "created_at": "2026-12-21T06:13:07.949384+00:00"
+    },
+    {
+      "id": "5b4071286d4d48c6b10e95a5bb149da7a9bc653355002b399d718e6051ea04a6",
+      "article_id": "3d4fe7703a2472162ebc7c94ea6ba33847007262aa0158f371d14b888bbe0033",
+      "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
+      "url": "https://arxiv.org/abs/2612.29452",
+      "source": "arXiv cs.LG",
+      "published_at": "2026-12-21T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "translator",
+          "name": "Translator",
+          "matched_terms": [
+            "language model"
+          ],
+          "match_strength": "strong",
+          "sector": "Media"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "legal",
+          "name": "Legal services",
+          "matched_terms": [
+            "law"
+          ],
+          "match_strength": "single-term"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Announcement — not proof of workplace adoption",
+      "review_status": "approved",
+      "created_at": "2026-12-21T06:13:07.849840+00:00"
+    },
+    {
+      "id": "20a10e5be0ede4e1784e6069f10e420acc8287f2b4aad1c965e4c37651b58c7f",
+      "article_id": "d9d02229ac98928d7767ad0ecfa32915ad17ec5f8a2d1a14d336f23e3c9d3858",
+      "title": "Consilient persona induction from observed behaviour for user simulation by language models",
+      "url": "https://arxiv.org/abs/2612.29581",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-21T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "translator",
+          "name": "Translator",
+          "matched_terms": [
+            "language model"
+          ],
+          "match_strength": "strong",
+          "sector": "Media"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
+      "review_status": "approved",
+      "created_at": "2026-12-21T06:13:07.723873+00:00"
+    },
     {
       "id": "3b0f7710c5ddb1c747d2e814cdf30309209170a930f3f9a5443c2e292702d9c0",
       "article_id": "db4a0cb4e02e81f2220241646f7c9bd125691809f0af8e89a74cf53e7cde2de1",
@@ -119,7 +212,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-20T05:49:43.277135+00:00"
+      "created_at": "2026-12-21T06:13:07.705728+00:00"
     },
     {
       "id": "952aaab88de67d96381bcbd8058cc947ec481fb0903235a1ea76263a652d8571",
@@ -237,7 +330,7 @@
       "impact_type": "General AI development",
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
-      "created_at": "2026-12-20T05:49:42.301004+00:00"
+      "created_at": "2026-12-21T06:13:06.618704+00:00"
     },
     {
       "id": "e0d6622a94eb8192aa912bd5139fa4b44c3188595c48b27d20d56c7222969589",
@@ -323,7 +416,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-20T05:49:42.526465+00:00"
+      "created_at": "2026-12-21T06:13:06.866554+00:00"
     },
     {
       "id": "112de54ebb6e646360f187a52d5f602b61742de6ca81cac638960035667578ee",
@@ -538,7 +631,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-20T05:49:42.957743+00:00"
+      "created_at": "2026-12-21T06:13:07.367700+00:00"
     },
     {
       "id": "81b4ce4762a9534fe63d6260bb5c37fa296bc4b19aa5cd926650c5d87bf99fdb",
@@ -604,7 +697,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-20T05:49:43.271142+00:00"
+      "created_at": "2026-12-21T06:13:07.699171+00:00"
     }
   ]
 }

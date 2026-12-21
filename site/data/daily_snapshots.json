@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T05:49:42.158879+00:00",
+  "generated_at": "2026-12-21T06:13:06.471805+00:00",
   "definition": {
     "approved_news_count": "Merged curated news published on this date (UTC).",
     "approved_impact_count": "All merged strong impact records as of this snapshot.",
@@ -29,6 +29,19 @@
       "country_mentions_count": 4,
       "category_breakdown": {},
       "created_at": "2026-12-20T05:49:42.158879+00:00",
+      "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc"
+    },
+    {
+      "snapshot_date": "2026-12-21",
+      "approved_news_count": 16,
+      "approved_impact_count": 13,
+      "occupation_topics_count": 9,
+      "sector_topics_count": 10,
+      "country_mentions_count": 4,
+      "category_breakdown": {
+        "Research papers": 16
+      },
+      "created_at": "2026-12-21T06:13:06.471805+00:00",
       "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc"
     }
   ]
