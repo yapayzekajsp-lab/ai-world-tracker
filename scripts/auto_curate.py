@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Conservative zero-cost auto-curator with safe JSON merge.
 Never wipes existing site/data/approved_news.json, approved_impacts.json, or
 daily_snapshots.json when running on a fresh GitHub Actions runner or when an
@@ -10,6 +10,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+from analyze_impact import filter_high_confidence
+from text_utils import clean_text
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "aiwt.sqlite"
@@ -106,6 +109,10 @@ def main():
     for item in existing_news_data.get("articles", []):
         key = item.get("url") or item.get("id")
         if key:
+            is_arxiv = "arxiv" in (item.get("source") or "").lower()
+            item = dict(item)
+            item["title"] = clean_text(item.get("title", ""), is_arxiv=is_arxiv)
+            item["description"] = clean_text(item.get("description", ""), is_arxiv=is_arxiv)
             news_map[key] = item
 
     new_news_rows = conn.execute(
@@ -116,6 +123,9 @@ def main():
     ).fetchall()
     for r in new_news_rows:
         d = dict(r)
+        is_arxiv = "arxiv" in (d.get("source") or "").lower()
+        d["title"] = clean_text(d.get("title", ""), is_arxiv=is_arxiv)
+        d["description"] = clean_text(d.get("description", ""), is_arxiv=is_arxiv)
         key = d.get("url") or d.get("id")
         if key:
             news_map[key] = d
@@ -152,8 +162,14 @@ def main():
     ).fetchall()
     for r in new_impact_rows:
         d = dict(r)
-        for k in ("occupations", "sectors", "countries"):
-            d[k] = safe_list(d[k])
+        is_arxiv = "arxiv" in (d.get("source") or "").lower()
+        d["title"] = clean_text(d.get("title", ""), is_arxiv=is_arxiv)
+        d["occupations"] = filter_high_confidence(safe_list(d["occupations"]))
+        d["sectors"] = filter_high_confidence(safe_list(d["sectors"]))
+        d["countries"] = safe_list(d["countries"])
+        # Require at least one surviving high-confidence occupation or sector
+        if not (d["occupations"] or d["sectors"]):
+            continue
         key = d.get("url") or d.get("id")
         if key:
             impact_map[key] = d
@@ -168,7 +184,7 @@ def main():
         json.dumps(
             {
                 "generated_at": now,
-                "note": "Merged rule-based strong (multi-word) topic matches; mentions do not prove workplace adoption or job displacement.",
+                "note": "Merged rule-based strong (multi-word) and corroborated topic matches; mentions do not prove workplace adoption or job displacement.",
                 "impacts": merged_impacts,
             },
             ensure_ascii=False,
@@ -208,7 +224,7 @@ def main():
         "country_mentions_count": len(cty_set),
         "category_breakdown": categories,
         "created_at": now,
-        "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc",
+        "definition_version": "v4-clean-text-case-aware-high-confidence-utc",
     }
 
     snap_by_date = {s["snapshot_date"]: s for s in existing_snap_data.get("snapshots", []) if s.get("snapshot_date")}
@@ -221,7 +237,7 @@ def main():
                 "generated_at": now,
                 "definition": {
                     "approved_news_count": "Merged curated news published on this date (UTC).",
-                    "approved_impact_count": "All merged strong impact records as of this snapshot.",
+                    "approved_impact_count": "All merged high-confidence impact records as of this snapshot.",
                     "occupation_topics_count": "Distinct occupations linked to merged evidence.",
                     "sector_topics_count": "Distinct sectors linked to merged evidence.",
                     "country_mentions_count": "Distinct countries mentioned in merged evidence.",

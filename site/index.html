@@ -5,138 +5,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI World Tracker — Dashboard</title>
 <meta name="description" content="Evidence-first tracker monitoring AI developments across 14 occupations, 12 sectors, and countries from 9 official and research RSS feeds.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/">
+<link rel="stylesheet" href="styles.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI World Tracker">
 <meta property="og:title" content="AI World Tracker — Daily AI Impact Dashboard">
 <meta property="og:description" content="Evidence-first tracker monitoring AI developments across 14 occupations, 12 sectors, and countries from 9 official and research RSS feeds.">
 <meta property="og:url" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/">
-<meta property="og:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.svg">
+<meta property="og:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI World Tracker — Daily AI Impact Dashboard">
 <meta name="twitter:description" content="Evidence-first tracker monitoring AI developments across 14 occupations, 12 sectors, and countries from 9 official and research RSS feeds.">
-<meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.svg">
-<style>
-:root{
-  --bg:#07111e;--bg2:#0b192b;--panel:#0e1e30;--panel2:#12253a;--line:#223a52;--line2:#2f4e6b;
-  --text:#edf5ff;--muted:#9fb2c8;--mint:#5ce2b9;--mint-soft:rgba(92,226,185,.12);
-  --blue:#8ebcff;--gold:#f4d39a;--gold-bg:#2c2416;--gold-line:#5e4a28;
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 520px at 88% -8%,#17395a,transparent 65%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
-.wrap{max-width:1160px;margin:auto;padding:22px 18px 56px}
-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0 18px;margin-bottom:18px}
-.brand{font-weight:850;letter-spacing:.05em;color:var(--text);text-decoration:none;font-size:15px}
-.brand span{color:var(--mint)}
-.brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin-top:2px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 13px;border-radius:9px;border:1px solid transparent;transition:all .15s}
-nav a:hover{color:var(--text);background:var(--panel2)}
-nav a.active{color:var(--mint);border-color:#2b5367;background:#102536}
-.eyebrow{font-size:10px;color:var(--mint);letter-spacing:.16em;text-transform:uppercase;font-weight:800}
-h1{font-size:clamp(34px,4.8vw,54px);line-height:1.05;letter-spacing:-.035em;margin:10px 0}
-h1 em{font-style:normal;color:var(--mint)}
-h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
-h3{font-size:16px;margin:6px 0}
-p{color:var(--muted);margin:0 0 10px}
-.muted{color:var(--muted)}
-.panel,.metric,.card{background:linear-gradient(155deg,#112338,#0c1928);border:1px solid var(--line);border-radius:16px;padding:18px}
-.notice{font-size:12px;color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-bg);padding:12px 15px;border-radius:11px;margin:18px 0}
-.search{width:100%;background:#0b1a29;color:var(--text);border:1px solid var(--line2);padding:11px 13px;border-radius:10px;font-size:14px;outline:none}
-.search:focus{border-color:var(--mint);box-shadow:0 0 0 2px rgba(92,226,185,.15)}
-.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #34516c;background:#0c1c2e;border-radius:999px;padding:4px 10px;font-size:11px;color:#cfe2f4;text-decoration:none;cursor:pointer;transition:all .15s}
-.chip:hover{border-color:var(--mint);color:var(--mint)}
-.chip.active{background:var(--mint-soft);border-color:var(--mint);color:var(--mint)}
-.chip.sec{border-color:#2e4f68;color:#9fc6ea}
-.chip.cty{border-color:#4d4b2f;color:#eed7a1}
-.btn-link{display:inline-flex;align-items:center;gap:6px;color:var(--mint);text-decoration:none;font-size:13px;font-weight:600}
-.btn-link:hover{text-decoration:underline}
-.empty{border:1px dashed #456078;padding:18px;border-radius:12px;color:var(--muted);font-size:13px}
-footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#8297ae;font-size:12px}
-
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:stretch;margin-top:10px}
-.lead{max-width:650px;font-size:16px;color:#b8c9dc}
-.counter{background:linear-gradient(145deg,#123345,#0d1b2b);border:1px solid #2b5367;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center}
-.counter small{font-size:10px;letter-spacing:.12em;color:#b0c8d3;text-transform:uppercase}
-.counter strong{font-size:44px;line-height:1.1;display:block;color:var(--mint);letter-spacing:-.04em;margin:6px 0 4px}.cov-meta{font-size:12px;color:#cfe2f4;font-weight:600;margin-bottom:8px}.cov-bar{height:9px;border-radius:999px;background:#091524;border:1px solid #224159;overflow:hidden;margin-bottom:10px}.cov-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#3ec29d,#5ce2b9);transition:width .6s ease}
-.counter p{font-size:12px;color:#b4c5d4;margin:0}
-.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 24px}
-.metric label{font-size:10px;color:var(--muted);letter-spacing:.1em;display:block}
-.metric b{font-size:28px;display:block;color:var(--mint);margin:4px 0 2px}
-.metric small{font-size:11px;color:var(--muted)}
-.section{margin:28px 0}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.bar-row{margin:10px 0}
-.bar-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:4px}
-.bar-top a{color:var(--text);text-decoration:none}.bar-top a:hover{color:var(--mint)}
-.bar-top span{color:var(--mint);font-weight:700}
-.bar-track{height:8px;border-radius:999px;background:#091524;overflow:hidden;border:1px solid #1e354b}
-.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#3ec29d,#5ce2b9)}
-.bar-fill.blue{background:linear-gradient(90deg,#5b95eb,#8ebcff)}
-.bar-fill.gold{background:linear-gradient(90deg,#d1a95e,#f4d39a)}
-.highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.hl-meta{font-size:11px;color:#8fa6bd;margin-bottom:6px}
-.hl-card p{font-size:13px;color:var(--muted);margin:6px 0 12px}
-.hl-card a{color:var(--blue);font-size:13px;text-decoration:none}.hl-card a:hover{text-decoration:underline}
-.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
-.job-link{display:block;color:inherit;text-decoration:none;border-radius:10px;padding:11px 10px;border-bottom:1px solid var(--line);transition:background .15s}
-.job-link:last-child{border-bottom:0}
-.job-link:hover{background:var(--panel2)}
-.job-link b{display:block;font-size:14px}
-.job-link small{color:var(--muted);font-size:12px}
-.job-arrow{float:right;color:var(--mint)}
-.def-item{padding:11px 0;border-bottom:1px solid var(--line)}.def-item:last-child{border-bottom:0}
-.def-item b{display:block;color:var(--text)}.def-item small{color:var(--muted);font-size:13px}
-.history{width:100%;border-collapse:collapse;font-size:13px}
-.history td,.history th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
-.history th{font-size:10px;color:var(--muted);letter-spacing:.08em}
-@media(max-width:920px){.charts,.highlights{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:740px){.hero,.grid-2{grid-template-columns:1fr}h1{font-size:36px}}
-
-.newsletter{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#123345,#0d1d2f);border:1px solid #2b5367;border-radius:16px;padding:20px 22px;margin:28px 0 8px}
-.newsletter h3{margin:0 0 4px;font-size:18px;color:#edf5ff}
-.newsletter p{margin:0;font-size:13px;color:#b4c5d4;max-width:560px}
-.newsletter a.nl-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#3ec29d,#5ce2b9);color:#06131f;font-weight:800;font-size:13px;text-decoration:none;padding:11px 18px;border-radius:10px;white-space:nowrap;transition:transform .15s,opacity .15s}
-.newsletter a.nl-btn:hover{transform:translateY(-1px);opacity:.94}
-</style>
+<meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
 </head>
 <body>
-<main class="wrap">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="wrap">
 <header>
-  <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI TRANSFORMATION COUNTER</small></a>
+  <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
   <nav aria-label="Primary navigation">
-    <a class="active" href="index.html">Dashboard</a>
+    <a class="active" href="index.html" aria-current="page">Dashboard</a>
     <a href="job-profile.html">Job Profiles</a>
     <a href="daily-brief.html">Daily Brief</a>
     <a href="impact-explorer.html">Impact Explorer</a>
-  
     <a href="methodology.html">Methodology</a>
   </nav>
 </header>
 
+<main id="main-content">
 <section class="hero">
   <div>
     <div class="eyebrow">Evidence-first · 9 tracked sources · 14 occupations</div>
     <h1>AI's impact,<br><em>day by day.</em></h1>
-    <p class="lead">Tracking official AI releases, research papers, and strong topic signals across occupations, sectors, and countries. No fabricated global automation percentages.</p>
-    <div class="muted" id="updated" style="font-size:12px">Loading latest snapshot…</div>
+    <p class="lead">Tracking official AI releases, research papers, and high-confidence topic signals across occupations, sectors, and countries. No fabricated global automation percentages.</p>
+    <div class="muted" id="updated" style="font-size:12px" aria-live="polite">Loading latest snapshot…</div>
   </div>
   <div class="counter">
     <small>TRACKED OCCUPATION COVERAGE</small>
     <strong id="covCount">— / 14</strong>
     <div class="cov-meta" id="covPct">Calculating live coverage…</div>
-    <div class="cov-bar" aria-label="Occupation coverage progress"><div class="cov-fill" id="covFill"></div></div>
-    <p>Not an automation rate — shows how many of the 14 tracked occupations have at least 1 strong curated match.</p>
+    <div class="cov-bar" role="progressbar" aria-label="Occupation coverage progress" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="covBar"><div class="cov-fill" id="covFill"></div></div>
+    <p>Not an automation rate — shows how many of the 14 tracked occupations have at least 1 high-confidence curated match.</p>
   </div>
 </section>
 
-<div class="notice">Counters track curated news and strong (multi-word) topic mentions, not actual automation rates or job losses. A country or job mention alone does not prove workplace adoption.</div>
+<div class="notice" role="note">Counters track curated news and high-confidence topic mentions, not actual automation rates or job losses. A country or job mention alone does not prove workplace adoption.</div>
 
-<section class="metrics">
+<section class="metrics" aria-label="Key metrics">
   <div class="metric"><label>STORIES TODAY</label><b id="mNews">—</b><small>Published today (UTC)</small></div>
   <div class="metric"><label>CURATED STORIES</label><b id="mTotalNews">—</b><small>In Daily Brief</small></div>
-  <div class="metric"><label>STRONG IMPACTS</label><b id="mImpact">—</b><small>Linked evidence cards</small></div>
+  <div class="metric"><label>IMPACT RECORDS</label><b id="mImpact">—</b><small>Linked evidence cards</small></div>
   <div class="metric"><label>JOB TOPICS</label><b id="mJobs">—</b><small>Of 14 tracked</small></div>
   <div class="metric"><label>SECTORS / COUNTRIES</label><b id="mSecCty">—</b><small>Distinct mentions</small></div>
 </section>
@@ -147,7 +68,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#
     <a class="btn-link" href="impact-explorer.html">Explore all signals →</a>
   </div>
   <div class="charts">
-    <div class="panel"><h3>Top mentioned occupations</h3><p style="font-size:12px">Click any bar to open its profile.</p><div id="chartOcc"><div class="empty">Loading…</div></div></div>
+    <div class="panel"><h3>Top mentioned occupations</h3><p style="font-size:12px">Select any bar to open its profile.</p><div id="chartOcc"><div class="empty">Loading…</div></div></div>
     <div class="panel"><h3>Impact signal types</h3><p style="font-size:12px">Rule-based classifications.</p><div id="chartSig"><div class="empty">Loading…</div></div></div>
     <div class="panel"><h3>Source balance (Daily Brief)</h3><p style="font-size:12px">Stories per RSS feed.</p><div id="chartSrc"><div class="empty">Loading…</div></div></div>
   </div>
@@ -165,14 +86,15 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#
   <div class="panel">
     <h2>Occupation explorer</h2>
     <p style="font-size:12px">Search all 14 tracked occupations to inspect tasks, skills, and linked evidence.</p>
-    <input class="search" id="jobSearch" placeholder="Search a job… (e.g. HR specialist, Accountant)">
-    <div id="jobList" style="margin-top:8px"></div>
+    <label class="sr-only" for="jobSearch">Search tracked occupations</label>
+    <input class="search" type="search" id="jobSearch" placeholder="Search a job… (e.g. HR specialist, Accountant)">
+    <div id="jobList" style="margin-top:8px" aria-live="polite"></div>
   </div>
   <div class="panel">
     <h2>How to read the tracker</h2>
+    <div class="def-item"><b>Exposure</b><small>Tasks overlap with AI capabilities, signaling potential relevance — not actual workplace use.</small></div>
     <div class="def-item"><b>Adoption</b><small>A defined organization or population reports actively using AI.</small></div>
-    <div class="def-item"><b>Exposure</b><small>Tasks overlap with AI capabilities, signaling potential relevance.</small></div>
-    <div class="def-item"><b>Automation</b><small>AI actually completes a defined task inside a measured workflow.</small></div>
+    <div class="def-item"><b>Automation</b><small>AI reliably completes a defined task inside a measured workflow.</small></div>
     <div class="def-item"><b>Transformation</b><small>Evidence indicates changed workflows, skills, or job responsibilities.</small></div>
   </div>
 </section>
@@ -180,7 +102,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#
 <section class="section">
   <h2>Daily history</h2>
   <p>UTC snapshots are retained by date without duplicating re-runs.</p>
-  <div class="panel" style="overflow:auto">
+  <p class="scroll-hint">Swipe horizontally to view all columns →</p>
+  <div class="panel table-wrap">
     <table class="history">
       <thead><tr><th>DATE</th><th>STORIES TODAY</th><th>IMPACT RECORDS</th><th>JOB TOPICS</th><th>SECTOR TOPICS</th><th>COUNTRY MENTIONS</th></tr></thead>
       <tbody id="history"></tbody>
@@ -196,8 +119,13 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#
   </div>
   <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer">Subscribe free ↗</a>
 </section>
-<footer>© 2026 AI WORLD TRACKER · Evidence-led · Source-linked · Automated daily at 08:15 Türkiye saati (05:15 UTC)</footer>
 </main>
+
+<footer>
+  <span>© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
+  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+</footer>
+</div>
 <script>
 const jobs=[
 ["Research scientist","Research","Literature review, experiment design, data analysis and scientific writing"],
@@ -218,10 +146,10 @@ const jobs=[
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function renderJobs(){
-  const q=document.getElementById("jobSearch").value.toLowerCase();
+  const q=document.getElementById("jobSearch").value.trim().toLowerCase();
   document.getElementById("jobList").innerHTML=jobs
     .filter(x=>x.join(" ").toLowerCase().includes(q))
-    .map(x=>`<a class="job-link" href="job-profile.html?job=${encodeURIComponent(x[0])}"><b>${esc(x[0])} <span class="job-arrow">↗</span></b><small>${esc(x[1])} · ${esc(x[2])}</small></a>`)
+    .map(x=>`<a class="job-link" href="job-profile.html?job=${encodeURIComponent(x[0])}"><b>${esc(x[0])} <span class="job-arrow" aria-hidden="true">↗</span></b><small>${esc(x[1])} · ${esc(x[2])}</small></a>`)
     .join("")||'<div class="empty">No matching jobs.</div>';
 }
 
@@ -258,7 +186,7 @@ async function loadAll(){
     const articles=Array.isArray(news.articles)?news.articles:[];
     const impacts=Array.isArray(imp.impacts)?imp.impacts:[];
 
-    document.getElementById("updated").textContent=last?`Latest snapshot (UTC): ${last.snapshot_date} · Auto-updated daily at 08:15 TRT`:"Ready for the first daily snapshot.";
+    document.getElementById("updated").textContent=last?`Latest snapshot (UTC): ${last.snapshot_date} · Updated daily at 08:15 TRT (05:15 UTC)`:"Ready for the first daily snapshot.";
     document.getElementById("mNews").textContent=last?last.approved_news_count:"0";
     document.getElementById("mTotalNews").textContent=articles.length;
     document.getElementById("mImpact").textContent=last?last.approved_impact_count:impacts.length;
@@ -270,17 +198,23 @@ async function loadAll(){
     const totalOcc=jobs.length;
     const covPct=totalOcc?Math.round((uniqueOcc/totalOcc)*100):0;
     document.getElementById("covCount").textContent=`${uniqueOcc} / ${totalOcc}`;
-    document.getElementById("covPct").textContent=`${covPct}% of tracked roles have strong linked signals`;
+    document.getElementById("covPct").textContent=`${covPct}% of tracked roles have high-confidence signals`;
     document.getElementById("covFill").style.width=`${covPct}%`;
+    document.getElementById("covBar").setAttribute("aria-valuenow",String(uniqueOcc));
+
     const sigLabels=impacts.map(x=>x.impact_type||"General AI development");
     const srcLabels=articles.map(x=>x.source||"Unknown");
     renderBars(document.getElementById("chartOcc"),countMap(occLabels),"",true);
     renderBars(document.getElementById("chartSig"),countMap(sigLabels),"gold",false);
     renderBars(document.getElementById("chartSrc"),countMap(srcLabels),"blue",false);
 
-    document.getElementById("highlights").innerHTML=articles.slice(0,3).map(x=>
-      `<article class="card hl-card"><div class="hl-meta">${esc(x.source||"Source")} · ${esc((x.published_at||"").slice(0,10))}</div><h3>${esc(x.title)}</h3><p>${esc((x.description||"").slice(0,180))}${(x.description||"").length>180?"…":""}</p><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Read original source ↗</a></article>`
-    ).join("")||'<div class="empty">No curated stories available yet.</div>';
+    document.getElementById("highlights").innerHTML=articles.slice(0,3).map(x=>{
+      const desc=(x.description||"").trim();
+      const summaryHtml=desc
+        ? `<p>${esc(desc.slice(0,180))}${desc.length>180?"…":""}</p>`
+        : `<p class="card-summary-empty">Summary not provided by publisher feed — open the original source to read.</p>`;
+      return `<article class="card hl-card"><div><div class="hl-meta">${esc(x.source||"Source")} · ${esc((x.published_at||"").slice(0,10)||"Date n/a")}</div><h3>${esc(x.title)}</h3>${summaryHtml}</div><a class="source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Read original source ↗</a></article>`;
+    }).join("")||'<div class="empty">No curated stories available yet.</div>';
 
     document.getElementById("history").innerHTML=snaps.slice().reverse().map(x=>
       `<tr><td>${esc(x.snapshot_date)}</td><td>${esc(x.approved_news_count)}</td><td>${esc(x.approved_impact_count)}</td><td>${esc(x.occupation_topics_count)}</td><td>${esc(x.sector_topics_count)}</td><td>${esc(x.country_mentions_count)}</td></tr>`

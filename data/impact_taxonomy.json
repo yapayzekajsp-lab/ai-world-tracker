@@ -5,13 +5,19 @@
       "name": "Software developer",
       "sector": "Technology",
       "keywords": [
+        "software developer",
+        "software engineering",
+        "software engineer",
+        "code generation",
+        "agentic coding",
+        "code review",
+        "coding agent",
+        "coding assistant",
         "software",
         "coding",
-        "code generation",
         "developer",
         "programming",
-        "debugging",
-        "agentic coding"
+        "debugging"
       ]
     },
     {
@@ -22,8 +28,10 @@
         "customer support",
         "customer service",
         "call center",
-        "chatbot",
-        "support agent"
+        "contact center",
+        "support agent",
+        "help desk",
+        "chatbot"
       ]
     },
     {
@@ -32,9 +40,11 @@
       "sector": "Creative",
       "keywords": [
         "graphic design",
+        "graphic designer",
         "image generation",
         "visual design",
-        "creative assets"
+        "creative assets",
+        "brand design"
       ]
     },
     {
@@ -43,10 +53,12 @@
       "sector": "Finance",
       "keywords": [
         "accounting",
+        "accountant",
         "bookkeeping",
-        "invoice",
+        "invoice processing",
         "financial reporting",
-        "tax preparation"
+        "tax preparation",
+        "audit workflow"
       ]
     },
     {
@@ -54,11 +66,13 @@
       "name": "Marketing specialist",
       "sector": "Marketing",
       "keywords": [
+        "marketing campaign",
+        "digital marketing",
+        "advertising campaign",
+        "content creation",
+        "marketing automation",
         "marketing",
         "advertising",
-        "campaign",
-        "content creation",
-        "personalization",
         "seo"
       ]
     },
@@ -68,10 +82,13 @@
       "sector": "Education",
       "keywords": [
         "teacher",
-        "education",
-        "tutoring",
+        "teaching assistant",
         "lesson plan",
-        "classroom"
+        "classroom",
+        "intelligent tutoring",
+        "ai tutoring",
+        "tutoring",
+        "k-12"
       ]
     },
     {
@@ -79,11 +96,14 @@
       "name": "Lawyer",
       "sector": "Legal",
       "keywords": [
-        "legal",
+        "lawyer",
+        "attorney",
         "law firm",
+        "legal research",
+        "legal workflow",
         "contract review",
         "litigation",
-        "compliance"
+        "regulatory compliance"
       ]
     },
     {
@@ -95,7 +115,8 @@
         "nursing",
         "clinical documentation",
         "patient care",
-        "hospital workflow"
+        "hospital workflow",
+        "clinical notes"
       ]
     },
     {
@@ -104,10 +125,11 @@
       "sector": "Technology",
       "keywords": [
         "data analyst",
-        "analytics",
         "business intelligence",
-        "dashboard",
-        "data analysis"
+        "data analysis",
+        "data analytics",
+        "bi dashboard",
+        "analytics"
       ]
     },
     {
@@ -115,10 +137,12 @@
       "name": "Sales representative",
       "sector": "Commerce",
       "keywords": [
-        "sales",
-        "crm",
+        "sales representative",
+        "sales team",
+        "sales pipeline",
         "lead generation",
-        "customer relationship"
+        "crm automation",
+        "sales outreach"
       ]
     },
     {
@@ -126,23 +150,37 @@
       "name": "Translator",
       "sector": "Media",
       "keywords": [
-        "translation",
-        "translator",
+        "machine translation",
+        "neural machine translation",
+        "translation workflow",
         "localization",
-        "multilingual",
-        "language model"
+        "translator",
+        "subtitling",
+        "dubbing",
+        "real-time translation"
       ]
     },
     {
       "id": "industrial_worker",
       "name": "Industrial production worker",
       "sector": "Manufacturing",
+      "exclude_phrases": [
+        "ai factory",
+        "ai factories",
+        "token factory",
+        "inference factory",
+        "data center factory"
+      ],
       "keywords": [
-        "manufacturing",
-        "factory",
         "industrial robot",
+        "industrial robotics",
         "quality inspection",
-        "production line"
+        "production line",
+        "predictive maintenance",
+        "assembly line",
+        "factory floor",
+        "manufacturing plant",
+        "manufacturing"
       ]
     },
     {
@@ -151,10 +189,13 @@
       "sector": "Research",
       "keywords": [
         "scientific research",
-        "researcher",
+        "scientific discovery",
+        "ai for science",
         "drug discovery",
+        "research scientist",
+        "laboratory workflow",
         "scientist",
-        "laboratory"
+        "researcher"
       ]
     },
     {
@@ -163,10 +204,12 @@
       "sector": "Business services",
       "keywords": [
         "human resources",
-        "recruitment",
-        "hiring",
         "resume screening",
-        "talent acquisition"
+        "talent acquisition",
+        "job applicant",
+        "recruiting workflow",
+        "recruitment",
+        "hiring"
       ]
     }
   ],
@@ -175,148 +218,181 @@
       "id": "technology",
       "name": "Technology",
       "keywords": [
+        "software engineering",
+        "data center",
+        "ai infrastructure",
+        "semiconductor",
+        "cybersecurity",
+        "cloud computing",
+        "ai chip",
         "software",
         "cloud",
-        "developer",
-        "coding",
-        "cybersecurity",
-        "data center",
-        "chip",
-        "semiconductor"
+        "coding"
       ]
     },
     {
       "id": "finance",
       "name": "Finance",
       "keywords": [
-        "bank",
-        "finance",
-        "financial",
-        "payment",
+        "financial services",
+        "financial reporting",
+        "investment bank",
+        "retail banking",
+        "banking",
         "insurance",
         "accounting",
-        "trading"
+        "fintech",
+        "algorithmic trading",
+        "payment processing"
       ]
     },
     {
       "id": "healthcare",
       "name": "Healthcare",
       "keywords": [
-        "health",
-        "medical",
-        "hospital",
-        "clinical",
-        "patient",
+        "healthcare",
         "drug discovery",
-        "pharma"
+        "clinical trial",
+        "clinical care",
+        "medical diagnosis",
+        "patient care",
+        "hospital",
+        "pharmacovigilance",
+        "biomedical",
+        "medical imaging"
       ]
     },
     {
       "id": "education",
       "name": "Education",
       "keywords": [
+        "higher education",
+        "online learning",
+        "special education",
         "education",
-        "school",
-        "university",
-        "teacher",
-        "student",
-        "learning",
-        "tutoring"
+        "classroom",
+        "tutoring",
+        "edtech",
+        "k-12",
+        "school district",
+        "university curriculum"
       ]
     },
     {
       "id": "manufacturing",
       "name": "Manufacturing",
+      "exclude_phrases": [
+        "ai factory",
+        "ai factories",
+        "token factory",
+        "inference factory"
+      ],
       "keywords": [
         "manufacturing",
-        "factory",
-        "industrial",
-        "robotics",
+        "industrial robotics",
         "supply chain",
-        "quality inspection"
+        "quality inspection",
+        "production line",
+        "factory floor",
+        "industrial automation",
+        "smart factory"
       ]
     },
     {
       "id": "retail",
       "name": "Retail & commerce",
       "keywords": [
-        "retail",
-        "ecommerce",
+        "retail store",
         "e-commerce",
-        "shopping",
-        "consumer",
-        "sales",
-        "customer service"
+        "ecommerce",
+        "online shopping",
+        "customer service",
+        "consumer retail",
+        "retail"
       ]
     },
     {
       "id": "transport",
       "name": "Transport & logistics",
       "keywords": [
-        "transport",
-        "logistics",
-        "shipping",
-        "fleet",
         "autonomous vehicle",
-        "warehouse"
+        "drone delivery",
+        "delivery fleet",
+        "supply chain",
+        "warehouse automation",
+        "freight logistics",
+        "logistics",
+        "shipping"
       ]
     },
     {
       "id": "media",
       "name": "Media & marketing",
       "keywords": [
-        "media",
-        "marketing",
+        "media industry",
+        "digital marketing",
+        "content creation",
+        "content moderation",
         "advertising",
+        "journalism",
+        "newsroom",
         "publishing",
-        "content",
-        "translation",
-        "design"
+        "marketing"
       ]
     },
     {
       "id": "legal",
       "name": "Legal services",
       "keywords": [
-        "legal",
-        "law",
-        "lawyer",
-        "contract",
-        "compliance",
-        "regulation"
+        "legal services",
+        "law firm",
+        "contract review",
+        "legal compliance",
+        "regulatory compliance",
+        "litigation",
+        "attorney",
+        "lawyer"
       ]
     },
     {
       "id": "public_sector",
       "name": "Public sector",
       "keywords": [
-        "government",
         "public sector",
+        "public service",
+        "government agency",
+        "federal government",
+        "national government",
         "municipal",
-        "public service"
+        "civil service"
       ]
     },
     {
       "id": "energy",
       "name": "Energy",
       "keywords": [
-        "energy",
         "power grid",
-        "electricity",
-        "oil",
-        "gas",
-        "renewable"
+        "grid congestion",
+        "renewable energy",
+        "clean energy",
+        "electric grid",
+        "energy storage",
+        "solar power",
+        "wind power",
+        "nuclear energy"
       ]
     },
     {
       "id": "agriculture",
       "name": "Agriculture",
       "keywords": [
+        "precision agriculture",
         "agriculture",
-        "farming",
-        "crop",
+        "smart farming",
+        "crop yield",
         "livestock",
-        "precision agriculture"
+        "agritech",
+        "agricultural sensor"
       ]
     }
   ],

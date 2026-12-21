@@ -1,65 +1,59 @@
 {
-  "generated_at": "2026-12-21T06:13:06.471805+00:00",
-  "note": "Merged rule-based strong (multi-word) topic matches; mentions do not prove workplace adoption or job displacement.",
+  "generated_at": "2026-12-21T20:14:16.041064+00:00",
+  "note": "Merged rule-based strong (multi-word) and corroborated topic matches; mentions do not prove workplace adoption or job displacement.",
   "impacts": [
     {
-      "id": "6e669967a665d277381c826679f6b621a6471b9c75955fdf99e24ea1d95c6142",
-      "article_id": "8ea08089aecaa3eebf348793ff84d821b21f2c4252c468440b64a8392da05247",
-      "title": "TTS-Route: Query-Adaptive Test-Time Scaling Graphs on the Fly",
-      "url": "https://arxiv.org/abs/2612.29495",
+      "id": "b705ecedc8dbf376c267fa98d082106695e006b00a1392a25e677c71f2fc6825",
+      "article_id": "9bfdc982d92671c8b1f8bcb93654960d92a80721a11e066f520dc6afe6773717",
+      "title": "Reinforcement Learning for Adaptive Dispatch Timing and Order Consolidation in Drone Delivery Fleets",
+      "url": "https://arxiv.org/abs/2612.29461",
       "source": "arXiv cs.LG",
       "published_at": "2026-12-21T05:00:00+00:00",
-      "occupations": [
-        {
-          "id": "translator",
-          "name": "Translator",
-          "matched_terms": [
-            "language model"
-          ],
-          "match_strength": "strong",
-          "sector": "Media"
-        }
-      ],
+      "occupations": [],
       "sectors": [
         {
-          "id": "education",
-          "name": "Education",
+          "id": "transport",
+          "name": "Transport & logistics",
           "matched_terms": [
-            "learning"
+            "delivery fleet",
+            "drone delivery"
           ],
-          "match_strength": "single-term"
+          "match_strength": "strong"
         }
       ],
       "countries": [],
       "impact_type": "General AI development",
-      "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
+      "evidence_level": "Announcement — not proof of workplace adoption",
       "review_status": "approved",
-      "created_at": "2026-12-21T06:13:07.949384+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "5b4071286d4d48c6b10e95a5bb149da7a9bc653355002b399d718e6051ea04a6",
-      "article_id": "3d4fe7703a2472162ebc7c94ea6ba33847007262aa0158f371d14b888bbe0033",
-      "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
-      "url": "https://arxiv.org/abs/2612.29452",
-      "source": "arXiv cs.LG",
-      "published_at": "2026-12-21T05:00:00+00:00",
+      "id": "d61d6235cd3c6a634049a2d9478184f1769f2bd1ff648b9fb7663c53345886ef",
+      "article_id": "3dbe4a82a40f394d4e45c6a21578d96878e27a41e631900a05c9d53215fe8dbf",
+      "title": "acumen: optimizing package-specific agentic skills",
+      "url": "https://arxiv.org/abs/2612.27552",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-18T05:00:00+00:00",
       "occupations": [
         {
-          "id": "translator",
-          "name": "Translator",
+          "id": "software_developer",
+          "name": "Software developer",
           "matched_terms": [
-            "language model"
+            "coding agent",
+            "software",
+            "coding"
           ],
           "match_strength": "strong",
-          "sector": "Media"
+          "sector": "Technology"
         }
       ],
       "sectors": [
         {
-          "id": "legal",
-          "name": "Legal services",
+          "id": "technology",
+          "name": "Technology",
           "matched_terms": [
-            "law"
+            "software",
+            "coding"
           ],
           "match_strength": "single-term"
         }
@@ -68,119 +62,34 @@
       "impact_type": "General AI development",
       "evidence_level": "Announcement — not proof of workplace adoption",
       "review_status": "approved",
-      "created_at": "2026-12-21T06:13:07.849840+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "20a10e5be0ede4e1784e6069f10e420acc8287f2b4aad1c965e4c37651b58c7f",
-      "article_id": "d9d02229ac98928d7767ad0ecfa32915ad17ec5f8a2d1a14d336f23e3c9d3858",
-      "title": "Consilient persona induction from observed behaviour for user simulation by language models",
-      "url": "https://arxiv.org/abs/2612.29581",
-      "source": "arXiv cs.AI",
-      "published_at": "2026-12-21T05:00:00+00:00",
-      "occupations": [
-        {
-          "id": "translator",
-          "name": "Translator",
-          "matched_terms": [
-            "language model"
-          ],
-          "match_strength": "strong",
-          "sector": "Media"
-        }
-      ],
-      "sectors": [],
-      "countries": [],
-      "impact_type": "General AI development",
-      "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
-      "review_status": "approved",
-      "created_at": "2026-12-21T06:13:07.723873+00:00"
-    },
-    {
-      "id": "3b0f7710c5ddb1c747d2e814cdf30309209170a930f3f9a5443c2e292702d9c0",
-      "article_id": "db4a0cb4e02e81f2220241646f7c9bd125691809f0af8e89a74cf53e7cde2de1",
-      "title": "Reliable Activation Steering under Sampling",
-      "url": "https://arxiv.org/abs/2612.27282",
-      "source": "arXiv cs.AI",
-      "published_at": "2026-12-18T05:00:00+00:00",
-      "occupations": [
-        {
-          "id": "translator",
-          "name": "Translator",
-          "matched_terms": [
-            "language model"
-          ],
-          "match_strength": "strong",
-          "sector": "Media"
-        }
-      ],
-      "sectors": [
-        {
-          "id": "education",
-          "name": "Education",
-          "matched_terms": [
-            "learning"
-          ],
-          "match_strength": "single-term"
-        }
-      ],
-      "countries": [],
-      "impact_type": "AI adoption signal",
-      "evidence_level": "General news signal — evidence not established",
-      "review_status": "approved",
-      "created_at": "2026-12-18T09:03:32.822920+00:00"
-    },
-    {
-      "id": "1ff5a8b99162c298beda076ec3b06582452ace13b44a824b906f1fbbf74ef45e",
-      "article_id": "f6e4b34b6bf3226be8e33afdcbdca053c039f57551aaf9172b288a36febf5263",
-      "title": "Model Compression and Inference Acceleration for Large Language Models: A Survey",
-      "url": "https://arxiv.org/abs/2612.27335",
+      "id": "775fb863e2d58f486711931ed56f923885e9da383d455f3da3249446cfc9381c",
+      "article_id": "657009360705162120dc1ce142ee8119cdacc30759837d5e16664d0ae2fb06cf",
+      "title": "Miro: Predicted Covariates as an Internal Reference for Forecast Revision in Time Series World Models",
+      "url": "https://arxiv.org/abs/2612.27313",
       "source": "arXiv cs.LG",
       "published_at": "2026-12-18T05:00:00+00:00",
-      "occupations": [
+      "occupations": [],
+      "sectors": [
         {
-          "id": "translator",
-          "name": "Translator",
+          "id": "energy",
+          "name": "Energy",
           "matched_terms": [
-            "language model"
+            "solar power"
           ],
-          "match_strength": "strong",
-          "sector": "Media"
+          "match_strength": "strong"
         }
       ],
-      "sectors": [],
-      "countries": [],
-      "impact_type": "AI adoption signal",
-      "evidence_level": "Research/report mentioned — inspect method and population",
-      "review_status": "approved",
-      "created_at": "2026-12-18T09:03:33.033159+00:00"
-    },
-    {
-      "id": "b80c4c8522a82c5e1ee766054952aa445bbb852b0f3d9fe1b1a594ddcb1f2078",
-      "article_id": "2be71c957c06311959d7efa24697f7a04e64a6da37ea530ee406b4affceec528",
-      "title": "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
-      "url": "https://arxiv.org/abs/2612.27260",
-      "source": "arXiv cs.AI",
-      "published_at": "2026-12-18T05:00:00+00:00",
-      "occupations": [
-        {
-          "id": "translator",
-          "name": "Translator",
-          "matched_terms": [
-            "language model"
-          ],
-          "match_strength": "strong",
-          "sector": "Media"
-        }
-      ],
-      "sectors": [],
       "countries": [],
       "impact_type": "General AI development",
-      "evidence_level": "Research/report mentioned — inspect method and population",
+      "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-18T09:03:32.808211+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "c0f2e97dd2ae0775e8f4db509fcc274f861ddf8273ad2f050a362ec059478d51",
+      "id": "cf08fc938263af53b3a309ea013e1ed649b0f032800c43dfb38d65956f5e210b",
       "article_id": "8c9f330a46e73988f5539ae5f4b40164589ab486efde9c7d89ea5d7ae1f2d367",
       "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
@@ -198,142 +107,52 @@
           "sector": "Technology"
         }
       ],
-      "sectors": [
-        {
-          "id": "technology",
-          "name": "Technology",
-          "matched_terms": [
-            "coding"
-          ],
-          "match_strength": "single-term"
-        }
-      ],
+      "sectors": [],
       "countries": [],
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-21T06:13:07.705728+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "952aaab88de67d96381bcbd8058cc947ec481fb0903235a1ea76263a652d8571",
-      "article_id": "5db6272260b5b1d6439e8fa6e204fd394d6280cfd16b318754f7dcafb62b10cd",
-      "title": "Expanding our safeguards on AI research",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "id": "c19f7dc994e392aa750dbe87ec09762d065a203642c77a227f20e89922704932",
+      "article_id": "968108183e4459e2a43fa6e942b8b301ed90ce0e7c2354caf67fa2e94877aece",
+      "title": "Introducing Claude Conjectures",
+      "url": "https://www.anthropic.com/conjectures",
       "source": "Anthropic News",
-      "published_at": "2026-12-18T00:00:00+00:00",
+      "published_at": "2026-12-17T00:00:00+00:00",
       "occupations": [
-        {
-          "id": "software_developer",
-          "name": "Software developer",
-          "matched_terms": [
-            "developer",
-            "coding"
-          ],
-          "match_strength": "single-term",
-          "sector": "Technology"
-        },
-        {
-          "id": "translator",
-          "name": "Translator",
-          "matched_terms": [
-            "language model"
-          ],
-          "match_strength": "strong",
-          "sector": "Media"
-        },
-        {
-          "id": "industrial_worker",
-          "name": "Industrial production worker",
-          "matched_terms": [
-            "factory"
-          ],
-          "match_strength": "single-term",
-          "sector": "Manufacturing"
-        },
         {
           "id": "research_scientist",
           "name": "Research scientist",
           "matched_terms": [
-            "researcher"
+            "scientific discovery",
+            "ai for science",
+            "researcher",
+            "scientist"
           ],
-          "match_strength": "single-term",
+          "match_strength": "strong",
           "sector": "Research"
         }
       ],
       "sectors": [
         {
-          "id": "technology",
-          "name": "Technology",
+          "id": "healthcare",
+          "name": "Healthcare",
           "matched_terms": [
-            "developer",
-            "coding",
-            "chip"
+            "clinical trial"
           ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "finance",
-          "name": "Finance",
-          "matched_terms": [
-            "financial"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "education",
-          "name": "Education",
-          "matched_terms": [
-            "learning"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "manufacturing",
-          "name": "Manufacturing",
-          "matched_terms": [
-            "factory"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "legal",
-          "name": "Legal services",
-          "matched_terms": [
-            "law"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "public_sector",
-          "name": "Public sector",
-          "matched_terms": [
-            "government"
-          ],
-          "match_strength": "single-term"
+          "match_strength": "strong"
         }
       ],
-      "countries": [
-        {
-          "name": "United States",
-          "matched_terms": [
-            "US"
-          ]
-        },
-        {
-          "name": "China",
-          "matched_terms": [
-            "Chinese",
-            "China"
-          ]
-        }
-      ],
-      "impact_type": "General AI development",
+      "countries": [],
+      "impact_type": "AI assistance signal",
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
-      "created_at": "2026-12-21T06:13:06.618704+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "e0d6622a94eb8192aa912bd5139fa4b44c3188595c48b27d20d56c7222969589",
+      "id": "145e346ee81b11f7e9affc39663243bff4fb2297913649b5145046689ab23732",
       "article_id": "5c9dcec20b1256f56ecac7b493b0d2788fe5ccbfe69eb7bba6767444e98ad921",
       "title": "Advancing the Model Hardware Standard with Arm",
       "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
@@ -354,10 +173,10 @@
           "id": "industrial_worker",
           "name": "Industrial production worker",
           "matched_terms": [
-            "manufacturing",
-            "factory"
+            "factory floor",
+            "manufacturing"
           ],
-          "match_strength": "single-term",
+          "match_strength": "strong",
           "sector": "Manufacturing"
         },
         {
@@ -376,12 +195,11 @@
           "id": "technology",
           "name": "Technology",
           "matched_terms": [
+            "cloud computing",
             "semiconductor",
             "data center",
-            "developer",
             "software",
-            "cloud",
-            "chip"
+            "cloud"
           ],
           "match_strength": "strong"
         },
@@ -397,54 +215,45 @@
           "id": "manufacturing",
           "name": "Manufacturing",
           "matched_terms": [
-            "manufacturing",
-            "robotics",
-            "factory"
+            "factory floor",
+            "manufacturing"
           ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "transport",
-          "name": "Transport & logistics",
-          "matched_terms": [
-            "fleet"
-          ],
-          "match_strength": "single-term"
+          "match_strength": "strong"
         }
       ],
       "countries": [],
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-21T06:13:06.866554+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "112de54ebb6e646360f187a52d5f602b61742de6ca81cac638960035667578ee",
-      "article_id": "b9e5fec142626c47881431d90fd731c8c9d6ce69bdd1d8392ac2a3002be3f6b8",
-      "title": "How scientists really use AI, according to new data",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "source": "Google AI Blog",
-      "published_at": "2026-12-15T15:00:00+00:00",
+      "id": "ba8693e3f0a4ee1dd665951fadcc0c3d8006bc6007fe87e7e82ffdd53c309046",
+      "article_id": "3616fe1f30d9be77c6d100a19f9aee2d17d810deae825829f266aa02503b1a91",
+      "title": "How Meesho lets AI clear low-risk pull requests",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "source": "OpenAI News",
+      "published_at": "2026-12-15T08:00:00+00:00",
       "occupations": [
         {
-          "id": "research_scientist",
-          "name": "Research scientist",
+          "id": "software_developer",
+          "name": "Software developer",
           "matched_terms": [
-            "scientist"
+            "code review"
           ],
-          "match_strength": "single-term",
-          "sector": "Research"
+          "match_strength": "strong",
+          "sector": "Technology"
         }
       ],
       "sectors": [],
       "countries": [],
       "impact_type": "General AI development",
-      "evidence_level": "Research/report mentioned — inspect method and population",
+      "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-16T19:25:16.311627+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "c8ea41c6ee1321d0bed28dc7e93e1ec4759ae1b53c401643243cf2a59a696f88",
+      "id": "990c91b2174d1ab7855a9e228740217244fbe13ade32e0a8548bcdb7994786cb",
       "article_id": "d91eccde267dad3a5b0e1e881700e99d8f88c0063098c6e68f3185595f783e9c",
       "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
       "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
@@ -460,62 +269,6 @@
           ],
           "match_strength": "single-term",
           "sector": "Technology"
-        },
-        {
-          "id": "customer_support",
-          "name": "Customer support agent",
-          "matched_terms": [
-            "chatbot"
-          ],
-          "match_strength": "single-term",
-          "sector": "Services"
-        },
-        {
-          "id": "marketing_specialist",
-          "name": "Marketing specialist",
-          "matched_terms": [
-            "marketing",
-            "campaign"
-          ],
-          "match_strength": "single-term",
-          "sector": "Marketing"
-        },
-        {
-          "id": "data_analyst",
-          "name": "Data analyst",
-          "matched_terms": [
-            "dashboard"
-          ],
-          "match_strength": "single-term",
-          "sector": "Technology"
-        },
-        {
-          "id": "sales_representative",
-          "name": "Sales representative",
-          "matched_terms": [
-            "customer relationship",
-            "crm"
-          ],
-          "match_strength": "strong",
-          "sector": "Commerce"
-        },
-        {
-          "id": "research_scientist",
-          "name": "Research scientist",
-          "matched_terms": [
-            "researcher"
-          ],
-          "match_strength": "single-term",
-          "sector": "Research"
-        },
-        {
-          "id": "hr_specialist",
-          "name": "HR specialist",
-          "matched_terms": [
-            "recruitment"
-          ],
-          "match_strength": "single-term",
-          "sector": "Business services"
         }
       ],
       "sectors": [
@@ -532,83 +285,23 @@
           "id": "finance",
           "name": "Finance",
           "matched_terms": [
-            "financial",
-            "insurance",
-            "finance",
-            "payment",
-            "bank"
+            "financial services",
+            "insurance"
           ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "healthcare",
-          "name": "Healthcare",
-          "matched_terms": [
-            "medical"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "education",
-          "name": "Education",
-          "matched_terms": [
-            "student"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "transport",
-          "name": "Transport & logistics",
-          "matched_terms": [
-            "logistics",
-            "fleet"
-          ],
-          "match_strength": "single-term"
+          "match_strength": "strong"
         },
         {
           "id": "media",
           "name": "Media & marketing",
           "matched_terms": [
+            "journalism",
             "publishing",
-            "marketing",
-            "content",
-            "design",
-            "media"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "legal",
-          "name": "Legal services",
-          "matched_terms": [
-            "contract"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "public_sector",
-          "name": "Public sector",
-          "matched_terms": [
-            "government"
-          ],
-          "match_strength": "single-term"
-        },
-        {
-          "id": "energy",
-          "name": "Energy",
-          "matched_terms": [
-            "energy"
+            "marketing"
           ],
           "match_strength": "single-term"
         }
       ],
       "countries": [
-        {
-          "name": "United States",
-          "matched_terms": [
-            "US"
-          ]
-        },
         {
           "name": "France",
           "matched_terms": [
@@ -631,10 +324,10 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-21T06:13:07.367700+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "81b4ce4762a9534fe63d6260bb5c37fa296bc4b19aa5cd926650c5d87bf99fdb",
+      "id": "f01d5e74b9e448bbd2e3f79f3c25e2cddfbd5be78a3d9f4dbf67722f8fd7e645",
       "article_id": "524450362f227dc36f565d6702f6fadbadae39bb94cdc9f14173cd256a7c784c",
       "title": "Easing power grid congestion",
       "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
@@ -646,6 +339,7 @@
           "id": "energy",
           "name": "Energy",
           "matched_terms": [
+            "grid congestion",
             "power grid"
           ],
           "match_strength": "strong"
@@ -655,26 +349,59 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-20T05:49:43.198373+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     },
     {
-      "id": "f9c2d2109a3ab51902e9ec0314ec1fb832c2fc1ec92a47fb013248c7a2960a78",
-      "article_id": "73171add5a3c4ea806053e5278cb59be6f38f575ffcae00c0e0f622f20d128a4",
-      "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
-      "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+      "id": "88287dff6ffd69d8e1c79a922b6c220d78280b1b9d501793b1fd63fb1fbc172e",
+      "article_id": "9790a7abdef8886999ddf16937d8c83e1f4ca1a85dd86eed139d2c5411d89bd0",
+      "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+      "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
       "source": "NVIDIA Blog",
-      "published_at": "2026-12-03T23:41:53+00:00",
+      "published_at": "2026-12-07T23:05:46+00:00",
       "occupations": [
         {
           "id": "industrial_worker",
           "name": "Industrial production worker",
           "matched_terms": [
-            "factory"
+            "factory floor",
+            "manufacturing"
           ],
-          "match_strength": "single-term",
+          "match_strength": "strong",
           "sector": "Manufacturing"
         }
       ],
+      "sectors": [
+        {
+          "id": "manufacturing",
+          "name": "Manufacturing",
+          "matched_terms": [
+            "factory floor",
+            "manufacturing"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "United States",
+          "matched_terms": [
+            "American"
+          ]
+        }
+      ],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
+    },
+    {
+      "id": "1c5b2369e620a4d0e7f89f41557975236c5d9bb0969c49cffccb330cbeb06b95",
+      "article_id": "73171add5a3c4ea806053e5278cb59be6f38f575ffcae00c0e0f622f20d128a4",
+      "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+      "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+      "source": "NVIDIA Blog",
+      "published_at": "2026-12-03T23:41:53+00:00",
+      "occupations": [],
       "sectors": [
         {
           "id": "technology",
@@ -683,21 +410,89 @@
             "data center"
           ],
           "match_strength": "strong"
-        },
-        {
-          "id": "manufacturing",
-          "name": "Manufacturing",
-          "matched_terms": [
-            "factory"
-          ],
-          "match_strength": "single-term"
         }
       ],
       "countries": [],
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-21T06:13:07.699171+00:00"
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
+    },
+    {
+      "id": "10a6ee20a179396ac811a4701ab4f5334808dc466e956901d9b6a7391357141e",
+      "article_id": "57d2201612bda9e5e939d0ec8c8d4399f3ed63532cfe5ac8eda09a16ddf3f9bf",
+      "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of...",
+      "url": "https://www.anthropic.com/news/ipo-close",
+      "source": "Anthropic News",
+      "published_at": "2026-11-20T00:00:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "finance",
+          "name": "Finance",
+          "matched_terms": [
+            "investment bank"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Announcement — not proof of workplace adoption",
+      "review_status": "approved",
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
+    },
+    {
+      "id": "a7b4951043aa26ecf6c8c918c9afda17414c0f61ed26576750cd19547a893920",
+      "article_id": "f0af412d7f7244e4438c41d03655d96857b87f8bf9c5c1264f1a4f35732863d9",
+      "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+      "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "source": "Microsoft Research",
+      "published_at": "2026-11-16T17:01:35+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "coding agent",
+            "coding"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
+    },
+    {
+      "id": "2ad230f501c09a4cf1b40d360ed687c936e1a1a1e2b27a4c457f2971596669ba",
+      "article_id": "d8c7edee1462a3a227c9ae592e9744ceb8b40c7b71bd61c4d6cc2164c009b91d",
+      "title": "Microsoft Research Focus – Edition #98",
+      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+      "source": "Microsoft Research",
+      "published_at": "2026-11-12T21:31:57+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "coding agent",
+            "coding"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
     }
   ]
 }

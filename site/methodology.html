@@ -5,74 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI World Tracker — Methodology</title>
 <meta name="description" content="How AI World Tracker collects 9 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/methodology.html">
+<link rel="stylesheet" href="styles.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI World Tracker">
 <meta property="og:title" content="AI World Tracker — Methodology & Data Sources">
 <meta property="og:description" content="How AI World Tracker collects 9 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
 <meta property="og:url" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/methodology.html">
-<meta property="og:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.svg">
+<meta property="og:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI World Tracker — Methodology & Data Sources">
 <meta name="twitter:description" content="How AI World Tracker collects 9 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
-<meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.svg">
-<style>
-:root{--bg:#07111e;--panel:#0e1e30;--panel2:#12253a;--line:#223a52;--text:#edf5ff;--muted:#9fb2c8;--mint:#5ce2b9;--blue:#8ebcff;--gold:#f4d39a}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 520px at 88% -8%,#17395a,transparent 65%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
-.wrap{max-width:1100px;margin:auto;padding:22px 18px 56px}
-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0 18px;margin-bottom:20px}
-.brand{font-weight:850;letter-spacing:.05em;color:var(--text);text-decoration:none;font-size:15px}.brand span{color:var(--mint)}
-.brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin-top:2px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 13px;border-radius:9px;border:1px solid transparent}
-nav a:hover{color:var(--text);background:var(--panel2)}
-nav a.active{color:var(--mint);border-color:#2b5367;background:#102536}
-.eyebrow{font-size:10px;color:var(--mint);letter-spacing:.16em;text-transform:uppercase;font-weight:800}
-h1{font-size:clamp(32px,4.5vw,48px);line-height:1.06;letter-spacing:-.03em;margin:10px 0}
-h1 em{font-style:normal;color:var(--mint)}
-h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}
-p{color:var(--muted);margin:0 0 10px}
-.section{margin:26px 0}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.card{background:linear-gradient(155deg,#112338,#0c1928);border:1px solid var(--line);border-radius:16px;padding:18px}
-.notice{font-size:13px;color:var(--gold);border:1px solid #5e4a28;background:#2c2416;padding:14px 16px;border-radius:12px;margin:18px 0}
-.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}
-.num{flex:0 0 28px;height:28px;border-radius:999px;background:#102536;border:1px solid #2b5367;color:var(--mint);display:grid;place-items:center;font-weight:800;font-size:13px}
-ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:5px 0}
-a.src{color:var(--blue);text-decoration:none}a.src:hover{text-decoration:underline}
-.pill{display:inline-block;border:1px solid #34516c;background:#0c1c2e;border-radius:999px;padding:4px 10px;font-size:12px;color:#cfe2f4;margin:3px 4px 3px 0;text-decoration:none}
-.pill:hover{border-color:var(--mint);color:var(--mint)}
-footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#8297ae;font-size:12px}
-@media(max-width:860px){.grid-4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.grid-2,.grid-4{grid-template-columns:1fr}}
-
-.newsletter{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#123345,#0d1d2f);border:1px solid #2b5367;border-radius:16px;padding:20px 22px;margin:28px 0 8px}
-.newsletter h3{margin:0 0 4px;font-size:18px;color:#edf5ff}
-.newsletter p{margin:0;font-size:13px;color:#b4c5d4;max-width:560px}
-.newsletter a.nl-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#3ec29d,#5ce2b9);color:#06131f;font-weight:800;font-size:13px;text-decoration:none;padding:11px 18px;border-radius:10px;white-space:nowrap;transition:transform .15s,opacity .15s}
-.newsletter a.nl-btn:hover{transform:translateY(-1px);opacity:.94}
-</style>
+<meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
 </head>
 <body>
-<main class="wrap">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="wrap">
 <header>
-  <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>METHODOLOGY & TRANSPARENCY</small></a>
+  <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
   <nav aria-label="Primary navigation">
     <a href="index.html">Dashboard</a>
     <a href="job-profile.html">Job Profiles</a>
     <a href="daily-brief.html">Daily Brief</a>
     <a href="impact-explorer.html">Impact Explorer</a>
-    <a class="active" href="methodology.html">Methodology</a>
+    <a class="active" href="methodology.html" aria-current="page">Methodology</a>
   </nav>
 </header>
 
+<main id="main-content">
 <div class="eyebrow">Open · Source-linked · Evidence-first</div>
 <h1>How this tracker <em>works.</em></h1>
 <p style="max-width:720px">AI World Tracker is an open, zero-budget monitoring site built to track verifiable public signals about AI across occupations, sectors, and countries — without inventing global automation percentages.</p>
 
-<div class="notice"><strong>Core rule:</strong> A news mention is not proof of workplace adoption, measured automation, causality, or job displacement. Every card links back to its original publisher so readers can inspect methodology and context.</div>
+<div class="notice" role="note"><strong>Core rule:</strong> A news mention is not proof of workplace adoption, measured automation, causality, or job displacement. Every card links back to its original publisher so readers can inspect methodology and context.</div>
 
 <section class="section">
   <h2>Four concepts we keep strictly separate</h2>
@@ -86,16 +54,16 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#
 </section>
 
 <section class="section">
-  <h2>Daily automated pipeline (08:15 Türkiye saati)</h2>
+  <h2>Daily automated pipeline (08:15 TRT / 05:15 UTC)</h2>
   <div class="card">
-    <div class="step"><div class="num">1</div><div><h3>RSS / Atom collection</h3><p>Every day at <strong>05:15 UTC (08:15 TRT)</strong>, GitHub Actions fetches 9 official and research feeds using Python standard libraries only.</p></div></div>
+    <div class="step"><div class="num">1</div><div><h3>RSS / Atom collection & cleanup</h3><p>Every day at <strong>05:15 UTC (08:15 TRT)</strong>, GitHub Actions fetches 9 official and research feeds using Python standard libraries only. HTML tags, arXiv RSS boilerplate prefixes, and inline LaTeX markers are cleaned automatically without altering currency values.</p></div></div>
     <div class="step"><div class="num">2</div><div><h3>Balanced curation</h3><p>Up to 8 most recent entries per source are selected for <em>Daily Brief</em> so high-volume academic feeds (arXiv) do not drown out publisher announcements.</p></div></div>
-    <div class="step"><div class="num">3</div><div><h3>Conservative impact mapping</h3><p>Titles and summaries are matched with plural-aware, Unicode-safe phrase checks against 14 occupations, 12 sectors, and countries. Only <strong>strong multi-word exact phrase matches</strong> (e.g., <em>resume screening</em>, <em>contract review</em>, <em>clinical documentation</em>) are auto-published to <em>Impact Explorer</em>.</p></div></div>
+    <div class="step"><div class="num">3</div><div><h3>High-confidence impact mapping</h3><p>Titles and summaries are matched with plural-aware, case-sensitive acronym checks (e.g., <em>US</em> vs. pronoun <em>us</em>) and context exclusion masks (e.g., excluding <em>machine learning</em> from Education and <em>AI factory</em> from Manufacturing). Only <strong>strong multi-word phrase matches</strong> or corroborated multi-term hits are published to <em>Impact Explorer</em>, with matched terms displayed transparently.</p></div></div>
     <div class="step"><div class="num">4</div><div><h3>UTC daily snapshot & publish</h3><p>Snapshot counters update by UTC date without duplicating re-runs, and GitHub Pages redeploys automatically within seconds.</p></div></div>
   </div>
 </section>
 
-<section class="section grid-2">
+<section class="section grid-equal-2">
   <div class="card">
     <h2>9 tracked RSS sources</h2>
     <ul class="clean">
@@ -151,7 +119,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:38px;color:#
   </div>
   <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer">Subscribe free ↗</a>
 </section>
-<footer>© 2026 AI WORLD TRACKER · Open source · Transparent methodology · <a class="src" href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a></footer>
 </main>
+
+<footer>
+  <span>© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
+  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+</footer>
+</div>
 </body>
 </html>
