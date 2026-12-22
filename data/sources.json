@@ -52,5 +52,23 @@
     "name": "arXiv cs.LG",
     "url": "https://rss.arxiv.org/rss/cs.LG",
     "category": "Research papers"
+  },
+  {
+    "id": "mit_technology_review",
+    "name": "MIT Technology Review AI",
+    "url": "https://www.technologyreview.com/feed/",
+    "category": "Industry & policy"
+  },
+  {
+    "id": "techcrunch_ai",
+    "name": "TechCrunch AI",
+    "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "category": "Business & startups"
+  },
+  {
+    "id": "ars_technica",
+    "name": "Ars Technica",
+    "url": "https://arstechnica.com/feed/",
+    "category": "General technology"
   }
 ]

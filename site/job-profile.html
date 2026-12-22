@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI World Tracker — Occupation Profile</title>
+<title data-i18n-title="meta.titleJob">AI World Tracker — Occupation Profile</title>
 <meta name="description" content="Explore tasks, skills, and source-linked AI signals for 14 tracked occupations including Research scientist, Software developer, Accountant, and HR specialist.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/job-profile.html">
@@ -33,61 +33,71 @@
     <a href="impact-explorer.html">Impact Explorer</a>
     <a href="methodology.html">Methodology</a>
   </nav>
+  <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
 </header>
 
 <main id="main-content">
 <div class="hero">
   <section>
-    <div class="eyebrow">Occupation intelligence</div>
+    <div class="eyebrow" data-i18n="job.eyebrow">Occupation intelligence</div>
     <h1 id="jobTitle">Research scientist</h1>
     <p id="jobSummary">Research · Literature review, experiment design, data analysis and scientific writing.</p>
-    <label class="eyebrow" style="color:var(--muted);display:block;margin-top:14px" for="jobSelect">Choose an occupation (14 tracked)</label>
+    <label class="eyebrow" style="color:var(--muted);display:block;margin-top:14px" for="jobSelect" data-i18n="job.chooseLabel">Choose an occupation (14 tracked)</label>
     <select id="jobSelect" class="job-select" style="margin-top:6px"></select>
   </section>
   <section class="panel">
-    <div class="eyebrow">Evidence snapshot</div>
-    <h2>Reviewed sources</h2>
-    <p id="snapshotText" aria-live="polite">Loading approved evidence…</p>
+    <div class="eyebrow" data-i18n="job.evidenceSnapshot">Evidence snapshot</div>
+    <h2 data-i18n="job.reviewedSources">Reviewed sources</h2>
+    <p id="snapshotText" aria-live="polite" data-i18n="job.loadingEvidence">Loading approved evidence…</p>
     <div id="counts" class="counts-grid"></div>
+    <div class="summary-actions" id="profileActions"></div>
   </section>
 </div>
 
-<div class="notice" role="note">A topic match is not proof of workplace adoption, measured automation, causality, job loss or a change in employment.</div>
+<div class="notice" role="note" data-i18n="job.notice">A topic match is not proof of workplace adoption, measured automation, causality, job loss or a change in employment.</div>
 
 <div class="cols">
   <section class="panel">
-    <h2>Tasks to monitor</h2>
-    <p>Investigation areas, not claims of proven workplace change.</p>
+    <h2 data-i18n="job.tasks">Tasks to monitor</h2>
+    <p data-i18n="job.tasksDesc">Investigation areas, not claims of proven workplace change.</p>
     <div id="tasksList"></div>
   </section>
   <section class="panel">
-    <h2>Skills to monitor</h2>
-    <p>Potentially relevant capabilities, not a measured ranking.</p>
+    <h2 data-i18n="job.skills">Skills to monitor</h2>
+    <p data-i18n="job.skillsDesc">Potentially relevant capabilities, not a measured ranking.</p>
     <div id="skillsList"></div>
   </section>
 </div>
 
 <section>
-  <h2>Approved evidence linked to this occupation</h2>
-  <p>Only high-confidence curated impact records are shown. Open the original source to verify context and methodology.</p>
+  <h2 data-i18n="job.evidenceTitle">Approved evidence linked to this occupation</h2>
+  <p data-i18n="job.evidenceDesc">Only high-confidence curated impact records are shown. Open the original source to verify context and methodology.</p>
   <div id="evidence" aria-live="polite"><div class="empty">Loading evidence records…</div></div>
+</section>
+
+<section class="panel" aria-label="Weekly digest">
+  <h3 id="substackTitle">Get weekly Research scientist digest via email</h3>
+  <p id="substackText">A short weekly email for Research scientist, curated from the same source-linked evidence shown here.</p>
+  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="job.substackCta">Subscribe to the weekly digest</a>
 </section>
 
 <section class="newsletter" aria-label="Weekly newsletter">
   <div>
     <div class="eyebrow" style="margin:0 0 5px">FREE WEEKLY DIGEST</div>
     <h3>AI World Tracker Weekly</h3>
-    <p>Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
+    <p data-i18n="common.newsletterText">Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
   </div>
-  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer">Subscribe free ↗</a>
+  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="common.subscribe">Subscribe free ↗</a>
 </section>
 </main>
 
 <footer>
-  <span>© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
-  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+  <span data-i18n="common.footer">© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
+  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer" data-i18n="common.github">View GitHub repository ↗</a>
 </footer>
 </div>
+<script src="i18n.js"></script>
+<script src="ui-utils.js"></script>
 <script>
 const profiles={
   research_scientist:{
@@ -326,7 +336,9 @@ const select=document.getElementById("jobSelect"),
       snapshot=document.getElementById("snapshotText");
 
 const slug=v=>String(v??"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = window.AWTUI.esc;
+const t=(key,vars)=>window.AWT.t(key,vars);
+const AWTUI=window.AWTUI;
 const norm=v=>String(v??"").trim().toLowerCase().replace(/[_-]+/g," ");
 
 Object.entries(profiles).forEach(([key,p])=>{
@@ -376,28 +388,62 @@ function render(updateUrl=false){
     return Array.isArray(a)&&a.some(x=>norm(x.id)===norm(key)||norm(x.name)===norm(p.name)||norm(x.id)===norm(p.name));
   });
 
+  const countLabels = Array.isArray(t("job.counts")) ? t("job.counts") : ["Approved records","Sources","Evidence labels"];
   counts.innerHTML=[
-    ["Approved records",found.length],
-    ["Sources",new Set(found.map(x=>x.source||"")).size],
-    ["Evidence labels",new Set(found.map(x=>x.evidence_level||"Unspecified")).size]
+    [countLabels[0],found.length],
+    [countLabels[1],new Set(found.map(x=>x.source||"")).size],
+    [countLabels[2],new Set(found.map(x=>x.evidence_level||"Unspecified")).size]
   ].map(([l,n])=>`<div class="metric" style="padding:14px"><div class="label">${esc(l)}</div><b>${n}</b></div>`).join("");
 
   snapshot.textContent=found.length
-    ? `${found.length} approved record(s) are linked to this occupation in the current reviewed dataset.`
-    : "No approved evidence records are currently linked to this occupation. This does not mean there is no AI activity.";
+    ? t("job.snapshotText", {n: found.length})
+    : t("job.noRecords");
+
+  const url = "https://yapayzekajsp-lab.github.io/ai-world-tracker/job-profile.html?job=" + encodeURIComponent(p.name);
+  const sourceCount = new Set(found.map(x=>x.source||"").filter(Boolean)).size;
+  const summaryText = window.AWT.getLang() === "tr"
+    ? p.name + " için AI World Tracker özeti: " + found.length + " kayıt, " + sourceCount + " kaynak — " + url
+    : "AI World Tracker summary for " + p.name + ": " + found.length + " records, " + sourceCount + " sources — " + url;
+  const shares = AWTUI.shareUrls(url, summaryText);
+  const actions = document.getElementById("profileActions");
+  if (actions) {
+    actions.innerHTML =
+      '<button type="button" class="copy-btn" id="profileCopy">' + esc(t("common.copySummary")) + "</button>" +
+      '<a class="share-btn" id="profileX" href="' + esc(shares.x) + '" target="_blank" rel="noopener noreferrer">' + esc(t("common.shareX")) + "</a>" +
+      '<a class="share-btn" id="profileLi" href="' + esc(shares.linkedin) + '" target="_blank" rel="noopener noreferrer">' + esc(t("common.shareLinkedIn")) + "</a>";
+    const copyBtn = document.getElementById("profileCopy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        AWTUI.copyText(summaryText).then(function () {
+          const old = copyBtn.textContent;
+          copyBtn.textContent = t("common.copied");
+          setTimeout(function () { copyBtn.textContent = old; }, 1600);
+        }).catch(function () {
+          copyBtn.textContent = t("common.copyFailed");
+          setTimeout(function () { copyBtn.textContent = t("common.copySummary"); }, 1600);
+        });
+      });
+    }
+  }
+
+  const subTitle = document.getElementById("substackTitle");
+  const subText = document.getElementById("substackText");
+  if (subTitle) subTitle.textContent = t("job.substackTitle", {occupation: p.name});
+  if (subText) subText.textContent = t("job.substackText", {occupation: p.name});
 
   if(!found.length){
-    evidence.innerHTML='<div class="empty">No approved evidence found for this occupation yet. The current reviewed dataset has no matching record.</div>';
+    evidence.innerHTML='<div class="empty">' + esc(t("job.noEvidence")) + '</div>';
     return;
   }
   evidence.innerHTML=found.map(r=>{
     const occMatch=(Array.isArray(r.occupations)?r.occupations:[]).find(x=>norm(x.id)===norm(key)||norm(x.name)===norm(p.name));
     const terms=(occMatch&&Array.isArray(occMatch.matched_terms))?occMatch.matched_terms:[];
-    const matchNote=terms.length?`<div class="match-note" style="margin:0 0 8px">Matched terms: ${esc(terms.join(", "))}</div>`:"";
-    return `<article class="story"><div class="eyebrow">${esc(r.impact_type||"AI development")} · ${esc(r.evidence_level||"Evidence label not supplied")}</div><h3>${esc(r.title||"Untitled source")}</h3><p>${esc(r.source||"Source not specified")} · ${esc((r.published_at||"").slice(0,10)||"Publication date unavailable")}</p>${matchNote}${r.url?`<a class="source-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Read original source ↗</a>`:""}</article>`;
+    const matchNote=terms.length?`<div class="match-note" style="margin:0 0 8px">${esc(t("job.matchTerms"))}: ${esc(terms.join(", "))}</div>`:"";
+    return `<article class="story"><div class="eyebrow">${esc(r.impact_type||t("job.genericImpact"))} · ${esc(r.evidence_level||t("job.genericEvidence"))}</div><h3>${esc(r.title||t("job.untitled"))}</h3><p>${esc(r.source||t("job.noSource"))} · ${esc((r.published_at||"").slice(0,10)||t("job.noDate"))}</p>${matchNote}${r.url?`<a class="source-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t("common.readSource"))} ↗</a>`:""}</article>`;
   }).join("");
 }
 
+window.AWT_RENDER=render;
 select.addEventListener("change",()=>render(true));
 render(false);
 
@@ -405,8 +451,8 @@ fetch("data/approved_impacts.json",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error("missing");return r.json();})
   .then(d=>{records=Array.isArray(d.impacts)?d.impacts:[];render(false);})
   .catch(()=>{
-    snapshot.textContent="The profile loaded, but approved evidence data could not be read.";
-    evidence.innerHTML='<div class="empty">Could not load site/data/approved_impacts.json. Run the impact export command and check the file path.</div>';
+    snapshot.textContent=t("job.dataLoadError");
+    evidence.innerHTML='<div class="empty">' + esc(t("job.noEvidenceData")) + '</div>';
   });
 </script>
 </body>

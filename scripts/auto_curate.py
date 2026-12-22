@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
+
 """Conservative zero-cost auto-curator with safe JSON merge.
 Never wipes existing site/data/approved_news.json, approved_impacts.json, or
 daily_snapshots.json when running on a fresh GitHub Actions runner or when an
 RSS feed temporarily fails.
 """
 import json
+import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -20,6 +23,7 @@ SITE_DATA = ROOT / "site" / "data"
 NEWS_JSON = SITE_DATA / "approved_news.json"
 IMPACTS_JSON = SITE_DATA / "approved_impacts.json"
 SNAP_JSON = SITE_DATA / "daily_snapshots.json"
+TAXONOMY = ROOT / "data" / "impact_taxonomy.json"
 
 MAX_PER_SOURCE = 8
 MAX_NEWS_TOTAL = 120
@@ -53,11 +57,44 @@ def has_strong_match(row):
     return False
 
 
+def _dedupe_key(item, index):
+    title = re.sub(r"\s+", " ", (item.get("title") or "").lower()).strip()
+    return title or item.get("url") or item.get("id") or f"__index_{index}"
+
+
+def _dedupe_better(candidate, current):
+    """Keep a description-rich copy, otherwise the newest publication."""
+    candidate_desc = bool((candidate.get("description") or "").strip())
+    current_desc = bool((current.get("description") or "").strip())
+    if candidate_desc != current_desc:
+        return candidate_desc
+    return (candidate.get("published_at") or "") > (current.get("published_at") or "")
+
+
+def dedupe_news(items):
+    """Collapse same-title duplicates, preferring a copy with a description."""
+    best = {}
+    order = []
+    for index, item in enumerate(items):
+        key = _dedupe_key(item, index)
+        if key not in best:
+            best[key] = item
+            order.append(key)
+        elif _dedupe_better(item, best[key]):
+            best[key] = item
+    return [best[key] for key in order]
+
+
 def main():
     if not DB.exists():
         raise SystemExit("Database not found. Run scripts/collect_news.py first.")
 
     SITE_DATA.mkdir(parents=True, exist_ok=True)
+    target_taxonomy = SITE_DATA / "impact_taxonomy.json"
+    if TAXONOMY.exists():
+        current_taxonomy = target_taxonomy.read_text(encoding="utf-8") if target_taxonomy.exists() else None
+        if current_taxonomy != TAXONOMY.read_text(encoding="utf-8"):
+            shutil.copyfile(TAXONOMY, target_taxonomy)
     now_dt = datetime.now(timezone.utc)
     now = now_dt.isoformat()
     today_utc = now_dt.date().isoformat()
@@ -135,6 +172,9 @@ def main():
         key=lambda x: (x.get("published_at") or "", x.get("title") or ""),
         reverse=True,
     )[:MAX_NEWS_TOTAL]
+    news_before_dedup = len(merged_news)
+    merged_news = dedupe_news(merged_news)
+    news_after_dedup = len(merged_news)
 
     NEWS_JSON.write_text(
         json.dumps(
@@ -253,7 +293,8 @@ def main():
 
     print(
         f"Merge auto-curation complete: {len(merged_news)} news total "
-        f"({len(today_news)} dated {today_utc}), {auto_count} new strong impacts approved "
+        f"({news_before_dedup} before dedup, {news_after_dedup} after dedup, "
+        f"{len(today_news)} dated {today_utc}), {auto_count} new strong impacts approved "
         f"({len(merged_impacts)} total), {len(occ_set)} occupations, {len(sec_set)} sectors, {len(cty_set)} countries."
     )
 

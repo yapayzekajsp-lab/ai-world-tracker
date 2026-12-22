@@ -1,7 +1,87 @@
 {
-  "generated_at": "2026-12-22T06:00:12.116634+00:00",
+  "generated_at": "2026-12-22T10:47:56.217249+00:00",
   "note": "Merged rule-based strong (multi-word) and corroborated topic matches; mentions do not prove workplace adoption or job displacement.",
   "impacts": [
+    {
+      "id": "5c11d6e81e964875034e0440c5e35af249a7c40c74c34b0ece77e6f642028ece",
+      "article_id": "86548285e7963ef57690b89750dc79edc1700ac0e5bb12885d6ed80fec681144",
+      "title": "AI in science: 5 existential questions, answered",
+      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2026-12-22T10:00:00+00:00",
+      "occupations": [
+        {
+          "id": "research_scientist",
+          "name": "Research scientist",
+          "matched_terms": [
+            "scientific research"
+          ],
+          "match_strength": "strong",
+          "sector": "Research"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-22T10:47:59.738524+00:00"
+    },
+    {
+      "id": "0204b5d75423f778e0f16d6951e04db1e5bb74e3c1f8ea642e706aeaadf65a0e",
+      "article_id": "329c8d706add49f03e7e7360eaaba323060ee4b44c1b4b8eeb3266422e078e1f",
+      "title": "Robots build solar farms as US solar power growth faces labor shortage",
+      "url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
+      "source": "Ars Technica",
+      "published_at": "2026-12-21T20:29:59+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "energy",
+          "name": "Energy",
+          "matched_terms": [
+            "solar power"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "United States",
+          "matched_terms": [
+            "US"
+          ]
+        }
+      ],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-22T09:59:13.118467+00:00"
+    },
+    {
+      "id": "9fbb1f3de4b1d9a065877ca3909e57a3b2aec0e72e921d619a2bb4020fa395be",
+      "article_id": "9e96c7e6476ea1c50dfc76b99aa8a3a2cb6c430d82808fc80a64efe04c880626",
+      "title": "The Download: AI’s hidden methane problem and our hunt for young innovators",
+      "url": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2026-12-21T13:10:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-22T09:59:13.017655+00:00"
+    },
     {
       "id": "b705ecedc8dbf376c267fa98d082106695e006b00a1392a25e677c71f2fc6825",
       "article_id": "9bfdc982d92671c8b1f8bcb93654960d92a80721a11e066f520dc6afe6773717",
@@ -60,7 +140,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:12.345371+00:00"
+      "created_at": "2026-12-22T09:59:10.392713+00:00"
     },
     {
       "id": "fe73e4e612a9c52e3c47405d8f6be50b507a486ba3d8163333d2ba48c08b061f",
@@ -158,7 +238,31 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:13.031001+00:00"
+      "created_at": "2026-12-22T09:59:11.270559+00:00"
+    },
+    {
+      "id": "9bb298ba5712189350c127bb561c1932d40fc73a5159a18d468403a9e1a7b1d9",
+      "article_id": "2770afebb155aae3e0e410c9a3b75b77b57d7f0e0d14e06584cf987dedf9905f",
+      "title": "The shocking methane math of the data center boom",
+      "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2026-12-18T10:00:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-22T09:59:13.046330+00:00"
     },
     {
       "id": "d61d6235cd3c6a634049a2d9478184f1769f2bd1ff648b9fb7663c53345886ef",
@@ -245,7 +349,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:14.357451+00:00"
+      "created_at": "2026-12-22T09:59:12.992558+00:00"
     },
     {
       "id": "c19f7dc994e392aa750dbe87ec09762d065a203642c77a227f20e89922704932",
@@ -282,7 +386,7 @@
       "impact_type": "AI assistance signal",
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:13.406712+00:00"
+      "created_at": "2026-12-22T09:59:11.748381+00:00"
     },
     {
       "id": "145e346ee81b11f7e9affc39663243bff4fb2297913649b5145046689ab23732",
@@ -358,7 +462,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:13.439331+00:00"
+      "created_at": "2026-12-22T09:59:11.789786+00:00"
     },
     {
       "id": "ba8693e3f0a4ee1dd665951fadcc0c3d8006bc6007fe87e7e82ffdd53c309046",
@@ -457,7 +561,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:14.029296+00:00"
+      "created_at": "2026-12-22T09:59:12.545150+00:00"
     },
     {
       "id": "f01d5e74b9e448bbd2e3f79f3c25e2cddfbd5be78a3d9f4dbf67722f8fd7e645",
@@ -482,7 +586,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T09:59:12.843584+00:00"
     },
     {
       "id": "88287dff6ffd69d8e1c79a922b6c220d78280b1b9d501793b1fd63fb1fbc172e",
@@ -525,7 +629,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:14.328705+00:00"
+      "created_at": "2026-12-22T09:59:12.952797+00:00"
     },
     {
       "id": "1c5b2369e620a4d0e7f89f41557975236c5d9bb0969c49cffccb330cbeb06b95",
@@ -549,7 +653,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:14.345889+00:00"
+      "created_at": "2026-12-22T09:59:12.976439+00:00"
     },
     {
       "id": "10a6ee20a179396ac811a4701ab4f5334808dc466e956901d9b6a7391357141e",
@@ -599,7 +703,7 @@
       "impact_type": "General AI development",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:14.287026+00:00"
+      "created_at": "2026-12-22T09:59:12.896176+00:00"
     },
     {
       "id": "2ad230f501c09a4cf1b40d360ed687c936e1a1a1e2b27a4c457f2971596669ba",
@@ -625,7 +729,7 @@
       "impact_type": "General AI development",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-22T06:00:14.291774+00:00"
+      "created_at": "2026-12-22T09:59:12.902776+00:00"
     }
   ]
 }

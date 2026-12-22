@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI World Tracker — Methodology</title>
+<title data-i18n-title="meta.titleMethodology">AI World Tracker — Methodology</title>
 <meta name="description" content="How AI World Tracker collects 9 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/methodology.html">
@@ -33,39 +33,40 @@
     <a href="impact-explorer.html">Impact Explorer</a>
     <a class="active" href="methodology.html" aria-current="page">Methodology</a>
   </nav>
+  <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
 </header>
 
 <main id="main-content">
-<div class="eyebrow">Open · Source-linked · Evidence-first</div>
-<h1>How this tracker <em>works.</em></h1>
-<p style="max-width:720px">AI World Tracker is an open, zero-budget monitoring site built to track verifiable public signals about AI across occupations, sectors, and countries — without inventing global automation percentages.</p>
+<div class="eyebrow" data-i18n="method.eyebrow">Open · Source-linked · Evidence-first</div>
+<h1 data-i18n-html="method.h1">How this tracker <em>works.</em></h1>
+<p style="max-width:720px" data-i18n="method.intro">AI World Tracker is an open, zero-budget monitoring site built to track verifiable public signals about AI across occupations, sectors, and countries — without inventing global automation percentages.</p>
 
-<div class="notice" role="note"><strong>Core rule:</strong> A news mention is not proof of workplace adoption, measured automation, causality, or job displacement. Every card links back to its original publisher so readers can inspect methodology and context.</div>
+<div class="notice" role="note" data-i18n-html="method.notice"><strong>Core rule:</strong> A news mention is not proof of workplace adoption, measured automation, causality, or job displacement. Every card links back to its original publisher so readers can inspect methodology and context.</div>
 
 <section class="section">
-  <h2>Four concepts we keep strictly separate</h2>
-  <p>Public headlines frequently blur these ideas together. Our taxonomy distinguishes them explicitly:</p>
+  <h2 data-i18n="method.conceptsTitle">Four concepts we keep strictly separate</h2>
+  <p data-i18n="method.conceptsDesc">Public headlines frequently blur these ideas together. Our taxonomy distinguishes them explicitly:</p>
   <div class="grid-4">
-    <div class="card"><h3>Exposure</h3><p>Tasks overlap with AI capabilities, signaling potential relevance — not actual workplace use.</p></div>
-    <div class="card"><h3>Adoption</h3><p>A defined organization, workforce, or study population reports actively using AI.</p></div>
-    <div class="card"><h3>Automation</h3><p>AI reliably completes a defined task inside a measured operational workflow.</p></div>
-    <div class="card"><h3>Transformation</h3><p>Evidence shows shifts in job tasks, workflows, required skills, or role responsibilities.</p></div>
+    <div class="card"><h3 data-i18n="method.exposure">Exposure</h3><p data-i18n="method.exposureDesc">Tasks overlap with AI capabilities, signaling potential relevance — not actual workplace use.</p></div>
+    <div class="card"><h3 data-i18n="method.adoption">Adoption</h3><p data-i18n="method.adoptionDesc">A defined organization, workforce, or study population reports actively using AI.</p></div>
+    <div class="card"><h3 data-i18n="method.automation">Automation</h3><p data-i18n="method.automationDesc">AI reliably completes a defined task inside a measured operational workflow.</p></div>
+    <div class="card"><h3 data-i18n="method.transformation">Transformation</h3><p data-i18n="method.transformationDesc">Evidence shows shifts in job tasks, workflows, required skills, or role responsibilities.</p></div>
   </div>
 </section>
 
 <section class="section">
-  <h2>Daily automated pipeline (08:15 TRT / 05:15 UTC)</h2>
+  <h2 data-i18n="method.pipelineTitle">Daily automated pipeline (08:15 TRT / 05:15 UTC)</h2>
   <div class="card">
-    <div class="step"><div class="num">1</div><div><h3>RSS / Atom collection & cleanup</h3><p>Every day at <strong>05:15 UTC (08:15 TRT)</strong>, GitHub Actions fetches 9 official and research feeds using Python standard libraries only. HTML tags, arXiv RSS boilerplate prefixes, and inline LaTeX markers are cleaned automatically without altering currency values.</p></div></div>
-    <div class="step"><div class="num">2</div><div><h3>Balanced curation</h3><p>Up to 8 most recent entries per source are selected for <em>Daily Brief</em> so high-volume academic feeds (arXiv) do not drown out publisher announcements.</p></div></div>
-    <div class="step"><div class="num">3</div><div><h3>High-confidence impact mapping</h3><p>Titles and summaries are matched with plural-aware, case-sensitive acronym checks (e.g., <em>US</em> vs. pronoun <em>us</em>) and context exclusion masks (e.g., excluding <em>machine learning</em> from Education and <em>AI factory</em> from Manufacturing). Only <strong>strong multi-word phrase matches</strong> or corroborated multi-term hits are published to <em>Impact Explorer</em>, with matched terms displayed transparently.</p></div></div>
-    <div class="step"><div class="num">4</div><div><h3>UTC daily snapshot & publish</h3><p>Snapshot counters update by UTC date without duplicating re-runs, and GitHub Pages redeploys automatically within seconds.</p></div></div>
+    <div class="step"><div class="num">1</div><div><h3 data-i18n="method.step1Title">RSS / Atom collection & cleanup</h3><p data-i18n="method.step1Desc">Every day at <strong>05:15 UTC (08:15 TRT)</strong>, GitHub Actions fetches 9 official and research feeds using Python standard libraries only. HTML tags, arXiv RSS boilerplate prefixes, and inline LaTeX markers are cleaned automatically without altering currency values.</p></div></div>
+    <div class="step"><div class="num">2</div><div><h3 data-i18n="method.step2Title">Balanced curation</h3><p data-i18n="method.step2Desc">Up to 8 most recent entries per source are selected for <em>Daily Brief</em> so high-volume academic feeds (arXiv) do not drown out publisher announcements.</p></div></div>
+    <div class="step"><div class="num">3</div><div><h3 data-i18n="method.step3Title">High-confidence impact mapping</h3><p data-i18n="method.step3Desc">Titles and summaries are matched with plural-aware, case-sensitive acronym checks (e.g., <em>US</em> vs. pronoun <em>us</em>) and context exclusion masks (e.g., excluding <em>machine learning</em> from Education and <em>AI factory</em> from Manufacturing). Only <strong>strong multi-word phrase matches</strong> or corroborated multi-term hits are published to <em>Impact Explorer</em>, with matched terms displayed transparently.</p></div></div>
+    <div class="step"><div class="num">4</div><div><h3 data-i18n="method.step4Title">UTC daily snapshot & publish</h3><p data-i18n="method.step4Desc">Snapshot counters update by UTC date without duplicating re-runs, and GitHub Pages redeploys automatically within seconds.</p></div></div>
   </div>
 </section>
 
 <section class="section grid-equal-2">
   <div class="card">
-    <h2>9 tracked RSS sources</h2>
+    <h2 data-i18n="method.sourcesTitle">9 tracked RSS sources</h2>
     <ul class="clean">
       <li><a class="src" href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">OpenAI News</a> — official feed</li>
       <li><a class="src" href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic News</a> — community RSS mirror (no official Anthropic RSS)</li>
@@ -76,23 +77,26 @@
       <li><a class="src" href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer">Hugging Face Blog</a> — official feed</li>
       <li><a class="src" href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener noreferrer">arXiv cs.AI</a> — official RSS</li>
       <li><a class="src" href="https://arxiv.org/list/cs.LG/recent" target="_blank" rel="noopener noreferrer">arXiv cs.LG</a> — official RSS</li>
+      <li><a class="src" href="https://www.technologyreview.com/" target="_blank" rel="noopener noreferrer">MIT Technology Review AI</a> — verified RSS feed</li>
+      <li><a class="src" href="https://techcrunch.com/category/artificial-intelligence/" target="_blank" rel="noopener noreferrer">TechCrunch AI</a> — verified RSS feed</li>
+      <li><a class="src" href="https://arstechnica.com/" target="_blank" rel="noopener noreferrer">Ars Technica</a> — verified RSS feed</li>
     </ul>
   </div>
   <div class="card">
-    <h2>What we do not claim</h2>
+    <h2 data-i18n="method.whatTitle">What we do not claim</h2>
     <ul class="clean">
-      <li>No fabricated "global share of work automated by AI" percentage.</li>
-      <li>A country mention in an article does not establish national AI adoption.</li>
-      <li>An occupation mention does not prove wage changes or layoffs.</li>
-      <li>Rule-based topic matches are discovery signals, not causal or economic estimates.</li>
-      <li><strong>Open code:</strong> Anyone can inspect the full pipeline, taxonomy, and update history in the public GitHub repository.</li>
+      <li data-i18n="method.what1">No fabricated "global share of work automated by AI" percentage.</li>
+      <li data-i18n="method.what2">A country mention in an article does not establish national AI adoption.</li>
+      <li data-i18n="method.what3">An occupation mention does not prove wage changes or layoffs.</li>
+      <li data-i18n="method.what4">Rule-based topic matches are discovery signals, not causal or economic estimates.</li>
+      <li data-i18n-html="method.what5"><strong>Open code:</strong> Anyone can inspect the full pipeline, taxonomy, and update history in the public GitHub repository.</li>
     </ul>
   </div>
 </section>
 
 <section class="section">
-  <h2>14 tracked occupations</h2>
-  <p>Select any role to inspect monitored tasks, skills, and linked evidence:</p>
+  <h2 data-i18n="method.occupationsTitle">14 tracked occupations</h2>
+  <p data-i18n="method.occupationsDesc">Select any role to inspect monitored tasks, skills, and linked evidence:</p>
   <div class="card">
     <a class="pill" href="job-profile.html?job=Research%20scientist">Research scientist</a>
     <a class="pill" href="job-profile.html?job=Software%20developer">Software developer</a>
@@ -115,16 +119,17 @@
   <div>
     <div class="eyebrow" style="margin:0 0 5px">FREE WEEKLY DIGEST</div>
     <h3>AI World Tracker Weekly</h3>
-    <p>Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
+    <p data-i18n="common.newsletterText">Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
   </div>
-  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer">Subscribe free ↗</a>
+  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="common.subscribe">Subscribe free ↗</a>
 </section>
 </main>
 
 <footer>
-  <span>© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
-  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+  <span data-i18n="common.footer">© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
+  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer" data-i18n="common.github">View GitHub repository ↗</a>
 </footer>
 </div>
+<script src="i18n.js"></script>
 </body>
 </html>

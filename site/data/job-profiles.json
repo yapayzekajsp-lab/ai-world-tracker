@@ -1,0 +1,593 @@
+{
+  "generated_from": "site/job-profile.html profiles",
+  "jobs": [
+    {
+      "id": "research_scientist",
+      "name": "Research scientist",
+      "summary": "Research · Literature review, experiment design, data analysis and scientific writing.",
+      "tasks": [
+        [
+          "Research discovery",
+          "Literature search, summarisation and finding prior work."
+        ],
+        [
+          "Data and analysis",
+          "Data cleaning, coding support, statistical exploration and visualisation."
+        ],
+        [
+          "Experiment workflow",
+          "Protocol drafting, simulation support and documentation."
+        ],
+        [
+          "Scientific communication",
+          "Drafting, editing, translation and report preparation."
+        ]
+      ],
+      "skills": [
+        [
+          "AI output verification",
+          "Checking claims, references, calculations and reproducibility."
+        ],
+        [
+          "Research data literacy",
+          "Understanding data quality, methods, bias and uncertainty."
+        ],
+        [
+          "Domain judgement",
+          "Framing useful questions and interpreting results."
+        ],
+        [
+          "Responsible research",
+          "Privacy, intellectual property, attribution and disclosure."
+        ]
+      ],
+      "topSkill": "AI output verification"
+    },
+    {
+      "id": "software_developer",
+      "name": "Software developer",
+      "summary": "Technology · Code assistance, testing, debugging and review.",
+      "tasks": [
+        [
+          "Code generation & refactoring",
+          "Boilerplate writing, autocomplete and legacy code updates."
+        ],
+        [
+          "Testing & QA support",
+          "Drafting unit tests, edge-case generation and regression checks."
+        ],
+        [
+          "Debugging & triage",
+          "Log summarisation, root-cause hints and issue classification."
+        ],
+        [
+          "Documentation",
+          "Generating API specs, code comments and runbooks."
+        ]
+      ],
+      "skills": [
+        [
+          "Code review & verification",
+          "Auditing AI-generated code for correctness and security."
+        ],
+        [
+          "System architecture",
+          "Designing reliable, maintainable software beyond single snippets."
+        ],
+        [
+          "Security awareness",
+          "Catching vulnerabilities, secret leaks and unsafe dependencies."
+        ],
+        [
+          "AI tooling fluency",
+          "Prompting, evaluating and integrating coding agents safely."
+        ]
+      ],
+      "topSkill": "Code review & verification"
+    },
+    {
+      "id": "customer_support_agent",
+      "name": "Customer support agent",
+      "summary": "Services · AI-assisted responses, routing and escalation.",
+      "tasks": [
+        [
+          "Response drafting",
+          "Suggested replies, tone adjustment and knowledge-base lookup."
+        ],
+        [
+          "Ticket routing & triage",
+          "Intent classification, urgency scoring and queue assignment."
+        ],
+        [
+          "Self-service deflection",
+          "Chatbot handling of routine status and FAQ inquiries."
+        ],
+        [
+          "Case summarisation",
+          "Recapping long threads for handoffs and CRM logging."
+        ]
+      ],
+      "skills": [
+        [
+          "Empathy & de-escalation",
+          "Handling frustrated or sensitive customer interactions."
+        ],
+        [
+          "Escalation judgement",
+          "Knowing when automation should hand off to a human."
+        ],
+        [
+          "Fact checking",
+          "Verifying AI-suggested policies, refunds and timelines."
+        ],
+        [
+          "Product expertise",
+          "Solving novel edge cases outside standard documentation."
+        ]
+      ],
+      "topSkill": "Empathy & de-escalation"
+    },
+    {
+      "id": "graphic_designer",
+      "name": "Graphic designer",
+      "summary": "Creative · Image generation, layout drafts and creative iteration.",
+      "tasks": [
+        [
+          "Concept exploration",
+          "Moodboards, quick visual drafts and style variations."
+        ],
+        [
+          "Asset production",
+          "Resizing, background removal and social format adaptation."
+        ],
+        [
+          "Layout prototyping",
+          "Wireframe suggestions and campaign composition options."
+        ],
+        [
+          "Copy-visual pairing",
+          "Testing headlines alongside imagery for clarity."
+        ]
+      ],
+      "skills": [
+        [
+          "Creative direction",
+          "Maintaining originality, taste and coherent visual identity."
+        ],
+        [
+          "Brand consistency",
+          "Ensuring typography, colour and tone match guidelines."
+        ],
+        [
+          "Copyright & licensing",
+          "Managing attribution, dataset ethics and commercial rights."
+        ],
+        [
+          "Artistic refinement",
+          "Final editing, colour accuracy and print/digital polish."
+        ]
+      ],
+      "topSkill": "Creative direction"
+    },
+    {
+      "id": "accountant",
+      "name": "Accountant",
+      "summary": "Finance · Document processing, reconciliation and reporting.",
+      "tasks": [
+        [
+          "Invoice & document capture",
+          "Extracting line items from receipts, invoices and PDFs."
+        ],
+        [
+          "Reconciliation support",
+          "Flagging mismatched transactions and duplicate entries."
+        ],
+        [
+          "Reporting drafts",
+          "Summarizing variance drivers and periodic financial statements."
+        ],
+        [
+          "Compliance checklists",
+          "Cross-checking documentation against standard rules."
+        ]
+      ],
+      "skills": [
+        [
+          "Financial audit judgement",
+          "Validating estimates, accruals and material anomalies."
+        ],
+        [
+          "Regulatory knowledge",
+          "Staying current on tax, GAAP/IFRS and statutory filings."
+        ],
+        [
+          "Data integrity & controls",
+          "Preventing silent errors in automated pipelines."
+        ],
+        [
+          "Advisory communication",
+          "Explaining risks and trade-offs to business stakeholders."
+        ]
+      ],
+      "topSkill": "Financial audit judgement"
+    },
+    {
+      "id": "marketing_specialist",
+      "name": "Marketing specialist",
+      "summary": "Marketing · Campaign analysis, personalization and content workflows.",
+      "tasks": [
+        [
+          "Content drafting",
+          "Adapting campaign copy, emails and social variations."
+        ],
+        [
+          "Audience segmentation",
+          "Grouping leads and personalising messaging."
+        ],
+        [
+          "Performance analysis",
+          "Summarising attribution, CTR and conversion trends."
+        ],
+        [
+          "SEO & research",
+          "Topic clustering, keyword mapping and competitor scans."
+        ]
+      ],
+      "skills": [
+        [
+          "Brand voice & ethics",
+          "Avoiding generic output and misleading claims."
+        ],
+        [
+          "Strategic positioning",
+          "Differentiating products beyond surface-level messaging."
+        ],
+        [
+          "Experiment design",
+          "Running clean A/B tests and interpreting lift honestly."
+        ],
+        [
+          "Privacy compliance",
+          "Respecting consent rules in personalisation workflows."
+        ]
+      ],
+      "topSkill": "Brand voice & ethics"
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "summary": "Education · Lesson preparation, tutoring support and assessment.",
+      "tasks": [
+        [
+          "Lesson planning",
+          "Drafting outlines, examples and differentiated activities."
+        ],
+        [
+          "Practice & tutoring support",
+          "Generating quizzes, hints and study guides."
+        ],
+        [
+          "Assessment prep",
+          "Building rubrics and drafting formative feedback."
+        ],
+        [
+          "Administrative drafting",
+          "Parent communications and progress summaries."
+        ]
+      ],
+      "skills": [
+        [
+          "Pedagogical judgement",
+          "Adapting pace and explanations to individual learners."
+        ],
+        [
+          "Academic integrity",
+          "Designing fair assessments in an AI-assisted classroom."
+        ],
+        [
+          "Student support & empathy",
+          "Mentoring motivation, confidence and wellbeing."
+        ],
+        [
+          "AI literacy instruction",
+          "Teaching students to verify sources and think critically."
+        ]
+      ],
+      "topSkill": "Pedagogical judgement"
+    },
+    {
+      "id": "lawyer",
+      "name": "Lawyer",
+      "summary": "Legal · Research, contract review and document workflows.",
+      "tasks": [
+        [
+          "Legal research support",
+          "Scanning precedents, statutes and regulatory updates."
+        ],
+        [
+          "Contract review",
+          "Flagging standard clauses, omissions and deviations."
+        ],
+        [
+          "Document drafting",
+          "Preparing initial memos, summaries and redlines."
+        ],
+        [
+          "Discovery organisation",
+          "Grouping and searching large document collections."
+        ]
+      ],
+      "skills": [
+        [
+          "Legal verification",
+          "Confirming every citation exists and matches current law."
+        ],
+        [
+          "Confidentiality & privilege",
+          "Protecting client data in approved environments."
+        ],
+        [
+          "Risk & strategy judgement",
+          "Weighing negotiation leverage and real-world exposure."
+        ],
+        [
+          "Professional ethics",
+          "Maintaining accountability for final legal advice."
+        ]
+      ],
+      "topSkill": "Legal verification"
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse",
+      "summary": "Healthcare · Clinical documentation and administrative support.",
+      "tasks": [
+        [
+          "Clinical documentation",
+          "Drafting visit notes, shift handoffs and discharge summaries."
+        ],
+        [
+          "Scheduling & triage admin",
+          "Coordinating follow-ups and checklist tracking."
+        ],
+        [
+          "Patient education drafts",
+          "Translating care instructions into plain language."
+        ],
+        [
+          "Alert monitoring",
+          "Reviewing automated risk or medication flags."
+        ]
+      ],
+      "skills": [
+        [
+          "Clinical judgement",
+          "Assessing subtle patient cues beyond structured data."
+        ],
+        [
+          "Patient safety verification",
+          "Checking AI notes and alerts before acting."
+        ],
+        [
+          "Empathy & bedside care",
+          "Building trust and supporting patients emotionally."
+        ],
+        [
+          "Health data privacy",
+          "Handling sensitive medical records responsibly."
+        ]
+      ],
+      "topSkill": "Clinical judgement"
+    },
+    {
+      "id": "data_analyst",
+      "name": "Data analyst",
+      "summary": "Technology · Query generation, reporting and insight discovery.",
+      "tasks": [
+        [
+          "Query & script drafting",
+          "Writing SQL, Python or spreadsheet formulas faster."
+        ],
+        [
+          "Data cleaning",
+          "Detecting missing values, outliers and schema drift."
+        ],
+        [
+          "Dashboard commentary",
+          "Summarising KPI movements and anomalies."
+        ],
+        [
+          "Exploratory analysis",
+          "Proposing hypotheses and segmentation cuts."
+        ]
+      ],
+      "skills": [
+        [
+          "Statistical rigour",
+          "Avoiding spurious correlations and sampling bias."
+        ],
+        [
+          "Data quality validation",
+          "Checking definitions, joins and denominator accuracy."
+        ],
+        [
+          "Business context",
+          "Linking metrics to real operational decisions."
+        ],
+        [
+          "Clear storytelling",
+          "Communicating uncertainty honestly to leaders."
+        ]
+      ],
+      "topSkill": "Statistical rigour"
+    },
+    {
+      "id": "sales_representative",
+      "name": "Sales representative",
+      "summary": "Commerce · Lead research, CRM updates and customer communication.",
+      "tasks": [
+        [
+          "Account research",
+          "Summarising prospect news, priorities and contacts."
+        ],
+        [
+          "CRM hygiene",
+          "Logging call notes, next steps and pipeline updates."
+        ],
+        [
+          "Outreach drafting",
+          "Tailoring follow-up emails and meeting briefs."
+        ],
+        [
+          "Proposal prep",
+          "Pulling approved pricing and case studies together."
+        ]
+      ],
+      "skills": [
+        [
+          "Relationship building",
+          "Listening deeply and earning long-term trust."
+        ],
+        [
+          "Discovery & negotiation",
+          "Navigating complex buyer priorities and objections."
+        ],
+        [
+          "Accuracy & honesty",
+          "Reviewing AI drafts so commitments stay accurate."
+        ],
+        [
+          "Ethical outreach",
+          "Respecting privacy and avoiding spammy automation."
+        ]
+      ],
+      "topSkill": "Relationship building"
+    },
+    {
+      "id": "translator",
+      "name": "Translator",
+      "summary": "Media · Translation drafts, localization and quality review.",
+      "tasks": [
+        [
+          "First-pass drafting",
+          "Reviewing and post-editing machine-translated text."
+        ],
+        [
+          "Terminology management",
+          "Keeping glossaries and domain terms consistent."
+        ],
+        [
+          "Localization adaptation",
+          "Adjusting idioms, units, tone and cultural references."
+        ],
+        [
+          "Quality assurance",
+          "Spotting mistranslations, omissions and register shifts."
+        ]
+      ],
+      "skills": [
+        [
+          "Cultural nuance",
+          "Preserving intent, humour and context across languages."
+        ],
+        [
+          "Post-editing expertise",
+          "Detecting fluent-sounding but inaccurate AI outputs."
+        ],
+        [
+          "Subject-matter precision",
+          "Handling legal, medical or technical terminology safely."
+        ],
+        [
+          "Confidentiality",
+          "Protecting unpublished or sensitive source texts."
+        ]
+      ],
+      "topSkill": "Cultural nuance"
+    },
+    {
+      "id": "industrial_production_worker",
+      "name": "Industrial production worker",
+      "summary": "Manufacturing · Inspection, predictive maintenance and robotics.",
+      "tasks": [
+        [
+          "Visual quality inspection",
+          "Working alongside camera-based defect detection."
+        ],
+        [
+          "Predictive maintenance",
+          "Responding to sensor and anomaly alerts."
+        ],
+        [
+          "Line monitoring",
+          "Tracking throughput and robotic cell handoffs."
+        ],
+        [
+          "Safety & SOP logging",
+          "Documenting incidents, checks and shift handovers."
+        ]
+      ],
+      "skills": [
+        [
+          "Equipment & safety judgement",
+          "Knowing when to halt a line and intervene manually."
+        ],
+        [
+          "Human-machine coordination",
+          "Operating safely alongside automated systems."
+        ],
+        [
+          "Troubleshooting",
+          "Diagnosing physical faults that sensors miss."
+        ],
+        [
+          "Quality accountability",
+          "Verifying tolerances and finished product standards."
+        ]
+      ],
+      "topSkill": "Equipment & safety judgement"
+    },
+    {
+      "id": "hr_specialist",
+      "name": "HR specialist",
+      "summary": "Human resources · Recruitment and sourcing, resume screening support, interview coordination and HR administration.",
+      "tasks": [
+        [
+          "Recruitment and sourcing",
+          "Drafting role descriptions and assisting with candidate outreach."
+        ],
+        [
+          "Resume screening support",
+          "Organising applications and surfacing relevant criteria for review."
+        ],
+        [
+          "Interview coordination",
+          "Scheduling panels, sending reminders and summarising feedback."
+        ],
+        [
+          "HR administration",
+          "Policy Q&A support, onboarding checklists and record updates."
+        ]
+      ],
+      "skills": [
+        [
+          "Fairness and bias review",
+          "Checking automated screening outputs for unfair exclusion or bias."
+        ],
+        [
+          "Human judgement",
+          "Evaluating candidate context, potential and team needs beyond keywords."
+        ],
+        [
+          "Employment law awareness",
+          "Following labour regulations and hiring compliance requirements."
+        ],
+        [
+          "Privacy and confidentiality",
+          "Protecting sensitive employee and applicant personal data."
+        ]
+      ],
+      "topSkill": "Fairness and bias review"
+    }
+  ]
+}

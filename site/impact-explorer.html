@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI World Tracker — Impact Explorer</title>
+<title data-i18n-title="meta.titleExplorer">AI World Tracker — Impact Explorer</title>
 <meta name="description" content="Filterable catalog of high-confidence AI topic matches linked to occupations, sectors, and countries — every record tied to its original source.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/impact-explorer.html">
@@ -33,33 +33,39 @@
     <a class="active" href="impact-explorer.html" aria-current="page">Impact Explorer</a>
     <a href="methodology.html">Methodology</a>
   </nav>
+  <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
 </header>
 
 <main id="main-content">
-<div class="eyebrow">Occupations · Sectors · Countries</div>
+<div class="eyebrow" data-i18n="explorer.eyebrow">Occupations · Sectors · Countries</div>
 <h1>Impact <em>Explorer</em></h1>
-<p>Curated high-confidence topic matches linking AI developments to jobs, industries, and countries. Click any sector or country chip to filter instantly.</p>
-<div class="notice" role="note">Topic matching is not proof of workplace adoption, causality, automation, or job displacement. Always verify the original source.</div>
+<p data-i18n="explorer.intro">Curated high-confidence topic matches linking AI developments to jobs, industries, and countries. Click any sector or country chip to filter instantly.</p>
+<div class="notice" role="note" data-i18n="explorer.notice">Topic matching is not proof of workplace adoption, causality, automation, or job displacement. Always verify the original source.</div>
 
 <section class="top-stats-4" aria-label="Matching summary">
-  <div class="panel stat"><label>MATCHING RECORDS</label><b id="iTotal">—</b></div>
-  <div class="panel stat"><label>OCCUPATIONS</label><b id="iOcc">—</b></div>
-  <div class="panel stat"><label>SECTORS</label><b id="iSec">—</b></div>
-  <div class="panel stat"><label>COUNTRIES</label><b id="iCty">—</b></div>
+  <div class="panel stat"><label data-i18n="explorer.matchingRecords">MATCHING RECORDS</label><b id="iTotal">—</b></div>
+  <div class="panel stat"><label data-i18n="explorer.occupations">OCCUPATIONS</label><b id="iOcc">—</b></div>
+  <div class="panel stat"><label data-i18n="explorer.sectors">SECTORS</label><b id="iSec">—</b></div>
+  <div class="panel stat"><label data-i18n="explorer.countries">COUNTRIES</label><b id="iCty">—</b></div>
 </section>
 
 <section class="controls" aria-label="Filter and sort signals">
   <div class="search-row">
     <label class="sr-only" for="q">Search story, occupation, sector, or country</label>
-    <input id="q" class="search" type="search" placeholder="Search story, occupation, sector, or country…">
+    <input id="q" class="search" type="search" placeholder="Search story, occupation, sector, or country…" data-i18n-placeholder="explorer.searchPlaceholder" data-quick-search>
     <label class="sr-only" for="sortBy">Sort impact records</label>
     <select id="sortBy" class="sort-select" aria-label="Sort impact records">
-      <option value="newest">Newest first</option>
-      <option value="source">Source (A–Z)</option>
+      <option value="newest" data-i18n="explorer.sortNewest">Newest first</option>
+      <option value="source" data-i18n="explorer.sortSource">Source (A–Z)</option>
     </select>
   </div>
   <div id="sigFilters" class="filters" role="group" aria-label="Filter by signal type"></div>
   <div id="activeBar" class="active-bar" aria-live="polite"></div>
+  <div class="downloads">
+    <span data-i18n="explorer.downloadView">Download current view</span>
+    <button type="button" class="download-btn" id="downloadCsv">CSV</button>
+    <button type="button" class="download-btn" id="downloadJson">JSON</button>
+  </div>
 </section>
 
 <div class="card-grid" id="cards" aria-live="polite"></div>
@@ -68,157 +74,240 @@
   <div>
     <div class="eyebrow" style="margin:0 0 5px">FREE WEEKLY DIGEST</div>
     <h3>AI World Tracker Weekly</h3>
-    <p>Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
+    <p data-i18n="common.newsletterText">Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
   </div>
-  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer">Subscribe free ↗</a>
+  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="common.subscribe">Subscribe free ↗</a>
 </section>
 </main>
 
 <footer>
-  <span>© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
-  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+  <span data-i18n="common.footer">© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
+  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer" data-i18n="common.github">View GitHub repository ↗</a>
 </footer>
 </div>
+<script src="i18n.js">
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "/") return;
+  var tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "select" || tag === "textarea" || e.target.isContentEditable) return;
+  var target = document.querySelector("[data-quick-search]");
+  if (target) { e.preventDefault(); target.focus(); }
+});
+</script>
+<script src="ui-utils.js"></script>
 <script>
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MAX_CHIPS=6;
-let items=[], activeSig="All", activeTag="", expandedCards=new Set();
+window.AWT.applyI18n();
+const AWTUI = window.AWTUI;
+const t = (key, vars) => window.AWT.t(key, vars);
+const $ = id => document.getElementById(id);
+const esc = window.AWTUI.esc;
 
-function renderFilters(){
-  const sigs=["All",...new Set(items.map(x=>x.impact_type||"General AI development"))];
-  document.getElementById("sigFilters").innerHTML=sigs.map(sig=>
-    `<button type="button" class="chip ${activeSig===sig?"active":""}" aria-pressed="${activeSig===sig}" data-sig="${esc(sig)}">${esc(sig)}</button>`
+const MAX_CHIPS = 6;
+let items = [];
+let activeSig = "All";
+let activeTag = "";
+let activeOcc = "";
+let activeCountry = "";
+let expandedCards = new Set();
+let lastFiltered = [];
+
+function applyQueryParams() {
+  const params = new URLSearchParams(location.search);
+  const occ = params.get("occupation");
+  const sector = params.get("sector");
+  const country = params.get("country");
+  if (occ) activeOcc = occ;
+  if (country) activeCountry = country;
+  if (sector) activeTag = sector;
+  if (!sector && country) activeTag = "";
+}
+
+function renderFilters() {
+  const sigs = ["All", ...new Set(items.map(x => x.impact_type || "General AI development"))];
+  document.getElementById("sigFilters").innerHTML = sigs.map(sig =>
+    `<button type="button" class="chip ${activeSig === sig ? "active" : ""}" aria-pressed="${activeSig === sig}" data-sig="${esc(sig)}">${esc(sig)}</button>`
   ).join("");
-  document.querySelectorAll("#sigFilters button").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      activeSig=btn.dataset.sig;
+  document.querySelectorAll("#sigFilters button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeSig = btn.dataset.sig;
       renderFilters();
       render();
     });
   });
 }
 
-function clearFilters(){
-  document.getElementById("q").value="";
-  activeSig="All";
-  activeTag="";
+function clearFilters() {
+  document.getElementById("q").value = "";
+  activeSig = "All";
+  activeTag = "";
+  activeOcc = "";
+  activeCountry = "";
+  const url = new URL(location.href);
+  url.searchParams.delete("occupation");
+  url.searchParams.delete("sector");
+  url.searchParams.delete("country");
+  history.replaceState(null, "", url.toString());
   renderFilters();
   render();
 }
 
-function formatMatchedTerms(x){
-  const all=[
-    ...(x.occupations||[]).flatMap(o=>o.matched_terms||[]),
-    ...(x.sectors||[]).flatMap(s=>s.matched_terms||[]),
-    ...(x.countries||[]).flatMap(c=>c.matched_terms||[])
+function formatMatchedTerms(x) {
+  const all = [
+    ...(x.occupations || []).flatMap(o => o.matched_terms || []),
+    ...(x.sectors || []).flatMap(s => s.matched_terms || []),
+    ...(x.countries || []).flatMap(c => c.matched_terms || [])
   ];
-  return [...new Set(all)].slice(0,5);
+  return [...new Set(all)].slice(0, 5);
 }
 
-function render(){
-  const q=document.getElementById("q").value.trim().toLowerCase();
-  const sort=document.getElementById("sortBy").value;
-  const list=items.filter(x=>{
-    if(activeSig!=="All"&&(x.impact_type||"General AI development")!==activeSig)return false;
-    if(activeTag){
-      const names=[
-        ...(x.sectors||[]).map(y=>y.name),
-        ...(x.countries||[]).map(y=>y.name)
-      ].map(v=>String(v||"").toLowerCase());
-      if(!names.includes(activeTag.toLowerCase()))return false;
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const sort = document.getElementById("sortBy").value;
+  const list = items.filter(x => {
+    if (activeSig !== "All" && (x.impact_type || "General AI development") !== activeSig) return false;
+    if (activeOcc) {
+      const okOcc = (x.occupations || []).some(o => o.name === activeOcc || o.id === activeOcc);
+      if (!okOcc) return false;
     }
-    if(!q)return true;
-    return `${x.title||""} ${x.source||""} ${JSON.stringify(x.occupations||[])} ${JSON.stringify(x.sectors||[])} ${JSON.stringify(x.countries||[])}`.toLowerCase().includes(q);
-  }).slice().sort((a,b)=>{
-    if(sort==="source") return (a.source||"").localeCompare(b.source||"")||(b.published_at||"").localeCompare(a.published_at||"");
-    return (b.published_at||"").localeCompare(a.published_at||"")||(a.title||"").localeCompare(b.title||"");
+    if (activeTag) {
+      const okTag = (x.sectors || []).some(s => s.name === activeTag) || (x.countries || []).some(c => c.name === activeTag);
+      if (!okTag) return false;
+    }
+    if (activeCountry) {
+      const okCty = (x.countries || []).some(c => c.name === activeCountry);
+      if (!okCty) return false;
+    }
+    if (!q) return true;
+    return `${x.title || ""} ${x.source || ""} ${JSON.stringify(x.occupations || [])} ${JSON.stringify(x.sectors || [])} ${JSON.stringify(x.countries || [])}`.toLowerCase().includes(q);
+  }).slice().sort((a, b) => {
+    if (sort === "source") return (a.source || "").localeCompare(b.source || "") || (b.published_at || "").localeCompare(a.published_at || "");
+    return (b.published_at || "").localeCompare(a.published_at || "") || (a.title || "").localeCompare(b.title || "");
   });
 
-  const occSet=new Set(), secSet=new Set(), ctySet=new Set();
-  list.forEach(x=>{
-    (x.occupations||[]).forEach(y=>occSet.add(y.name||y.id));
-    (x.sectors||[]).forEach(y=>secSet.add(y.name||y.id));
-    (x.countries||[]).forEach(y=>ctySet.add(y.name));
-  });
-  document.getElementById("iTotal").textContent=list.length;
-  document.getElementById("iOcc").textContent=occSet.size;
-  document.getElementById("iSec").textContent=secSet.size;
-  document.getElementById("iCty").textContent=ctySet.size;
+  lastFiltered = list;
 
-  const bar=document.getElementById("activeBar");
-  const hasFilter=activeSig!=="All"||Boolean(activeTag)||Boolean(q);
-  if(hasFilter){
-    const parts=[];
-    if(activeSig!=="All") parts.push(`Signal: ${esc(activeSig)}`);
-    if(activeTag) parts.push(`Tag: ${esc(activeTag)}`);
-    if(q) parts.push(`Search: “${esc(q)}”`);
-    bar.innerHTML=`<span>Active filters — ${parts.join(" · ")} (${list.length} match${list.length===1?"":"es"})</span><button type="button" class="clear-btn" id="clearFiltersBtn">Clear filters</button>`;
-    document.getElementById("clearFiltersBtn").addEventListener("click",clearFilters);
-  }else{
-    bar.innerHTML=`<span>Showing ${list.length} high-confidence records · Click a sector or country chip to filter</span>`;
+  const occSet = new Set(), secSet = new Set(), ctySet = new Set();
+  list.forEach(x => {
+    (x.occupations || []).forEach(y => occSet.add(y.name || y.id));
+    (x.sectors || []).forEach(y => secSet.add(y.name || y.id));
+    (x.countries || []).forEach(y => ctySet.add(y.name));
+  });
+  document.getElementById("iTotal").textContent = list.length;
+  document.getElementById("iOcc").textContent = occSet.size;
+  document.getElementById("iSec").textContent = secSet.size;
+  document.getElementById("iCty").textContent = ctySet.size;
+
+  const bar = document.getElementById("activeBar");
+  const hasFilter = activeSig !== "All" || Boolean(activeTag) || Boolean(activeOcc) || Boolean(activeCountry) || Boolean(q);
+  if (hasFilter) {
+    const parts = [];
+    if (activeSig !== "All") parts.push(`Signal: ${esc(activeSig)}`);
+    if (activeOcc) parts.push(`Occupation: ${esc(activeOcc)}`);
+    if (activeTag) parts.push(`Tag: ${esc(activeTag)}`);
+    if (activeCountry) parts.push(`Country: ${esc(activeCountry)}`);
+    if (q) parts.push(`Search: “${esc(q)}”`);
+    bar.innerHTML = `<span>${t("explorer.activeFilters", { parts: parts.join(" · "), n: list.length, es: list.length === 1 ? "" : "es" })}</span><button type="button" class="clear-btn" id="clearFiltersBtn">${esc(t("common.clearFilters"))}</button>`;
+    document.getElementById("clearFiltersBtn").addEventListener("click", clearFilters);
+  } else {
+    bar.innerHTML = `<span>${t("explorer.showing", { n: list.length })}</span>`;
   }
 
-  document.getElementById("cards").innerHTML=list.map(x=>{
-    const cardId=String(x.id||x.url||x.title);
-    const occChips=(x.occupations||[]).map(y=>{
-      const terms=(y.matched_terms||[]).join(", ");
-      return `<a class="chip" href="job-profile.html?job=${encodeURIComponent(y.name||y.id||"")}" title="Open ${esc(y.name)} profile (matched: ${esc(terms)})">${esc(y.name)} ↗</a>`;
+  document.getElementById("cards").innerHTML = list.map(x => {
+    const cardId = String(x.id || x.url || x.title);
+    const occChips = (x.occupations || []).map(y => {
+      const terms = (y.matched_terms || []).join(", ");
+      return `<a class="chip" href="job-profile.html?job=${encodeURIComponent(y.name || y.id || "")}" title="Open ${esc(y.name)} profile (matched: ${esc(terms)})">${esc(y.name)} ↗</a>`;
     });
-    const secChips=(x.sectors||[]).map(y=>{
-      const isAct=activeTag.toLowerCase()===String(y.name||"").toLowerCase();
-      const terms=(y.matched_terms||[]).join(", ");
-      return `<button type="button" class="chip sec ${isAct?"active":""}" aria-pressed="${isAct}" data-tag="${esc(y.name)}" title="Filter by sector: ${esc(y.name)} (matched: ${esc(terms)})">${esc(y.name)}</button>`;
+    const secChips = (x.sectors || []).map(y => {
+      const isAct = activeTag.toLowerCase() === String(y.name || "").toLowerCase();
+      const terms = (y.matched_terms || []).join(", ");
+      return `<button type="button" class="chip sec ${isAct ? "active" : ""}" aria-pressed="${isAct}" data-tag="${esc(y.name)}" title="Filter by sector: ${esc(y.name)} (matched: ${esc(terms)})">${esc(y.name)}</button>`;
     });
-    const ctyChips=(x.countries||[]).map(y=>{
-      const isAct=activeTag.toLowerCase()===String(y.name||"").toLowerCase();
-      const terms=(y.matched_terms||[]).join(", ");
-      return `<button type="button" class="chip cty ${isAct?"active":""}" aria-pressed="${isAct}" data-tag="${esc(y.name)}" title="Filter by country: ${esc(y.name)} (matched: ${esc(terms)})">${esc(y.name)}</button>`;
+    const ctyChips = (x.countries || []).map(y => {
+      const isAct = activeCountry.toLowerCase() === String(y.name || "").toLowerCase() || activeTag.toLowerCase() === String(y.name || "").toLowerCase();
+      const terms = (y.matched_terms || []).join(", ");
+      return `<button type="button" class="chip cty ${isAct ? "active" : ""}" aria-pressed="${isAct}" data-tag="${esc(y.name)}" title="Filter by country: ${esc(y.name)} (matched: ${esc(terms)})">${esc(y.name)}</button>`;
     });
 
-    const allChips=[...occChips,...secChips,...ctyChips];
-    const expanded=expandedCards.has(cardId);
-    const visibleChips=expanded?allChips:allChips.slice(0,MAX_CHIPS);
-    const hiddenCount=allChips.length-MAX_CHIPS;
-    const toggleBtn=hiddenCount>0
-      ? `<button type="button" class="chip more-toggle" data-expand="${esc(cardId)}" aria-expanded="${expanded}">${expanded?"Show fewer":`+${hiddenCount} more`}</button>`
+    const allChips = [...occChips, ...secChips, ...ctyChips];
+    const expanded = expandedCards.has(cardId);
+    const visibleChips = expanded ? allChips : allChips.slice(0, MAX_CHIPS);
+    const hiddenCount = allChips.length - MAX_CHIPS;
+    const toggleBtn = hiddenCount > 0
+      ? `<button type="button" class="chip more-toggle" data-expand="${esc(cardId)}" aria-expanded="${expanded}">${expanded ? esc(t("explorer.showFewer")) : esc(t("explorer.more", { n: hiddenCount }))}</button>`
       : "";
 
-    const matched=formatMatchedTerms(x);
-    const matchHtml=matched.length?`<div class="match-note">Matched terms: ${matched.map(t=>`<span>${esc(t)}</span>`).join(" · ")}</div>`:"";
+    const matched = formatMatchedTerms(x);
+    const matchHtml = matched.length ? `<div class="match-note">${esc(t("explorer.matchTerms"))}: ${matched.map(v => `<span>${esc(v)}</span>`).join(" · ")}</div>` : "";
+    const mono = AWTUI.sourceMonogram(x.source);
 
-    return `<article class="card card-flex"><div><div class="meta">${esc(x.impact_type||"AI development")} · ${esc(x.evidence_level||"")}</div><h3>${esc(x.title)}</h3><div class="chips">${visibleChips.join("")}${toggleBtn}</div>${matchHtml}</div><div class="card-foot"><span>${esc(x.source||"Source")} · ${esc((x.published_at||"").slice(0,10)||"Date n/a")}</span><a class="source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Read original source ↗</a></div></article>`;
-  }).join("")||'<div class="empty">No matching approved impact records found. Try clearing your filters.</div>';
+    return `<article class="card card-flex"><div><div class="meta-row"><span class="monogram">${esc(mono)}</span><div class="meta">${esc(x.impact_type || "AI development")} · ${esc(x.evidence_level || "")}</div></div><h3>${esc(x.title)}</h3><div class="chips">${visibleChips.join("")}${toggleBtn}</div>${matchHtml}</div><div class="card-foot"><span>${esc(x.source || "Source")} · ${esc(AWTUI.formatDate(x.published_at))}</span><a class="source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(t("common.readSource"))} ↗</a></div></article>`;
+  }).join("") || `<div class="empty">${esc(items.length ? t("explorer.noMatching") : t("explorer.noData"))}</div>`;
 
-  document.querySelectorAll("[data-tag]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const tag=btn.dataset.tag;
-      activeTag=(activeTag===tag)?"":tag;
+  document.querySelectorAll("[data-tag]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tag = btn.dataset.tag;
+      if (activeCountry && (activeTag === tag || activeCountry === tag)) {
+        activeCountry = "";
+        activeTag = "";
+      } else if (activeTag === tag) {
+        activeTag = "";
+      } else {
+        activeTag = tag;
+        activeCountry = "";
+      }
       render();
     });
   });
-  document.querySelectorAll("[data-expand]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const id=btn.dataset.expand;
-      if(expandedCards.has(id)) expandedCards.delete(id);
+  document.querySelectorAll("[data-expand]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.expand;
+      if (expandedCards.has(id)) expandedCards.delete(id);
       else expandedCards.add(id);
       render();
     });
   });
 }
 
-fetch("data/approved_impacts.json",{cache:"no-store"})
-  .then(r=>{if(!r.ok)throw new Error("missing");return r.json();})
-  .then(d=>{
-    items=Array.isArray(d.impacts)?d.impacts:[];
+function downloadCurrent(format) {
+  if (!lastFiltered.length) return;
+  if (format === "json") {
+    AWTUI.download("ai-world-tracker-impacts.json", JSON.stringify(lastFiltered, null, 2), "application/json");
+  } else {
+    const rows = lastFiltered.map(x => ({
+      title: x.title || "",
+      source: x.source || "",
+      url: x.url || "",
+      published_at: x.published_at || "",
+      impact_type: x.impact_type || "",
+      evidence_level: x.evidence_level || "",
+      occupations: (x.occupations || []).map(o => o.name || o.id).join("; "),
+      sectors: (x.sectors || []).map(s => s.name || s.id).join("; "),
+      countries: (x.countries || []).map(c => c.name || c.id).join("; ")
+    }));
+    AWTUI.download("ai-world-tracker-impacts.csv", AWTUI.rowsToCsv(rows), "text/csv;charset=utf-8");
+  }
+}
+
+$("downloadCsv").addEventListener("click", () => downloadCurrent("csv"));
+$("downloadJson").addEventListener("click", () => downloadCurrent("json"));
+
+window.AWT_RENDER = render;
+
+fetch("data/approved_impacts.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
+  .then(d => {
+    items = Array.isArray(d.impacts) ? d.impacts : [];
+    applyQueryParams();
     renderFilters();
     render();
   })
-  .catch(()=>{
-    document.getElementById("cards").innerHTML='<div class="empty">No approved impact data yet.</div>';
+  .catch(() => {
+    document.getElementById("cards").innerHTML = `<div class="empty">${esc(t("explorer.noData"))}</div>`;
   });
 
-document.getElementById("q").addEventListener("input",render);
-document.getElementById("sortBy").addEventListener("change",render);
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("sortBy").addEventListener("change", render);
 </script>
 </body>
 </html>

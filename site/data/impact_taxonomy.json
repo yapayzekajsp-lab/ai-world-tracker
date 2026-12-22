@@ -1,0 +1,501 @@
+{
+  "occupations": [
+    {
+      "id": "software_developer",
+      "name": "Software developer",
+      "sector": "Technology",
+      "keywords": [
+        "software developer",
+        "software engineering",
+        "software engineer",
+        "code generation",
+        "agentic coding",
+        "code review",
+        "coding agent",
+        "coding assistant",
+        "software",
+        "coding",
+        "developer",
+        "programming",
+        "debugging"
+      ]
+    },
+    {
+      "id": "customer_support",
+      "name": "Customer support agent",
+      "sector": "Services",
+      "keywords": [
+        "customer support",
+        "customer service",
+        "call center",
+        "contact center",
+        "support agent",
+        "help desk",
+        "chatbot"
+      ]
+    },
+    {
+      "id": "graphic_designer",
+      "name": "Graphic designer",
+      "sector": "Creative",
+      "keywords": [
+        "graphic design",
+        "graphic designer",
+        "image generation",
+        "visual design",
+        "creative assets",
+        "brand design"
+      ]
+    },
+    {
+      "id": "accountant",
+      "name": "Accountant",
+      "sector": "Finance",
+      "keywords": [
+        "accounting",
+        "accountant",
+        "bookkeeping",
+        "invoice processing",
+        "financial reporting",
+        "tax preparation",
+        "audit workflow"
+      ]
+    },
+    {
+      "id": "marketing_specialist",
+      "name": "Marketing specialist",
+      "sector": "Marketing",
+      "keywords": [
+        "marketing campaign",
+        "digital marketing",
+        "advertising campaign",
+        "content creation",
+        "marketing automation",
+        "marketing",
+        "advertising",
+        "seo"
+      ]
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "sector": "Education",
+      "keywords": [
+        "teacher",
+        "teaching assistant",
+        "lesson plan",
+        "classroom",
+        "intelligent tutoring",
+        "ai tutoring",
+        "tutoring",
+        "k-12"
+      ]
+    },
+    {
+      "id": "lawyer",
+      "name": "Lawyer",
+      "sector": "Legal",
+      "keywords": [
+        "lawyer",
+        "attorney",
+        "law firm",
+        "legal research",
+        "legal workflow",
+        "contract review",
+        "litigation",
+        "regulatory compliance"
+      ]
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse",
+      "sector": "Healthcare",
+      "keywords": [
+        "nurse",
+        "nursing",
+        "clinical documentation",
+        "patient care",
+        "hospital workflow",
+        "clinical notes"
+      ]
+    },
+    {
+      "id": "data_analyst",
+      "name": "Data analyst",
+      "sector": "Technology",
+      "keywords": [
+        "data analyst",
+        "business intelligence",
+        "data analysis",
+        "data analytics",
+        "bi dashboard",
+        "analytics"
+      ]
+    },
+    {
+      "id": "sales_representative",
+      "name": "Sales representative",
+      "sector": "Commerce",
+      "keywords": [
+        "sales representative",
+        "sales team",
+        "sales pipeline",
+        "lead generation",
+        "crm automation",
+        "sales outreach"
+      ]
+    },
+    {
+      "id": "translator",
+      "name": "Translator",
+      "sector": "Media",
+      "keywords": [
+        "machine translation",
+        "neural machine translation",
+        "translation workflow",
+        "localization",
+        "translator",
+        "subtitling",
+        "dubbing",
+        "real-time translation"
+      ]
+    },
+    {
+      "id": "industrial_worker",
+      "name": "Industrial production worker",
+      "sector": "Manufacturing",
+      "exclude_phrases": [
+        "ai factory",
+        "ai factories",
+        "token factory",
+        "inference factory",
+        "data center factory"
+      ],
+      "keywords": [
+        "industrial robot",
+        "industrial robotics",
+        "quality inspection",
+        "production line",
+        "predictive maintenance",
+        "assembly line",
+        "factory floor",
+        "manufacturing plant",
+        "manufacturing"
+      ]
+    },
+    {
+      "id": "research_scientist",
+      "name": "Research scientist",
+      "sector": "Research",
+      "keywords": [
+        "scientific research",
+        "scientific discovery",
+        "ai for science",
+        "drug discovery",
+        "research scientist",
+        "laboratory workflow",
+        "scientist",
+        "researcher"
+      ]
+    },
+    {
+      "id": "hr_specialist",
+      "name": "HR specialist",
+      "sector": "Business services",
+      "keywords": [
+        "human resources",
+        "resume screening",
+        "talent acquisition",
+        "job applicant",
+        "recruiting workflow",
+        "recruitment",
+        "hiring"
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "id": "technology",
+      "name": "Technology",
+      "keywords": [
+        "software engineering",
+        "data center",
+        "ai infrastructure",
+        "semiconductor",
+        "cybersecurity",
+        "cloud computing",
+        "ai chip",
+        "software",
+        "cloud",
+        "coding"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "keywords": [
+        "financial services",
+        "financial reporting",
+        "investment bank",
+        "retail banking",
+        "banking",
+        "insurance",
+        "accounting",
+        "fintech",
+        "algorithmic trading",
+        "payment processing"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare",
+      "keywords": [
+        "healthcare",
+        "drug discovery",
+        "clinical trial",
+        "clinical care",
+        "medical diagnosis",
+        "patient care",
+        "hospital",
+        "pharmacovigilance",
+        "biomedical",
+        "medical imaging"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "keywords": [
+        "higher education",
+        "online learning",
+        "special education",
+        "education",
+        "classroom",
+        "tutoring",
+        "edtech",
+        "k-12",
+        "school district",
+        "university curriculum"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": "Manufacturing",
+      "exclude_phrases": [
+        "ai factory",
+        "ai factories",
+        "token factory",
+        "inference factory"
+      ],
+      "keywords": [
+        "manufacturing",
+        "industrial robotics",
+        "supply chain",
+        "quality inspection",
+        "production line",
+        "factory floor",
+        "industrial automation",
+        "smart factory"
+      ]
+    },
+    {
+      "id": "retail",
+      "name": "Retail & commerce",
+      "keywords": [
+        "retail store",
+        "e-commerce",
+        "ecommerce",
+        "online shopping",
+        "customer service",
+        "consumer retail",
+        "retail"
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "Transport & logistics",
+      "keywords": [
+        "autonomous vehicle",
+        "drone delivery",
+        "delivery fleet",
+        "supply chain",
+        "warehouse automation",
+        "freight logistics",
+        "logistics",
+        "shipping"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media & marketing",
+      "keywords": [
+        "media industry",
+        "digital marketing",
+        "content creation",
+        "content moderation",
+        "advertising",
+        "journalism",
+        "newsroom",
+        "publishing",
+        "marketing"
+      ]
+    },
+    {
+      "id": "legal",
+      "name": "Legal services",
+      "keywords": [
+        "legal services",
+        "law firm",
+        "contract review",
+        "legal compliance",
+        "regulatory compliance",
+        "litigation",
+        "attorney",
+        "lawyer"
+      ]
+    },
+    {
+      "id": "public_sector",
+      "name": "Public sector",
+      "keywords": [
+        "public sector",
+        "public service",
+        "government agency",
+        "federal government",
+        "national government",
+        "municipal",
+        "civil service"
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "keywords": [
+        "power grid",
+        "grid congestion",
+        "renewable energy",
+        "clean energy",
+        "electric grid",
+        "energy storage",
+        "solar power",
+        "wind power",
+        "nuclear energy"
+      ]
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture",
+      "keywords": [
+        "precision agriculture",
+        "agriculture",
+        "smart farming",
+        "crop yield",
+        "livestock",
+        "agritech",
+        "agricultural sensor"
+      ]
+    }
+  ],
+  "countries": [
+    {
+      "name": "United States",
+      "aliases": [
+        "US",
+        "U.S.",
+        "USA",
+        "American"
+      ]
+    },
+    {
+      "name": "United Kingdom",
+      "aliases": [
+        "UK",
+        "U.K.",
+        "Britain",
+        "British"
+      ]
+    },
+    {
+      "name": "Canada",
+      "aliases": [
+        "Canadian"
+      ]
+    },
+    {
+      "name": "Germany",
+      "aliases": [
+        "German"
+      ]
+    },
+    {
+      "name": "France",
+      "aliases": [
+        "French"
+      ]
+    },
+    {
+      "name": "Japan",
+      "aliases": [
+        "Japanese"
+      ]
+    },
+    {
+      "name": "South Korea",
+      "aliases": [
+        "Korea",
+        "South Korean"
+      ]
+    },
+    {
+      "name": "China",
+      "aliases": [
+        "Chinese"
+      ]
+    },
+    {
+      "name": "India",
+      "aliases": [
+        "Indian"
+      ]
+    },
+    {
+      "name": "Türkiye",
+      "aliases": [
+        "Turkey",
+        "Turkish"
+      ]
+    },
+    {
+      "name": "Brazil",
+      "aliases": [
+        "Brazilian"
+      ]
+    },
+    {
+      "name": "Australia",
+      "aliases": [
+        "Australian"
+      ]
+    },
+    {
+      "name": "Singapore",
+      "aliases": [
+        "Singaporean"
+      ]
+    },
+    {
+      "name": "United Arab Emirates",
+      "aliases": [
+        "UAE",
+        "Emirati"
+      ]
+    },
+    {
+      "name": "European Union",
+      "aliases": [
+        "EU",
+        "European Commission"
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI World Tracker — Daily Brief</title>
+<title data-i18n-title="meta.titleBrief">AI World Tracker — Daily Brief</title>
 <meta name="description" content="Balanced daily AI news brief curated automatically from OpenAI, Anthropic, Google AI, DeepMind, Microsoft Research, NVIDIA, Hugging Face, and arXiv.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/daily-brief.html">
@@ -33,32 +33,38 @@
     <a href="impact-explorer.html">Impact Explorer</a>
     <a href="methodology.html">Methodology</a>
   </nav>
+  <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
 </header>
 
 <main id="main-content">
-<div class="eyebrow">Balanced feed · 9 trusted publishers</div>
+<div class="eyebrow" data-i18n="brief.eyebrow">Balanced feed · 12 trusted publishers</div>
 <h1>Daily AI <em>Brief</em></h1>
 <p id="status" aria-live="polite">Loading curated stories…</p>
 
 <section class="top-stats-3" aria-label="Brief summary">
-  <div class="panel stat"><label>SHOWING</label><b id="sCount">—</b></div>
-  <div class="panel stat"><label>SOURCES</label><b id="sSources">—</b></div>
-  <div class="panel stat"><label>LATEST DATE</label><b id="sDate">—</b></div>
+  <div class="panel stat"><label data-i18n="brief.showing">SHOWING</label><b id="sCount">—</b></div>
+  <div class="panel stat"><label data-i18n="brief.sources">SOURCES</label><b id="sSources">—</b></div>
+  <div class="panel stat"><label data-i18n="brief.latestDate">LATEST DATE</label><b id="sDate">—</b></div>
 </section>
 
 <section class="controls" aria-label="Filter and sort stories">
   <div class="search-row">
     <label class="sr-only" for="q">Search headlines, topics, or sources</label>
-    <input id="q" class="search" type="search" placeholder="Search headline, topic, or source…">
+    <input id="q" class="search" type="search" placeholder="Search headline, topic, or source…" data-i18n-placeholder="brief.searchPlaceholder" data-quick-search>
     <label class="sr-only" for="sortBy">Sort stories</label>
     <select id="sortBy" class="sort-select" aria-label="Sort stories">
-      <option value="newest">Newest first</option>
-      <option value="oldest">Oldest first</option>
-      <option value="source">Source (A–Z)</option>
+      <option value="newest" data-i18n="brief.sortNewest">Newest first</option>
+      <option value="oldest" data-i18n="brief.sortOldest">Oldest first</option>
+      <option value="source" data-i18n="brief.sortSource">Source (A–Z)</option>
     </select>
   </div>
   <div id="sourceFilters" class="filters" role="group" aria-label="Filter by source"></div>
   <div id="activeBar" class="active-bar" aria-live="polite"></div>
+  <div class="downloads">
+    <span data-i18n="brief.downloadView">Download current view</span>
+    <button type="button" class="download-btn" id="downloadCsv">CSV</button>
+    <button type="button" class="download-btn" id="downloadJson">JSON</button>
+  </div>
 </section>
 
 <section class="card-grid" id="cards" aria-live="polite"></section>
@@ -68,31 +74,45 @@
   <div>
     <div class="eyebrow" style="margin:0 0 5px">FREE WEEKLY DIGEST</div>
     <h3>AI World Tracker Weekly</h3>
-    <p>Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
+    <p data-i18n="common.newsletterText">Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
   </div>
-  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer">Subscribe free ↗</a>
+  <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="common.subscribe">Subscribe free ↗</a>
 </section>
 </main>
 
 <footer>
-  <span>© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
-  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+  <span data-i18n="common.footer">© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
+  <a href="https://github.com/yapayzekajsp-lab/ai-world-tracker" target="_blank" rel="noopener noreferrer" data-i18n="common.github">View GitHub repository ↗</a>
 </footer>
 </div>
+<script src="i18n.js">
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "/") return;
+  var tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "select" || tag === "textarea" || e.target.isContentEditable) return;
+  var target = document.querySelector("[data-quick-search]");
+  if (target) { e.preventDefault(); target.focus(); }
+});
+</script>
+<script src="ui-utils.js"></script>
 <script>
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const PAGE_SIZE=24;
-let articles=[], activeSource="All", visibleCount=PAGE_SIZE;
+window.AWT.applyI18n();
+const AWTUI = window.AWTUI;
+const t = (key, vars) => window.AWT.t(key, vars);
+const $ = id => document.getElementById(id);
+const esc = window.AWTUI.esc;
+const PAGE_SIZE = 24;
+let articles = [], activeSource = "All", visibleCount = PAGE_SIZE, lastFiltered = [];
 
 function renderFilters(){
-  const sources=["All",...new Set(articles.map(x=>x.source||"Other").filter(Boolean))];
-  document.getElementById("sourceFilters").innerHTML=sources.map(src=>
-    `<button type="button" class="chip ${activeSource===src?"active":""}" aria-pressed="${activeSource===src}" data-src="${esc(src)}">${esc(src)}</button>`
+  const sources = ["All", ...new Set(articles.map(x => x.source || "Other").filter(Boolean))];
+  document.getElementById("sourceFilters").innerHTML = sources.map(src =>
+    `<button type="button" class="chip ${activeSource === src ? "active" : ""}" aria-pressed="${activeSource === src}" data-src="${esc(src)}">${esc(src)}</button>`
   ).join("");
-  document.querySelectorAll("#sourceFilters button").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      activeSource=btn.dataset.src;
-      visibleCount=PAGE_SIZE;
+  document.querySelectorAll("#sourceFilters button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeSource = btn.dataset.src;
+      visibleCount = PAGE_SIZE;
       renderFilters();
       render();
     });
@@ -100,87 +120,120 @@ function renderFilters(){
 }
 
 function getFiltered(){
-  const q=document.getElementById("q").value.trim().toLowerCase();
-  const sort=document.getElementById("sortBy").value;
-  const list=articles.filter(x=>{
-    if(activeSource!=="All"&&(x.source||"Other")!==activeSource)return false;
-    if(!q)return true;
-    return `${x.title||""} ${x.description||""} ${x.source||""} ${x.category||""}`.toLowerCase().includes(q);
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const sort = document.getElementById("sortBy").value;
+  const list = articles.filter(x => {
+    if (activeSource !== "All" && (x.source || "Other") !== activeSource) return false;
+    if (!q) return true;
+    return `${x.title || ""} ${x.description || ""} ${x.source || ""} ${x.category || ""}`.toLowerCase().includes(q);
   });
-  return list.slice().sort((a,b)=>{
-    if(sort==="oldest") return (a.published_at||"").localeCompare(b.published_at||"");
-    if(sort==="source") return (a.source||"").localeCompare(b.source||"")||(b.published_at||"").localeCompare(a.published_at||"");
-    return (b.published_at||"").localeCompare(a.published_at||"")||(a.title||"").localeCompare(b.title||"");
+  return list.slice().sort((a, b) => {
+    if (sort === "oldest") return (a.published_at || "").localeCompare(b.published_at || "");
+    if (sort === "source") return (a.source || "").localeCompare(b.source || "") || (b.published_at || "").localeCompare(a.published_at || "");
+    return (b.published_at || "").localeCompare(a.published_at || "") || (a.title || "").localeCompare(b.title || "");
   });
 }
 
 function clearFilters(){
-  document.getElementById("q").value="";
-  activeSource="All";
-  visibleCount=PAGE_SIZE;
+  document.getElementById("q").value = "";
+  activeSource = "All";
+  visibleCount = PAGE_SIZE;
   renderFilters();
   render();
 }
 
 function render(){
-  const q=document.getElementById("q").value.trim();
-  const list=getFiltered();
-  const shown=list.slice(0,visibleCount);
+  if (articles.length) {
+    const statusEl = document.getElementById("status");
+    if (statusEl) statusEl.textContent = t("brief.count", { n: articles.length });
+  }
+  const q = document.getElementById("q").value.trim();
+  const list = getFiltered();
+  lastFiltered = list;
+  const shown = list.slice(0, visibleCount);
 
-  document.getElementById("sCount").textContent=list.length;
-  document.getElementById("sSources").textContent=new Set(list.map(x=>x.source||"")).size;
-  const dates=list.map(x=>(x.published_at||"").slice(0,10)).filter(Boolean).sort().reverse();
-  document.getElementById("sDate").textContent=dates[0]||"—";
+  document.getElementById("sCount").textContent = list.length;
+  document.getElementById("sSources").textContent = new Set(list.map(x => x.source || "")).size;
+  const dates = list.map(x => (x.published_at || "").slice(0, 10)).filter(Boolean).sort().reverse();
+  document.getElementById("sDate").textContent = dates[0] || "—";
 
-  const bar=document.getElementById("activeBar");
-  const hasFilter=activeSource!=="All"||Boolean(q);
-  if(hasFilter){
-    const parts=[];
-    if(activeSource!=="All") parts.push(`Source: ${esc(activeSource)}`);
-    if(q) parts.push(`Search: “${esc(q)}”`);
-    bar.innerHTML=`<span>Active filters — ${parts.join(" · ")} (${list.length} match${list.length===1?"":"es"})</span><button type="button" class="clear-btn" id="clearFiltersBtn">Clear filters</button>`;
-    document.getElementById("clearFiltersBtn").addEventListener("click",clearFilters);
-  }else{
-    bar.innerHTML=`<span>Showing ${shown.length} of ${list.length} curated stories</span>`;
+  const bar = document.getElementById("activeBar");
+  const hasFilter = activeSource !== "All" || Boolean(q);
+  if (hasFilter) {
+    const parts = [];
+    if (activeSource !== "All") parts.push(`Source: ${esc(activeSource)}`);
+    if (q) parts.push(`Search: “${esc(q)}”`);
+    bar.innerHTML = `<span>${t("brief.activeFilters", { parts: parts.join(" · "), n: list.length, es: list.length === 1 ? "" : "es" })}</span><button type="button" class="clear-btn" id="clearFiltersBtn">${esc(t("common.clearFilters"))}</button>`;
+    document.getElementById("clearFiltersBtn").addEventListener("click", clearFilters);
+  } else {
+    bar.innerHTML = `<span>${t("brief.summaryLine", { shown: shown.length, total: list.length })}</span>`;
   }
 
-  document.getElementById("cards").innerHTML=shown.map(x=>{
-    const desc=(x.description||"").trim();
-    const summaryHtml=desc
-      ? `<p>${esc(desc.slice(0,280))}${desc.length>280?"…":""}</p>`
-      : `<p class="card-summary-empty">Summary not provided by publisher feed — open the original source to read.</p>`;
-    return `<article class="card card-flex"><div><div class="meta-row"><span class="badge">${esc(x.source||"Source")}</span><span class="muted" style="font-size:11.5px">${esc((x.published_at||"").slice(0,10)||"Date n/a")}</span></div><h3>${esc(x.title)}</h3>${summaryHtml}</div><a class="source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Read original source ↗</a></article>`;
-  }).join("")||'<div class="empty">No matching stories found. Try clearing your filters or search query.</div>';
+  document.getElementById("cards").innerHTML = shown.map(x => {
+    const desc = (x.description || "").trim();
+    const kind = AWTUI.classifyCard(x);
+    const label = t(AWTUI.typeKey(x));
+    const mono = AWTUI.sourceMonogram(x.source);
+    const why = desc ? (desc.length > 240 ? desc.slice(0, 240) + "…" : desc) : t("brief.whyNoSummary");
+    return `<article class="card card-flex"><div>
+      <div class="meta-row"><span class="monogram">${esc(mono)}</span><span class="badge">${esc(x.source || "Source")}</span><span class="muted" style="font-size:11.5px">${esc(AWTUI.formatDate(x.published_at))}</span></div>
+      <div style="margin:8px 0 6px"><span class="type-label ${kind === "research" ? "research" : kind === "product" ? "product" : ""}">${esc(label)}</span></div>
+      <h3>${esc(x.title)}</h3>
+      <p class="why-matters">${esc(why)}</p>
+    </div><div class="card-foot"><span>${esc(x.source || "Source")}</span><a class="source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(t("common.readSource"))} ↗</a></div></article>`;
+  }).join("") || `<div class="empty">${esc(t("brief.noMatching"))}</div>`;
 
-  const remaining=list.length-shown.length;
-  const wrap=document.getElementById("loadMoreWrap");
-  if(remaining>0){
-    const nextBatch=Math.min(PAGE_SIZE,remaining);
-    wrap.innerHTML=`<button type="button" class="load-more" id="loadMoreBtn">Show ${nextBatch} more (${remaining} remaining)</button>`;
-    document.getElementById("loadMoreBtn").addEventListener("click",()=>{
-      visibleCount+=PAGE_SIZE;
+  const remaining = list.length - shown.length;
+  const wrap = document.getElementById("loadMoreWrap");
+  if (remaining > 0) {
+    const nextBatch = Math.min(PAGE_SIZE, remaining);
+    wrap.innerHTML = `<button type="button" class="load-more" id="loadMoreBtn">${esc(t("common.showMore", { n: nextBatch }))}</button>`;
+    document.getElementById("loadMoreBtn").addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
       render();
     });
-  }else{
-    wrap.innerHTML="";
+  } else {
+    wrap.innerHTML = "";
   }
 }
 
-fetch("data/approved_news.json",{cache:"no-store"})
-  .then(r=>{if(!r.ok)throw new Error("missing");return r.json();})
-  .then(d=>{
-    articles=Array.isArray(d.articles)?d.articles:[];
-    document.getElementById("status").textContent=`${articles.length} curated stories from official and research feeds.`;
+function downloadCurrent(format) {
+  if (!lastFiltered.length) return;
+  if (format === "json") {
+    AWTUI.download("ai-world-tracker-brief.json", JSON.stringify(lastFiltered, null, 2), "application/json");
+  } else {
+    const rows = lastFiltered.map(x => ({
+      title: x.title || "",
+      source: x.source || "",
+      url: x.url || "",
+      published_at: x.published_at || "",
+      category: x.category || "",
+      description: x.description || ""
+    }));
+    AWTUI.download("ai-world-tracker-brief.csv", AWTUI.rowsToCsv(rows), "text/csv;charset=utf-8");
+  }
+}
+
+$("downloadCsv").addEventListener("click", () => downloadCurrent("csv"));
+$("downloadJson").addEventListener("click", () => downloadCurrent("json"));
+
+window.AWT_RENDER = render;
+
+fetch("data/approved_news.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
+  .then(d => {
+    articles = Array.isArray(d.articles) ? d.articles : [];
+    document.getElementById("status").textContent = t("brief.count", { n: articles.length });
     renderFilters();
     render();
   })
-  .catch(()=>{
-    document.getElementById("status").textContent="Could not load approved news feed.";
-    document.getElementById("cards").innerHTML='<div class="empty">data/approved_news.json could not be read.</div>';
+  .catch(() => {
+    document.getElementById("status").textContent = t("brief.loadError");
+    document.getElementById("cards").innerHTML = `<div class="empty">${esc(t("brief.noData"))}</div>`;
   });
 
-document.getElementById("q").addEventListener("input",()=>{visibleCount=PAGE_SIZE;render();});
-document.getElementById("sortBy").addEventListener("change",()=>{visibleCount=PAGE_SIZE;render();});
+document.getElementById("q").addEventListener("input", () => { visibleCount = PAGE_SIZE; render(); });
+document.getElementById("sortBy").addEventListener("change", () => { visibleCount = PAGE_SIZE; render(); });
 </script>
 </body>
 </html>
