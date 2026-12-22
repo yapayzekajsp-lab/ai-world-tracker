@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:14:16.041064+00:00",
+  "generated_at": "2026-12-22T06:00:12.116634+00:00",
   "note": "Merged rule-based strong (multi-word) and corroborated topic matches; mentions do not prove workplace adoption or job displacement.",
   "impacts": [
     {
@@ -26,6 +26,139 @@
       "evidence_level": "Announcement — not proof of workplace adoption",
       "review_status": "approved",
       "created_at": "2026-12-21T20:14:16.041064+00:00"
+    },
+    {
+      "id": "608c3db584b3e08f06323c916c3799ffeb2b00c192ee5e67767cff030f7dab8b",
+      "article_id": "34f7d8253fb908b7a685e1dc52612654b5b6a274d033c605af5b99712fca9372",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "source": "Anthropic News",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "occupations": [
+        {
+          "id": "research_scientist",
+          "name": "Research scientist",
+          "matched_terms": [
+            "scientific research",
+            "researcher"
+          ],
+          "match_strength": "strong",
+          "sector": "Research"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "ai chip"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "Task automation signal",
+      "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
+      "review_status": "approved",
+      "created_at": "2026-12-22T06:00:12.345371+00:00"
+    },
+    {
+      "id": "fe73e4e612a9c52e3c47405d8f6be50b507a486ba3d8163333d2ba48c08b061f",
+      "article_id": "c12bb46a4541233f8cf2a45b7471a54e8f715097bd1ab23d4ec151ef3641ef1d",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source": "Anthropic News",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "software engineer",
+            "agentic coding",
+            "coding agent",
+            "debugging",
+            "developer",
+            "software",
+            "coding"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        },
+        {
+          "id": "data_analyst",
+          "name": "Data analyst",
+          "matched_terms": [
+            "data analyst"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        },
+        {
+          "id": "research_scientist",
+          "name": "Research scientist",
+          "matched_terms": [
+            "scientific research",
+            "researcher"
+          ],
+          "match_strength": "strong",
+          "sector": "Research"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "cybersecurity",
+            "software",
+            "coding",
+            "cloud"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "finance",
+          "name": "Finance",
+          "matched_terms": [
+            "investment bank"
+          ],
+          "match_strength": "strong"
+        },
+        {
+          "id": "healthcare",
+          "name": "Healthcare",
+          "matched_terms": [
+            "clinical trial",
+            "healthcare"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "United States",
+          "matched_terms": [
+            "US"
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "matched_terms": [
+            "UK"
+          ]
+        },
+        {
+          "name": "European Union",
+          "matched_terms": [
+            "EU"
+          ]
+        }
+      ],
+      "impact_type": "Task automation signal",
+      "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
+      "review_status": "approved",
+      "created_at": "2026-12-22T06:00:13.031001+00:00"
     },
     {
       "id": "d61d6235cd3c6a634049a2d9478184f1769f2bd1ff648b9fb7663c53345886ef",
@@ -112,7 +245,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T06:00:14.357451+00:00"
     },
     {
       "id": "c19f7dc994e392aa750dbe87ec09762d065a203642c77a227f20e89922704932",
@@ -149,7 +282,7 @@
       "impact_type": "AI assistance signal",
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T06:00:13.406712+00:00"
     },
     {
       "id": "145e346ee81b11f7e9affc39663243bff4fb2297913649b5145046689ab23732",
@@ -225,7 +358,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T06:00:13.439331+00:00"
     },
     {
       "id": "ba8693e3f0a4ee1dd665951fadcc0c3d8006bc6007fe87e7e82ffdd53c309046",
@@ -324,7 +457,7 @@
       "impact_type": "Task automation signal",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T06:00:14.029296+00:00"
     },
     {
       "id": "f01d5e74b9e448bbd2e3f79f3c25e2cddfbd5be78a3d9f4dbf67722f8fd7e645",
@@ -392,7 +525,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T06:00:14.328705+00:00"
     },
     {
       "id": "1c5b2369e620a4d0e7f89f41557975236c5d9bb0969c49cffccb330cbeb06b95",
@@ -416,7 +549,7 @@
       "impact_type": "General AI development",
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T06:00:14.345889+00:00"
     },
     {
       "id": "10a6ee20a179396ac811a4701ab4f5334808dc466e956901d9b6a7391357141e",
@@ -466,7 +599,7 @@
       "impact_type": "General AI development",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T06:00:14.287026+00:00"
     },
     {
       "id": "2ad230f501c09a4cf1b40d360ed687c936e1a1a1e2b27a4c457f2971596669ba",
@@ -492,7 +625,7 @@
       "impact_type": "General AI development",
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
-      "created_at": "2026-12-21T20:14:16.041064+00:00"
+      "created_at": "2026-12-22T06:00:14.291774+00:00"
     }
   ]
 }
