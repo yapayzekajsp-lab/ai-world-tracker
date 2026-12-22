@@ -194,6 +194,7 @@ def main():
         key = item.get("url") or item.get("id")
         if key:
             impact_map[key] = item
+    existing_impact_keys = set(impact_map)
 
     new_impact_rows = conn.execute(
         """SELECT * FROM impact_candidates
@@ -211,6 +212,10 @@ def main():
         if not (d["occupations"] or d["sectors"]):
             continue
         key = d.get("url") or d.get("id")
+        if key and key in existing_impact_keys:
+            # Preserve already-approved records, including previously curated
+            # single-term links; only newly discovered candidates enter the map.
+            continue
         if key:
             impact_map[key] = d
 
@@ -224,7 +229,7 @@ def main():
         json.dumps(
             {
                 "generated_at": now,
-                "note": "Merged rule-based strong (multi-word) and corroborated topic matches; mentions do not prove workplace adoption or job displacement.",
+                "note": "Merged curated rule-based matches, including previously approved records; new candidates require high-confidence matches. Mentions do not prove workplace adoption, automation, or job displacement.",
                 "impacts": merged_impacts,
             },
             ensure_ascii=False,

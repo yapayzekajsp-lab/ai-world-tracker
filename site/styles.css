@@ -423,6 +423,7 @@ select.job-select:focus {
 }
 
 .counter {
+  align-self: start;
   background: linear-gradient(145deg, #123345, #0d1b2b);
   border: 1px solid #2b5367;
   border-radius: 18px;
@@ -1382,9 +1383,9 @@ footer a:hover {
 
 .heatmap {
   display: grid;
-  grid-template-columns: 210px repeat(12, minmax(72px, 1fr));
+  grid-template-columns: 180px repeat(12, minmax(44px, 1fr));
   gap: 4px;
-  min-width: 900px;
+  min-width: 760px;
 }
 
 .heatmap-corner,
@@ -1657,7 +1658,7 @@ footer a:hover {
   }
 
   .heatmap {
-    grid-template-columns: 170px repeat(12, minmax(64px, 1fr));
+    grid-template-columns: 180px repeat(12, minmax(44px, 1fr));
   }
 }
 
