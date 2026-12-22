@@ -41,7 +41,13 @@
           "Privacy, intellectual property, attribution and disclosure."
         ]
       ],
-      "topSkill": "AI output verification"
+      "topSkill": "AI output verification",
+      "taskImpact": {
+        "Research discovery": "accelerated",
+        "Data and analysis": "accelerated",
+        "Experiment workflow": "accelerated",
+        "Scientific communication": "accelerated"
+      }
     },
     {
       "id": "software_developer",
@@ -83,7 +89,13 @@
           "Prompting, evaluating and integrating coding agents safely."
         ]
       ],
-      "topSkill": "Code review & verification"
+      "topSkill": "Code review & verification",
+      "taskImpact": {
+        "Code generation & refactoring": "accelerated",
+        "Testing & QA support": "accelerated",
+        "Debugging & triage": "accelerated",
+        "Documentation": "accelerated"
+      }
     },
     {
       "id": "customer_support_agent",
@@ -125,7 +137,13 @@
           "Solving novel edge cases outside standard documentation."
         ]
       ],
-      "topSkill": "Empathy & de-escalation"
+      "topSkill": "Empathy & de-escalation",
+      "taskImpact": {
+        "Response drafting": "accelerated",
+        "Ticket routing & triage": "accelerated",
+        "Self-service deflection": "accelerated",
+        "Case summarisation": "accelerated"
+      }
     },
     {
       "id": "graphic_designer",
@@ -167,7 +185,13 @@
           "Final editing, colour accuracy and print/digital polish."
         ]
       ],
-      "topSkill": "Creative direction"
+      "topSkill": "Creative direction",
+      "taskImpact": {
+        "Concept exploration": "accelerated",
+        "Asset production": "accelerated",
+        "Layout prototyping": "accelerated",
+        "Copy-visual pairing": "human"
+      }
     },
     {
       "id": "accountant",
@@ -209,7 +233,13 @@
           "Explaining risks and trade-offs to business stakeholders."
         ]
       ],
-      "topSkill": "Financial audit judgement"
+      "topSkill": "Financial audit judgement",
+      "taskImpact": {
+        "Invoice & document capture": "accelerated",
+        "Reconciliation support": "accelerated",
+        "Reporting drafts": "accelerated",
+        "Compliance checklists": "human"
+      }
     },
     {
       "id": "marketing_specialist",
@@ -251,7 +281,13 @@
           "Respecting consent rules in personalisation workflows."
         ]
       ],
-      "topSkill": "Brand voice & ethics"
+      "topSkill": "Brand voice & ethics",
+      "taskImpact": {
+        "Content drafting": "accelerated",
+        "Audience segmentation": "accelerated",
+        "Performance analysis": "accelerated",
+        "SEO & research": "accelerated"
+      }
     },
     {
       "id": "teacher",
@@ -293,7 +329,13 @@
           "Teaching students to verify sources and think critically."
         ]
       ],
-      "topSkill": "Pedagogical judgement"
+      "topSkill": "Pedagogical judgement",
+      "taskImpact": {
+        "Lesson planning": "accelerated",
+        "Practice & tutoring support": "accelerated",
+        "Assessment prep": "human",
+        "Administrative drafting": "accelerated"
+      }
     },
     {
       "id": "lawyer",
@@ -335,7 +377,13 @@
           "Maintaining accountability for final legal advice."
         ]
       ],
-      "topSkill": "Legal verification"
+      "topSkill": "Legal verification",
+      "taskImpact": {
+        "Legal research support": "accelerated",
+        "Contract review": "human",
+        "Document drafting": "accelerated",
+        "Discovery organisation": "accelerated"
+      }
     },
     {
       "id": "nurse",
@@ -377,7 +425,13 @@
           "Handling sensitive medical records responsibly."
         ]
       ],
-      "topSkill": "Clinical judgement"
+      "topSkill": "Clinical judgement",
+      "taskImpact": {
+        "Clinical documentation": "human",
+        "Scheduling & triage admin": "accelerated",
+        "Patient education drafts": "human",
+        "Alert monitoring": "human"
+      }
     },
     {
       "id": "data_analyst",
@@ -419,7 +473,13 @@
           "Communicating uncertainty honestly to leaders."
         ]
       ],
-      "topSkill": "Statistical rigour"
+      "topSkill": "Statistical rigour",
+      "taskImpact": {
+        "Query & script drafting": "accelerated",
+        "Data cleaning": "accelerated",
+        "Dashboard commentary": "accelerated",
+        "Exploratory analysis": "human"
+      }
     },
     {
       "id": "sales_representative",
@@ -461,7 +521,13 @@
           "Respecting privacy and avoiding spammy automation."
         ]
       ],
-      "topSkill": "Relationship building"
+      "topSkill": "Relationship building",
+      "taskImpact": {
+        "Account research": "accelerated",
+        "CRM hygiene": "accelerated",
+        "Outreach drafting": "accelerated",
+        "Proposal prep": "human"
+      }
     },
     {
       "id": "translator",
@@ -503,7 +569,13 @@
           "Protecting unpublished or sensitive source texts."
         ]
       ],
-      "topSkill": "Cultural nuance"
+      "topSkill": "Cultural nuance",
+      "taskImpact": {
+        "First-pass drafting": "accelerated",
+        "Terminology management": "accelerated",
+        "Localization adaptation": "human",
+        "Quality assurance": "human"
+      }
     },
     {
       "id": "industrial_production_worker",
@@ -545,7 +617,13 @@
           "Verifying tolerances and finished product standards."
         ]
       ],
-      "topSkill": "Equipment & safety judgement"
+      "topSkill": "Equipment & safety judgement",
+      "taskImpact": {
+        "Visual quality inspection": "human",
+        "Predictive maintenance": "human",
+        "Line monitoring": "human",
+        "Safety & SOP logging": "human"
+      }
     },
     {
       "id": "hr_specialist",
@@ -587,7 +665,13 @@
           "Protecting sensitive employee and applicant personal data."
         ]
       ],
-      "topSkill": "Fairness and bias review"
+      "topSkill": "Fairness and bias review",
+      "taskImpact": {
+        "Recruitment and sourcing": "accelerated",
+        "Resume screening support": "human",
+        "Interview coordination": "accelerated",
+        "HR administration": "human"
+      }
     }
   ]
 }

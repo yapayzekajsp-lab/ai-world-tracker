@@ -32,6 +32,7 @@
     <a href="daily-brief.html">Daily Brief</a>
     <a href="impact-explorer.html">Impact Explorer</a>
     <a href="methodology.html">Methodology</a>
+    <a href="monthly-brief.html" data-i18n="nav.managerBrief">Manager Brief (PDF)</a>
   </nav>
   <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
 </header>
@@ -69,6 +70,18 @@
   </section>
 </div>
 
+<section class="panel" aria-labelledby="taskImpactTitle">
+  <h2 id="taskImpactTitle" data-i18n="job.taskImpactTitle">Task-level AI impact breakdown</h2>
+  <p data-i18n="job.taskImpactDesc">Each core task is labelled qualitatively as AI-accelerated/supported or human judgement/accountability critical. These are not measured automation percentages.</p>
+  <div id="taskImpactList" class="task-impact-list"></div>
+</section>
+
+<section class="panel" aria-labelledby="actionPlanTitle">
+  <h2 id="actionPlanTitle" data-i18n="job.planTitle">30-day action plan</h2>
+  <p data-i18n="job.planDesc">A simple four-week plan. Weeks 1–2 focus on a quick habit, verification and privacy practice; weeks 3–4 point to the Pro/deep-dive and weekly newsletter.</p>
+  <div id="actionPlan" class="action-plan"></div>
+</section>
+
 <section>
   <h2 data-i18n="job.evidenceTitle">Approved evidence linked to this occupation</h2>
   <p data-i18n="job.evidenceDesc">Only high-confidence curated impact records are shown. Open the original source to verify context and methodology.</p>
@@ -79,6 +92,31 @@
   <h3 id="substackTitle">Get weekly Research scientist digest via email</h3>
   <p id="substackText">A short weekly email for Research scientist, curated from the same source-linked evidence shown here.</p>
   <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="job.substackCta">Subscribe to the weekly digest</a>
+</section>
+
+<section class="pro-card" aria-labelledby="jobProTitle">
+  <div class="pro-copy">
+    <div class="eyebrow" data-i18n="pro.eyebrow">PRO / WEEKLY DEEP BRIEF</div>
+    <h3 id="jobProTitle" data-i18n="pro.cardTitle">Pro / Weekly Deep Brief</h3>
+    <p data-i18n="pro.cardDesc">Free today: daily summary, 14 profiles, self-check, one-page snapshot. Pro/deep-dive and the data archive are planned for the weekly newsletter.</p>
+    <div class="pro-lists">
+      <div><strong data-i18n="pro.freeLabel">Free today</strong><ul>
+        <li data-i18n="pro.free1">Daily summary and curated signals</li>
+        <li data-i18n="pro.free2">All 14 occupation profiles</li>
+        <li data-i18n="pro.free3">30-second role self-check</li>
+        <li data-i18n="pro.free4">One-page manager snapshot</li>
+      </ul></div>
+      <div><strong data-i18n="pro.proLabel">Planned in the Pro / weekly edition</strong><ul>
+        <li data-i18n="pro.pro1">Weekly deep analysis for 1–3 selected roles</li>
+        <li data-i18n="pro.pro2">Historical CSV/JSON data archive</li>
+        <li data-i18n="pro.pro3">Monthly manager-ready PDF</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="pro-cta">
+    <a class="btn-primary" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="pro.cta">Start free on Substack / join early access</a>
+    <small data-i18n="pro.note">No payment form or fake checkout. The Substack link is the single action.</small>
+  </div>
 </section>
 
 <section class="newsletter" aria-label="Weekly newsletter">
@@ -98,232 +136,7 @@
 <script src="i18n.js"></script>
 <script src="ui-utils.js"></script>
 <script>
-const profiles={
-  research_scientist:{
-    name:"Research scientist",
-    summary:"Research · Literature review, experiment design, data analysis and scientific writing.",
-    tasks:[
-      ["Research discovery","Literature search, summarisation and finding prior work."],
-      ["Data and analysis","Data cleaning, coding support, statistical exploration and visualisation."],
-      ["Experiment workflow","Protocol drafting, simulation support and documentation."],
-      ["Scientific communication","Drafting, editing, translation and report preparation."]
-    ],
-    skills:[
-      ["AI output verification","Checking claims, references, calculations and reproducibility."],
-      ["Research data literacy","Understanding data quality, methods, bias and uncertainty."],
-      ["Domain judgement","Framing useful questions and interpreting results."],
-      ["Responsible research","Privacy, intellectual property, attribution and disclosure."]
-    ]
-  },
-  software_developer:{
-    name:"Software developer",
-    summary:"Technology · Code assistance, testing, debugging and review.",
-    tasks:[
-      ["Code generation & refactoring","Boilerplate writing, autocomplete and legacy code updates."],
-      ["Testing & QA support","Drafting unit tests, edge-case generation and regression checks."],
-      ["Debugging & triage","Log summarisation, root-cause hints and issue classification."],
-      ["Documentation","Generating API specs, code comments and runbooks."]
-    ],
-    skills:[
-      ["Code review & verification","Auditing AI-generated code for correctness and security."],
-      ["System architecture","Designing reliable, maintainable software beyond single snippets."],
-      ["Security awareness","Catching vulnerabilities, secret leaks and unsafe dependencies."],
-      ["AI tooling fluency","Prompting, evaluating and integrating coding agents safely."]
-    ]
-  },
-  customer_support_agent:{
-    name:"Customer support agent",
-    summary:"Services · AI-assisted responses, routing and escalation.",
-    tasks:[
-      ["Response drafting","Suggested replies, tone adjustment and knowledge-base lookup."],
-      ["Ticket routing & triage","Intent classification, urgency scoring and queue assignment."],
-      ["Self-service deflection","Chatbot handling of routine status and FAQ inquiries."],
-      ["Case summarisation","Recapping long threads for handoffs and CRM logging."]
-    ],
-    skills:[
-      ["Empathy & de-escalation","Handling frustrated or sensitive customer interactions."],
-      ["Escalation judgement","Knowing when automation should hand off to a human."],
-      ["Fact checking","Verifying AI-suggested policies, refunds and timelines."],
-      ["Product expertise","Solving novel edge cases outside standard documentation."]
-    ]
-  },
-  graphic_designer:{
-    name:"Graphic designer",
-    summary:"Creative · Image generation, layout drafts and creative iteration.",
-    tasks:[
-      ["Concept exploration","Moodboards, quick visual drafts and style variations."],
-      ["Asset production","Resizing, background removal and social format adaptation."],
-      ["Layout prototyping","Wireframe suggestions and campaign composition options."],
-      ["Copy-visual pairing","Testing headlines alongside imagery for clarity."]
-    ],
-    skills:[
-      ["Creative direction","Maintaining originality, taste and coherent visual identity."],
-      ["Brand consistency","Ensuring typography, colour and tone match guidelines."],
-      ["Copyright & licensing","Managing attribution, dataset ethics and commercial rights."],
-      ["Artistic refinement","Final editing, colour accuracy and print/digital polish."]
-    ]
-  },
-  accountant:{
-    name:"Accountant",
-    summary:"Finance · Document processing, reconciliation and reporting.",
-    tasks:[
-      ["Invoice & document capture","Extracting line items from receipts, invoices and PDFs."],
-      ["Reconciliation support","Flagging mismatched transactions and duplicate entries."],
-      ["Reporting drafts","Summarizing variance drivers and periodic financial statements."],
-      ["Compliance checklists","Cross-checking documentation against standard rules."]
-    ],
-    skills:[
-      ["Financial audit judgement","Validating estimates, accruals and material anomalies."],
-      ["Regulatory knowledge","Staying current on tax, GAAP/IFRS and statutory filings."],
-      ["Data integrity & controls","Preventing silent errors in automated pipelines."],
-      ["Advisory communication","Explaining risks and trade-offs to business stakeholders."]
-    ]
-  },
-  marketing_specialist:{
-    name:"Marketing specialist",
-    summary:"Marketing · Campaign analysis, personalization and content workflows.",
-    tasks:[
-      ["Content drafting","Adapting campaign copy, emails and social variations."],
-      ["Audience segmentation","Grouping leads and personalising messaging."],
-      ["Performance analysis","Summarising attribution, CTR and conversion trends."],
-      ["SEO & research","Topic clustering, keyword mapping and competitor scans."]
-    ],
-    skills:[
-      ["Brand voice & ethics","Avoiding generic output and misleading claims."],
-      ["Strategic positioning","Differentiating products beyond surface-level messaging."],
-      ["Experiment design","Running clean A/B tests and interpreting lift honestly."],
-      ["Privacy compliance","Respecting consent rules in personalisation workflows."]
-    ]
-  },
-  teacher:{
-    name:"Teacher",
-    summary:"Education · Lesson preparation, tutoring support and assessment.",
-    tasks:[
-      ["Lesson planning","Drafting outlines, examples and differentiated activities."],
-      ["Practice & tutoring support","Generating quizzes, hints and study guides."],
-      ["Assessment prep","Building rubrics and drafting formative feedback."],
-      ["Administrative drafting","Parent communications and progress summaries."]
-    ],
-    skills:[
-      ["Pedagogical judgement","Adapting pace and explanations to individual learners."],
-      ["Academic integrity","Designing fair assessments in an AI-assisted classroom."],
-      ["Student support & empathy","Mentoring motivation, confidence and wellbeing."],
-      ["AI literacy instruction","Teaching students to verify sources and think critically."]
-    ]
-  },
-  lawyer:{
-    name:"Lawyer",
-    summary:"Legal · Research, contract review and document workflows.",
-    tasks:[
-      ["Legal research support","Scanning precedents, statutes and regulatory updates."],
-      ["Contract review","Flagging standard clauses, omissions and deviations."],
-      ["Document drafting","Preparing initial memos, summaries and redlines."],
-      ["Discovery organisation","Grouping and searching large document collections."]
-    ],
-    skills:[
-      ["Legal verification","Confirming every citation exists and matches current law."],
-      ["Confidentiality & privilege","Protecting client data in approved environments."],
-      ["Risk & strategy judgement","Weighing negotiation leverage and real-world exposure."],
-      ["Professional ethics","Maintaining accountability for final legal advice."]
-    ]
-  },
-  nurse:{
-    name:"Nurse",
-    summary:"Healthcare · Clinical documentation and administrative support.",
-    tasks:[
-      ["Clinical documentation","Drafting visit notes, shift handoffs and discharge summaries."],
-      ["Scheduling & triage admin","Coordinating follow-ups and checklist tracking."],
-      ["Patient education drafts","Translating care instructions into plain language."],
-      ["Alert monitoring","Reviewing automated risk or medication flags."]
-    ],
-    skills:[
-      ["Clinical judgement","Assessing subtle patient cues beyond structured data."],
-      ["Patient safety verification","Checking AI notes and alerts before acting."],
-      ["Empathy & bedside care","Building trust and supporting patients emotionally."],
-      ["Health data privacy","Handling sensitive medical records responsibly."]
-    ]
-  },
-  data_analyst:{
-    name:"Data analyst",
-    summary:"Technology · Query generation, reporting and insight discovery.",
-    tasks:[
-      ["Query & script drafting","Writing SQL, Python or spreadsheet formulas faster."],
-      ["Data cleaning","Detecting missing values, outliers and schema drift."],
-      ["Dashboard commentary","Summarising KPI movements and anomalies."],
-      ["Exploratory analysis","Proposing hypotheses and segmentation cuts."]
-    ],
-    skills:[
-      ["Statistical rigour","Avoiding spurious correlations and sampling bias."],
-      ["Data quality validation","Checking definitions, joins and denominator accuracy."],
-      ["Business context","Linking metrics to real operational decisions."],
-      ["Clear storytelling","Communicating uncertainty honestly to leaders."]
-    ]
-  },
-  sales_representative:{
-    name:"Sales representative",
-    summary:"Commerce · Lead research, CRM updates and customer communication.",
-    tasks:[
-      ["Account research","Summarising prospect news, priorities and contacts."],
-      ["CRM hygiene","Logging call notes, next steps and pipeline updates."],
-      ["Outreach drafting","Tailoring follow-up emails and meeting briefs."],
-      ["Proposal prep","Pulling approved pricing and case studies together."]
-    ],
-    skills:[
-      ["Relationship building","Listening deeply and earning long-term trust."],
-      ["Discovery & negotiation","Navigating complex buyer priorities and objections."],
-      ["Accuracy & honesty","Reviewing AI drafts so commitments stay accurate."],
-      ["Ethical outreach","Respecting privacy and avoiding spammy automation."]
-    ]
-  },
-  translator:{
-    name:"Translator",
-    summary:"Media · Translation drafts, localization and quality review.",
-    tasks:[
-      ["First-pass drafting","Reviewing and post-editing machine-translated text."],
-      ["Terminology management","Keeping glossaries and domain terms consistent."],
-      ["Localization adaptation","Adjusting idioms, units, tone and cultural references."],
-      ["Quality assurance","Spotting mistranslations, omissions and register shifts."]
-    ],
-    skills:[
-      ["Cultural nuance","Preserving intent, humour and context across languages."],
-      ["Post-editing expertise","Detecting fluent-sounding but inaccurate AI outputs."],
-      ["Subject-matter precision","Handling legal, medical or technical terminology safely."],
-      ["Confidentiality","Protecting unpublished or sensitive source texts."]
-    ]
-  },
-  industrial_production_worker:{
-    name:"Industrial production worker",
-    summary:"Manufacturing · Inspection, predictive maintenance and robotics.",
-    tasks:[
-      ["Visual quality inspection","Working alongside camera-based defect detection."],
-      ["Predictive maintenance","Responding to sensor and anomaly alerts."],
-      ["Line monitoring","Tracking throughput and robotic cell handoffs."],
-      ["Safety & SOP logging","Documenting incidents, checks and shift handovers."]
-    ],
-    skills:[
-      ["Equipment & safety judgement","Knowing when to halt a line and intervene manually."],
-      ["Human-machine coordination","Operating safely alongside automated systems."],
-      ["Troubleshooting","Diagnosing physical faults that sensors miss."],
-      ["Quality accountability","Verifying tolerances and finished product standards."]
-    ]
-  },
-  hr_specialist:{
-    name:"HR specialist",
-    summary:"Human resources · Recruitment and sourcing, resume screening support, interview coordination and HR administration.",
-    tasks:[
-      ["Recruitment and sourcing","Drafting role descriptions and assisting with candidate outreach."],
-      ["Resume screening support","Organising applications and surfacing relevant criteria for review."],
-      ["Interview coordination","Scheduling panels, sending reminders and summarising feedback."],
-      ["HR administration","Policy Q&A support, onboarding checklists and record updates."]
-    ],
-    skills:[
-      ["Fairness and bias review","Checking automated screening outputs for unfair exclusion or bias."],
-      ["Human judgement","Evaluating candidate context, potential and team needs beyond keywords."],
-      ["Employment law awareness","Following labour regulations and hiring compliance requirements."],
-      ["Privacy and confidentiality","Protecting sensitive employee and applicant personal data."]
-    ]
-  }
-};
+let profiles = {};
 
 const select=document.getElementById("jobSelect"),
       title=document.getElementById("jobTitle"),
@@ -340,12 +153,7 @@ const t=(key,vars)=>window.AWT.t(key,vars);
 const AWTUI=window.AWTUI;
 const norm=v=>String(v??"").trim().toLowerCase().replace(/[_-]+/g," ");
 
-Object.entries(profiles).forEach(([key,p])=>{
-  const o=document.createElement("option");
-  o.value=key;
-  o.textContent=p.name;
-  select.appendChild(o);
-});
+
 
 function resolveRequestedJob(){
   const requested=new URLSearchParams(location.search).get("job");
@@ -357,9 +165,43 @@ function resolveRequestedJob(){
   return match ? match[0] : "research_scientist";
 }
 
-select.value=resolveRequestedJob();
-
 let records=[];
+
+function populateSelect(){
+  select.innerHTML="";
+  Object.entries(profiles).forEach(([key,p])=>{
+    const o=document.createElement("option");
+    o.value=key;
+    o.textContent=p.name;
+    select.appendChild(o);
+  });
+}
+
+function renderTaskImpact(p){
+  const list=document.getElementById("taskImpactList");
+  if(!list) return;
+  list.innerHTML=(p.tasks||[]).map(([name])=>{
+    const code=(p.taskImpact&&p.taskImpact[name])||"human";
+    const label=code==="human"?t("job.human"):t("job.accelerated");
+    return `<div class="task-impact-row"><span class="task-impact-name">${esc(name)}</span><span class="badge ${code==="human"?"human":"accelerated"}">${esc(label)}</span></div>`;
+  }).join("");
+}
+
+function renderPlan(p){
+  const host=document.getElementById("actionPlan");
+  if(!host) return;
+  const firstTask=p.tasks&&p.tasks[0]?p.tasks[0][0]:"";
+  const firstSkill=p.skills&&p.skills[0]?p.skills[0][0]:"";
+  const jobUrl="self-check.html?job="+encodeURIComponent(p.name);
+  host.innerHTML=
+    '<div class="plan-grid">' +
+      '<div class="plan-week"><h3>'+esc(t("job.planWeek1Title"))+'</h3><p>'+esc(t("job.planWeek1Text",{task:firstTask,skill:firstSkill}))+'</p></div>' +
+      '<div class="plan-week"><h3>'+esc(t("job.planWeek2Title"))+'</h3><p>'+esc(t("job.planWeek2Text"))+'</p></div>' +
+      '<div class="plan-week pro-week"><h3>'+esc(t("job.planWeeks34Title"))+'</h3><p>'+esc(t("job.planWeeks34Text"))+'</p><span class="pro-tag">'+esc(t("job.planProTag"))+'</span></div>' +
+    '</div>' +
+    '<div class="pro-note">'+esc(t("job.planProText"))+' <a href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer">'+esc(t("job.planSubstackCta"))+'</a></div>' +
+    '<p class="plan-selfcheck"><a href="'+esc(jobUrl)+'">'+esc(t("job.planSelfCheck"))+'</a></p>';
+}
 
 function renderTaskList(container, items){
   container.innerHTML=(items||[]).map(([heading,desc])=>
@@ -368,6 +210,7 @@ function renderTaskList(container, items){
 }
 
 function render(updateUrl=false){
+  if(!Object.keys(profiles).length) return;
   const key=select.value,
         p=profiles[key]||profiles.research_scientist;
   if(updateUrl){
@@ -380,6 +223,8 @@ function render(updateUrl=false){
   summary.textContent=p.summary;
   renderTaskList(tasksList,p.tasks);
   renderTaskList(skillsList,p.skills);
+  renderTaskImpact(p);
+  renderPlan(p);
 
   const found=records.filter(r=>{
     let a=r.occupations;
@@ -444,10 +289,17 @@ function render(updateUrl=false){
 
 window.AWT_RENDER=render;
 select.addEventListener("change",()=>render(true));
-render(false);
 
-fetch("data/approved_impacts.json",{cache:"no-store"})
-  .then(r=>{if(!r.ok)throw new Error("missing");return r.json();})
+fetch("data/job-profiles.json",{cache:"no-store"})
+  .then(r=>{if(!r.ok)throw new Error("profiles");return r.json();})
+  .then(d=>{
+    profiles=Object.fromEntries((d.jobs||[]).map(j=>[j.id,j]));
+    populateSelect();
+    select.value=resolveRequestedJob();
+    render(false);
+    return fetch("data/approved_impacts.json",{cache:"no-store"});
+  })
+  .then(r=>{if(!r.ok)throw new Error("impacts");return r.json();})
   .then(d=>{records=Array.isArray(d.impacts)?d.impacts:[];render(false);})
   .catch(()=>{
     snapshot.textContent=t("job.dataLoadError");

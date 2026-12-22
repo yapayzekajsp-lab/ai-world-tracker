@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-i18n-title="meta.titleSelfCheck">AI World Tracker — Role Self-Check</title>
+  <meta name="description" content="A 30-second, honest self-check that maps your daily tasks to curated AI signal records. No invented automation percentages or job-loss forecasts.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/self-check.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI World Tracker">
+  <meta property="og:title" content="How much signal is in my role?">
+  <meta property="og:description" content="A 30-second, honest self-check against curated AI signal records.">
+  <meta property="og:url" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/self-check.html">
+  <meta property="og:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How much signal is in my role?">
+  <meta name="twitter:description" content="A 30-second, honest self-check against curated AI signal records.">
+  <meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .selfcheck-hero { margin: 18px 0 16px; max-width: 900px; }
+    .selfcheck-panel { max-width: 900px; }
+    .selfcheck-select { width: 100%; margin: 8px 0 4px; }
+    .task-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .task-option {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .task-option input { margin-top: 4px; }
+    .task-option strong { display: block; font-size: 14px; }
+    .task-desc { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .selfcheck-result {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .selfcheck-result[hidden] { display: none; }
+    .selfcheck-prompt, .selfcheck-status, .selfcheck-error { color: var(--muted); font-size: 14px; }
+    .selfcheck-error { color: #fbbf24; }
+    .evidence-list { display: grid; gap: 10px; margin: 10px 0 0; }
+    .evidence-item { border-top: 1px solid var(--line); padding-top: 10px; font-size: 14px; }
+    .evidence-item:first-child { border-top: 0; padding-top: 0; }
+    .evidence-item a { color: var(--mint); }
+    .evidence-item div { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .evidence-note { color: var(--muted); font-size: 13px; }
+    .skill-list { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    .selfcheck-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel2);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--mint); color: var(--mint); }
+    @media (max-width: 740px) {
+      .task-options { grid-template-columns: 1fr; }
+      .selfcheck-actions { flex-direction: column; align-items: stretch; }
+      .selfcheck-actions .btn-ghost, .selfcheck-actions .btn-primary, .selfcheck-actions .nl-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body class="selfcheck-page">
+<a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="job-profile.html">Job Profiles</a>
+      <a href="daily-brief.html">Daily Brief</a>
+      <a href="impact-explorer.html">Impact Explorer</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="monthly-brief.html" data-i18n="nav.managerBrief">Manager Brief (PDF)</a>
+      <a class="active" href="self-check.html" aria-current="page" data-i18n="nav.selfCheck">Self-Check</a>
+    </nav>
+    <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="selfcheck-hero">
+      <div class="eyebrow" data-i18n="selfcheck.eyebrow">30-SECOND ROLE SELF-CHECK</div>
+      <h1 data-i18n="selfcheck.title">How much signal is in my role?</h1>
+      <p data-i18n="selfcheck.lead">A 30-second, honest look at curated evidence for your role. This is not a risk score, automation rate or job-loss forecast.</p>
+    </section>
+
+    <section class="panel selfcheck-panel" aria-labelledby="selfcheckFormTitle">
+      <h2 id="selfcheckFormTitle" data-i18n="selfcheck.roleLabel">1. Choose your role</h2>
+      <label class="sr-only" for="roleSelect" data-i18n="selfcheck.roleLabel">Choose your role</label>
+      <select id="roleSelect" class="selfcheck-select">
+        <option value="" data-i18n="selfcheck.rolePlaceholder">Select a role…</option>
+      </select>
+
+      <h2 style="margin-top:20px" data-i18n="selfcheck.tasksLabel">2. Tick the tasks you do daily</h2>
+      <p data-i18n="selfcheck.tasksHelp">Choose all that apply. Signal records are occupation-level, not task-level automation.</p>
+      <div id="taskOptions" class="task-options"></div>
+      <p id="selfcheckPrompt" class="selfcheck-prompt" data-i18n="selfcheck.prompt">Tick at least one task to see your snapshot.</p>
+
+      <div id="selfcheckResult" class="selfcheck-result" hidden>
+        <h3 data-i18n="selfcheck.resultTitle">Your signal snapshot</h3>
+        <p id="resultSummary"></p>
+        <p data-i18n="selfcheck.resultDetail">This is a role-level view from approved_impacts.json; it does not claim task-level automation, adoption, causality or job loss.</p>
+        <p class="brief-small" data-i18n="selfcheck.taskLevelNote">Signal records are occupation-level; the tool does not claim task-level automation.</p>
+
+        <h4 data-i18n="selfcheck.evidenceTitle">Latest real evidence links</h4>
+        <div id="resultEvidence" class="evidence-list"></div>
+
+        <h4 data-i18n="selfcheck.skillsTitle">Skill suggestions from your profile</h4>
+        <ul id="resultSkills" class="skill-list"></ul>
+
+        <div class="selfcheck-actions">
+          <button type="button" id="copyResult" class="btn-primary" data-i18n="selfcheck.copy">Copy result</button>
+          <a id="shareX" class="btn-ghost" data-i18n="selfcheck.shareX" href="#">Share on X</a>
+          <a id="shareLinkedIn" class="btn-ghost" data-i18n="selfcheck.shareLinkedIn" href="#">Share on LinkedIn</a>
+          <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="selfcheck.substackCta">Get this role's weekly change by email</a>
+          <button type="button" id="resetSelfcheck" class="btn-ghost" data-i18n="selfcheck.reset">Reset</button>
+        </div>
+      </div>
+
+      <p id="selfcheckStatus" class="selfcheck-status" data-i18n="selfcheck.loading">Loading role and evidence data…</p>
+      <p id="selfcheckError" class="selfcheck-error" hidden></p>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="common.footer">© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
+  </footer>
+</div>
+<script src="i18n.js"></script>
+<script src="ui-utils.js"></script>
+<script>
+  window.AWT.applyI18n();
+  const $ = id => document.getElementById(id);
+  const t = (key, vars) => window.AWT.t(key, vars);
+  const esc = window.AWTUI.esc;
+  const AWTUI = window.AWTUI;
+  let profiles = {};
+  let impacts = [];
+  let news = [];
+  let currentKey = "";
+
+  const norm = v => String(v || "").trim().toLowerCase().replace(/[_-]+/g, " ");
+  const slug = v => String(v || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+
+  function populateRoles() {
+    const select = $("roleSelect");
+    select.innerHTML = '<option value="" data-i18n="selfcheck.rolePlaceholder">Select a role…</option>';
+    Object.entries(profiles).forEach(([key, p]) => {
+      const option = document.createElement("option");
+      option.value = key;
+      option.textContent = p.name;
+      select.appendChild(option);
+    });
+  }
+
+  function resolveRequestedJob() {
+    const requested = new URLSearchParams(location.search).get("job");
+    if (!requested) return "";
+    const wanted = slug(requested);
+    const match = Object.entries(profiles).find(([key, p]) =>
+      key === wanted || slug(p.name) === wanted || p.name.toLowerCase() === requested.trim().toLowerCase()
+    );
+    return match ? match[0] : "";
+  }
+
+  function renderTasks() {
+    const host = $("taskOptions");
+    const p = profiles[currentKey];
+    if (!p) {
+      host.innerHTML = "";
+      return;
+    }
+    host.innerHTML = p.tasks.map(([name, description], index) =>
+      '<label class="task-option"><input type="checkbox" name="task" value="' + index + '">' +
+      '<span><strong>' + esc(name) + '</strong><span class="task-desc">' + esc(description) + '</span></span></label>'
+    ).join("");
+  }
+
+  function evidenceItem(r) {
+    return '<div class="evidence-item"><a href="' + esc(r.url || "#") + '" target="_blank" rel="noopener noreferrer">' +
+      esc(r.title || t("selfcheck.evidenceRole")) + '</a><div>' +
+      esc(r.source || "") + ' · ' + esc((r.published_at || "").slice(0, 10)) + '</div></div>';
+  }
+
+  function updateResult() {
+    const prompt = $("selfcheckPrompt");
+    const result = $("selfcheckResult");
+    const error = $("selfcheckError");
+    if (error) error.hidden = true;
+    if (!currentKey || !profiles[currentKey]) {
+      if (result) result.hidden = true;
+      if (prompt) prompt.hidden = false;
+      return;
+    }
+    const checked = [...document.querySelectorAll('input[name="task"]:checked')];
+    if (!checked.length) {
+      if (result) result.hidden = true;
+      if (prompt) prompt.hidden = false;
+      return;
+    }
+    if (prompt) prompt.hidden = true;
+    if (result) result.hidden = false;
+
+    const p = profiles[currentKey];
+    const marked = checked.map(cb => p.tasks[Number(cb.value)][0]);
+    const roleRecords = impacts.filter(r => (r.occupations || []).some(o =>
+      norm(o.id) === currentKey || norm(o.name) === norm(p.name)
+    ));
+    const withSignal = roleRecords.length ? checked.length : 0;
+    const without = roleRecords.length ? 0 : checked.length;
+    const summary = t("selfcheck.resultSummary", { n: checked.length, x: withSignal, y: without });
+    $("resultSummary").textContent = summary;
+
+    const roleSorted = roleRecords.slice().sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""));
+    const evidence = roleSorted.slice(0, 3);
+    const evidenceHost = $("resultEvidence");
+    if (evidence.length) {
+      evidenceHost.innerHTML = evidence.map(evidenceItem).join("");
+    } else {
+      const general = news.slice().sort((a, b) => (b.published_at || "").localeCompare(a.published_at || "")).slice(0, 3);
+      evidenceHost.innerHTML = '<div class="evidence-note">' + esc(t("selfcheck.evidenceGeneral")) + '</div>' +
+        (general.length ? general.map(evidenceItem).join("") : '<div class="empty">' + esc(t("selfcheck.evidenceEmpty")) + '</div>');
+    }
+
+    const skills = [p.topSkill, ...(p.skills || []).map(s => s[0]).filter(s => s && s !== p.topSkill)].slice(0, 2);
+    $("resultSkills").innerHTML = skills.map(s => '<li>' + esc(s) + '</li>').join("");
+
+    const url = location.href;
+    const shareText = p.name + "\n" + summary + "\n" + t("selfcheck.taskLevelNote") + "\n" + url;
+    const shares = AWTUI.shareUrls(url, shareText);
+    $("shareX").href = shares.x;
+    $("shareLinkedIn").href = shares.linkedin;
+
+    $("copyResult").onclick = function () {
+      const text = p.name + "\n" + summary + "\n" +
+        evidence.map(r => r.title || "").join("\n") + "\n" +
+        skills.join(", ") + "\n" + url;
+      AWTUI.copyText(text).then(function () {
+        const old = $("copyResult").textContent;
+        $("copyResult").textContent = t("selfcheck.copied");
+        setTimeout(function () { $("copyResult").textContent = old; }, 1600);
+      }).catch(function () {
+        $("copyResult").textContent = t("selfcheck.copyFailed");
+        setTimeout(function () { $("copyResult").textContent = t("selfcheck.copy"); }, 1600);
+      });
+    };
+  }
+
+  function refresh() {
+    if (!Object.keys(profiles).length) return;
+    if (currentKey && $("taskOptions").children.length) updateResult();
+  }
+
+  window.AWT_RENDER = refresh;
+
+  fetch("data/job-profiles.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error("profiles"); return r.json(); })
+    .then(d => {
+      profiles = Object.fromEntries((d.jobs || []).map(j => [j.id, j]));
+      populateRoles();
+      currentKey = resolveRequestedJob();
+      $("roleSelect").value = currentKey;
+      renderTasks();
+      updateResult();
+      return fetch("data/approved_impacts.json", { cache: "no-store" })
+        .then(r => { if (!r.ok) throw new Error("impacts"); return r.json(); })
+        .then(d => { impacts = Array.isArray(d.impacts) ? d.impacts : []; updateResult(); });
+    })
+    .then(() => fetch("data/approved_news.json", { cache: "no-store" }))
+    .then(r => { if (!r.ok) throw new Error("news"); return r.json(); })
+    .then(d => { news = Array.isArray(d.articles) ? d.articles : []; updateResult(); const status = $("selfcheckStatus"); if (status) status.hidden = true; })
+    .catch(() => {
+      const status = $("selfcheckStatus");
+      const error = $("selfcheckError");
+      if (status) status.hidden = true;
+      if (error) {
+        error.textContent = t("selfcheck.dataError");
+        error.hidden = false;
+      }
+    });
+
+  $("roleSelect").addEventListener("change", function () {
+    currentKey = this.value;
+    if (currentKey) {
+      const p = profiles[currentKey];
+      history.replaceState(null, "", "self-check.html?job=" + encodeURIComponent(p ? p.name : currentKey));
+    } else {
+      history.replaceState(null, "", location.pathname);
+    }
+    renderTasks();
+    updateResult();
+  });
+  $("taskOptions").addEventListener("change", updateResult);
+  $("resetSelfcheck").addEventListener("click", function () {
+    document.querySelectorAll('input[name="task"]').forEach(cb => { cb.checked = false; });
+    updateResult();
+  });
+</script>
+</body>
+</html>

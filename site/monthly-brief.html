@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-i18n-title="meta.titleMonthly">AI World Tracker — Manager Brief (PDF)</title>
+  <meta name="description" content="A one-page, data-driven AI workplace snapshot for managers, HR teams and consultants. Free to print or save as PDF.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/monthly-brief.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI World Tracker">
+  <meta property="og:title" content="AI Workplace Snapshot — Manager Brief">
+  <meta property="og:description" content="A one-page, data-driven AI workplace snapshot. Print or save as PDF.">
+  <meta property="og:url" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/monthly-brief.html">
+  <meta property="og:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Workplace Snapshot — Manager Brief">
+  <meta name="twitter:description" content="A one-page, data-driven AI workplace snapshot. Print or save as PDF.">
+  <meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .brief-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 18px 0 16px; }
+    .brief-toolbar { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .brief-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px; }
+    .brief-metrics .metric { padding: 14px; }
+    .brief-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bar-list { display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: minmax(120px, 180px) 1fr 48px; gap: 10px; align-items: center; font-size: 12px; }
+    .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { height: 12px; background: var(--panel2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--mint); border-radius: 999px; }
+    .bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+    .brief-signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .signal-card h3 { margin: 6px 0 8px; font-size: 18px; }
+    .signal-card p { font-size: 13px; color: var(--muted); }
+    .signal-card .source-link { margin-top: 10px; }
+    .brief-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .source-list { display: grid; gap: 8px; }
+    .source-item { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+    .source-item a { color: var(--mint); }
+    .brief-small { font-size: 12px; color: var(--muted); }
+    @media (max-width: 920px) {
+      .brief-hero, .brief-charts, .brief-signals, .brief-bottom { grid-template-columns: 1fr; }
+      .brief-metrics { grid-template-columns: repeat(2, 1fr); }
+      .bar-row { grid-template-columns: 130px 1fr 40px; }
+    }
+    @media print {
+      body.monthly-brief { background: #fff; color: #111; }
+      body.monthly-brief header, body.monthly-brief nav, body.monthly-brief footer,
+      body.monthly-brief .brief-toolbar, body.monthly-brief .no-print, body.monthly-brief .pro-card {
+        display: none !important;
+      }
+      body.monthly-brief .wrap { max-width: none; padding: 0; }
+      body.monthly-brief .brief-hero { display: block; margin: 0 0 10px; }
+      body.monthly-brief .brief-metrics { grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0 12px; }
+      body.monthly-brief .brief-charts, .brief-signals, .brief-bottom { grid-template-columns: 1fr 1fr; gap: 10px; }
+      body.monthly-brief .brief-signals { grid-template-columns: repeat(3, 1fr); }
+      body.monthly-brief .panel { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
+      body.monthly-brief .bar-row { font-size: 9pt; }
+      @page { size: A4; margin: 12mm; }
+    }
+  </style>
+</head>
+<body class="monthly-brief">
+<a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="job-profile.html">Job Profiles</a>
+      <a href="daily-brief.html">Daily Brief</a>
+      <a href="impact-explorer.html">Impact Explorer</a>
+      <a href="methodology.html">Methodology</a>
+      <a class="active" href="monthly-brief.html" aria-current="page" data-i18n="nav.managerBrief">Manager Brief (PDF)</a>
+      <a href="self-check.html" data-i18n="nav.selfCheck">Self-Check</a>
+    </nav>
+    <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="brief-hero">
+      <div>
+        <div class="eyebrow" data-i18n="common.weeklyDigest">FREE WEEKLY DIGEST</div>
+        <h1 id="briefTitle">AI Workplace Snapshot</h1>
+        <p id="briefGenerated" data-i18n="monthly.generated">Generated (UTC): —</p>
+        <p class="lead" data-i18n="monthly.intro">A one-page, data-driven snapshot of the latest curated news and high-confidence impact records. It is for orientation, not a measurement of adoption, automation or job loss.</p>
+      </div>
+      <div class="brief-toolbar no-print">
+        <button type="button" class="btn-primary" onclick="window.print()" data-i18n="monthly.print">Save as PDF / Print</button>
+        <small data-i18n="monthly.printHint">The print button is hidden in print; use your browser's Save as PDF.</small>
+      </div>
+    </section>
+
+    <section id="briefMetrics" class="brief-metrics" aria-label="Snapshot metrics">
+      <div class="metric"><label data-i18n="monthly.metricsNews">News articles</label><b id="metricNews">—</b></div>
+      <div class="metric"><label data-i18n="monthly.metricsStrong">Strong impact records</label><b id="metricStrong">—</b></div>
+      <div class="metric"><label data-i18n="monthly.metricsOccupations">Occupations</label><b id="metricOccupations">—</b></div>
+      <div class="metric"><label data-i18n="monthly.metricsSectors">Sectors</label><b id="metricSectors">—</b></div>
+      <div class="metric"><label data-i18n="monthly.metricsCountries">Countries</label><b id="metricCountries">—</b></div>
+    </section>
+
+    <section class="brief-charts">
+      <div class="panel">
+        <h2 data-i18n="monthly.topOccupations">Top 5 occupations by impact records</h2>
+        <div id="occBars" class="bar-list"><div class="empty">Loading…</div></div>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="monthly.topSources">Top 5 sources by news articles</h2>
+        <div id="sourceBars" class="bar-list"><div class="empty">Loading…</div></div>
+      </div>
+    </section>
+
+    <section class="brief-signals" aria-label="Editorial signals">
+      <article class="panel signal-card">
+        <div class="eyebrow" data-i18n="monthly.signalProduct">Product</div>
+        <h3 id="signalProductTitle">—</h3>
+        <p id="signalProductMeta"></p>
+        <p id="signalProductDesc"></p>
+        <a id="signalProductLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="monthly.sourceLinks">Open the original source</a>
+      </article>
+      <article class="panel signal-card">
+        <div class="eyebrow" data-i18n="monthly.signalField">Field</div>
+        <h3 id="signalFieldTitle">—</h3>
+        <p id="signalFieldMeta"></p>
+        <p id="signalFieldDesc"></p>
+        <a id="signalFieldLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="monthly.sourceLinks">Open the original source</a>
+      </article>
+      <article class="panel signal-card">
+        <div class="eyebrow" data-i18n="monthly.signalResearch">Research</div>
+        <h3 id="signalResearchTitle">—</h3>
+        <p id="signalResearchMeta"></p>
+        <p id="signalResearchDesc"></p>
+        <a id="signalResearchLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="monthly.sourceLinks">Open the original source</a>
+      </article>
+    </section>
+
+    <section class="brief-bottom">
+      <div class="panel">
+        <h2 data-i18n="monthly.methodology">Methodology note</h2>
+        <p data-i18n="monthly.methodologyText">A mention is not adoption, measured automation, causality or job loss. Strong impact records are curated records with a specific impact type (task automation, AI adoption or AI assistance); general AI-development signals are shown separately. All records are approved/high-confidence but evidence levels vary.</p>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="monthly.sources">Sources</h2>
+        <div id="sourceLinks" class="source-list"></div>
+        <p class="brief-small" data-i18n="monthly.sourceLinks">Open the original source</p>
+      </div>
+    </section>
+
+    <section class="pro-card" aria-labelledby="monthlyProTitle">
+      <div class="pro-copy">
+        <div class="eyebrow" data-i18n="pro.eyebrow">PRO / WEEKLY DEEP BRIEF</div>
+        <h3 id="monthlyProTitle" data-i18n="pro.cardTitle">Pro / Weekly Deep Brief</h3>
+        <p data-i18n="pro.cardDesc">Free today: daily summary, 14 profiles, self-check, one-page snapshot. Pro/deep-dive and the data archive are planned for the weekly newsletter.</p>
+        <div class="pro-lists">
+          <div><strong data-i18n="pro.freeLabel">Free today</strong><ul>
+            <li data-i18n="pro.free1">Daily summary and curated signals</li>
+            <li data-i18n="pro.free2">All 14 occupation profiles</li>
+            <li data-i18n="pro.free3">30-second role self-check</li>
+            <li data-i18n="pro.free4">One-page manager snapshot</li>
+          </ul></div>
+          <div><strong data-i18n="pro.proLabel">Planned in the Pro / weekly edition</strong><ul>
+            <li data-i18n="pro.pro1">Weekly deep analysis for 1–3 selected roles</li>
+            <li data-i18n="pro.pro2">Historical CSV/JSON data archive</li>
+            <li data-i18n="pro.pro3">Monthly manager-ready PDF</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="pro-cta">
+        <a class="btn-primary" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="pro.cta">Start free on Substack / join early access</a>
+        <small data-i18n="pro.note">No payment form or fake checkout. The Substack link is the single action.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="common.footer">© 2026 AI World Tracker · Evidence-led · Source-linked · Updated daily at 08:15 TRT (05:15 UTC)</span>
+  </footer>
+</div>
+<script src="i18n.js"></script>
+<script src="ui-utils.js"></script>
+<script>
+  window.AWT.applyI18n();
+  const $ = id => document.getElementById(id);
+  const t = (key, vars) => window.AWT.t(key, vars);
+  const esc = window.AWTUI.esc;
+  let news = [];
+  let impacts = [];
+
+  function monthYear() {
+    const lang = window.AWT.getLang();
+    return new Date().toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { month: "long", year: "numeric" });
+  }
+
+  function barRow(label, value, max, href) {
+    const width = max ? Math.max(4, Math.round((value / max) * 100)) : 0;
+    const labelNode = href
+      ? '<a class="bar-label" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>'
+      : '<span class="bar-label">' + esc(label) + '</span>';
+    return '<div class="bar-row">' + labelNode +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + width + '%"></div></div>' +
+      '<span class="bar-value">' + value + '</span></div>';
+  }
+
+  function renderBars(host, entries, links) {
+    if (!host) return;
+    if (!entries.length) {
+      host.innerHTML = '<div class="empty">' + esc(t("monthly.noData")) + '</div>';
+      return;
+    }
+    const max = entries[0][1];
+    host.innerHTML = entries.map(([label, value]) => {
+      const href = links && links.get(label) ? links.get(label).url : "";
+      return barRow(label, value, max, href);
+    }).join("");
+  }
+
+  function renderSignal(prefix, article) {
+    const title = $(prefix + "Title");
+    const meta = $(prefix + "Meta");
+    const desc = $(prefix + "Desc");
+    const link = $(prefix + "Link");
+    if (!title || !meta || !desc || !link) return;
+    if (!article) {
+      title.textContent = t("monthly.noData");
+      meta.textContent = "";
+      desc.textContent = t("monthly.signalNoData");
+      link.hidden = true;
+      return;
+    }
+    title.textContent = article.title || t("monthly.noData");
+    meta.textContent = [article.source || "", (article.published_at || "").slice(0, 10)].filter(Boolean).join(" · ");
+    desc.textContent = article.description || t("common.whyNoSummary");
+    link.href = article.url || "#";
+    link.hidden = false;
+    link.textContent = t("monthly.sourceLinks") + " ↗";
+  }
+
+  function pick(categories) {
+    const pool = news.filter(a => categories.includes(a.category));
+    return pool.sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""))[0] || null;
+  }
+
+  function render() {
+    const now = new Date();
+    if ($("briefTitle")) $("briefTitle").textContent = t("monthly.title", { monthYear: monthYear() });
+    if ($("briefGenerated")) $("briefGenerated").textContent = t("monthly.generated", { generated: now.toISOString() });
+
+    const strong = impacts.filter(r => r.impact_type && r.impact_type !== "General AI development").length;
+    const occupations = new Set(impacts.flatMap(r => (r.occupations || []).map(o => o.id || o.name).filter(Boolean)));
+    const sectors = new Set(impacts.flatMap(r => (r.sectors || []).map(s => s.id || s.name).filter(Boolean)));
+    const countries = new Set(impacts.flatMap(r => (r.countries || []).map(c => c.id || c.name).filter(Boolean)));
+    if ($("metricNews")) $("metricNews").textContent = String(news.length);
+    if ($("metricStrong")) $("metricStrong").textContent = String(strong);
+    if ($("metricOccupations")) $("metricOccupations").textContent = String(occupations.size);
+    if ($("metricSectors")) $("metricSectors").textContent = String(sectors.size);
+    if ($("metricCountries")) $("metricCountries").textContent = String(countries.size);
+
+    const occCounts = new Map();
+    impacts.forEach(r => (r.occupations || []).forEach(o => {
+      const name = o.name || o.id || "";
+      if (!name) return;
+      occCounts.set(name, (occCounts.get(name) || 0) + 1);
+    }));
+    const topOcc = [...occCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+    renderBars($("occBars"), topOcc, null);
+
+    const sourceCounts = new Map();
+    news.forEach(a => {
+      const source = a.source || "";
+      if (!source) return;
+      sourceCounts.set(source, (sourceCounts.get(source) || 0) + 1);
+    });
+    const topSources = [...sourceCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+    const latestBySource = new Map();
+    news.forEach(a => {
+      const source = a.source || "";
+      const previous = latestBySource.get(source);
+      if (!previous || (a.published_at || "") > (previous.published_at || "")) latestBySource.set(source, a);
+    });
+    renderBars($("sourceBars"), topSources, latestBySource);
+
+    renderSignal("signalProduct", pick(["Open source & tools", "Models & research"]));
+    renderSignal("signalField", pick(["Industry & policy", "Industry & infrastructure"]));
+    renderSignal("signalResearch", pick(["Research papers"]));
+
+    const sourceHost = $("sourceLinks");
+    if (sourceHost) {
+      sourceHost.innerHTML = topSources.slice(0, 5).map(([source, count]) => {
+        const article = latestBySource.get(source);
+        return '<div class="source-item"><a href="' + esc(article ? article.url : "#") + '" target="_blank" rel="noopener noreferrer">' + esc(source) + '</a><span>' + count + ' · ' + esc(t("monthly.sourceLinks")) + '</span></div>';
+      }).join("");
+    }
+  }
+
+  window.AWT_RENDER = render;
+  Promise.all([
+    fetch("data/approved_news.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("news"); return r.json(); }),
+    fetch("data/approved_impacts.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("impacts"); return r.json(); })
+  ]).then(([newsData, impactData]) => {
+    news = Array.isArray(newsData.articles) ? newsData.articles : [];
+    impacts = Array.isArray(impactData.impacts) ? impactData.impacts : [];
+    render();
+  }).catch(() => {
+    const host = $("briefMetrics");
+    if (host) host.innerHTML = '<div class="empty">' + esc(t("monthly.noData")) + '</div>';
+  });
+</script>
+</body>
+</html>

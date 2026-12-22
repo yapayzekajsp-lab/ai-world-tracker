@@ -32,6 +32,7 @@
     <a class="active" href="daily-brief.html" aria-current="page">Daily Brief</a>
     <a href="impact-explorer.html">Impact Explorer</a>
     <a href="methodology.html">Methodology</a>
+    <a href="monthly-brief.html" data-i18n="nav.managerBrief">Manager Brief (PDF)</a>
   </nav>
   <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
 </header>
@@ -60,11 +61,7 @@
   </div>
   <div id="sourceFilters" class="filters" role="group" aria-label="Filter by source"></div>
   <div id="activeBar" class="active-bar" aria-live="polite"></div>
-  <div class="downloads">
-    <span data-i18n="brief.downloadView">Download current view</span>
-    <button type="button" class="download-btn" id="downloadCsv">CSV</button>
-    <button type="button" class="download-btn" id="downloadJson">JSON</button>
-  </div>
+
 </section>
 
 <section class="card-grid" id="cards" aria-live="polite"></section>
@@ -78,6 +75,8 @@
   </div>
   <a class="nl-btn" href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="common.subscribe">Subscribe free ↗</a>
 </section>
+
+<p class="archive-note"><span data-i18n="common.archiveNote">Pro / researcher data archive and weekly deep brief →</span> <a href="https://aiworldtracker.substack.com" target="_blank" rel="noopener noreferrer" data-i18n="common.subscribe">Subscribe free ↗</a></p>
 </main>
 
 <footer>
@@ -195,26 +194,6 @@ function render(){
     wrap.innerHTML = "";
   }
 }
-
-function downloadCurrent(format) {
-  if (!lastFiltered.length) return;
-  if (format === "json") {
-    AWTUI.download("ai-world-tracker-brief.json", JSON.stringify(lastFiltered, null, 2), "application/json");
-  } else {
-    const rows = lastFiltered.map(x => ({
-      title: x.title || "",
-      source: x.source || "",
-      url: x.url || "",
-      published_at: x.published_at || "",
-      category: x.category || "",
-      description: x.description || ""
-    }));
-    AWTUI.download("ai-world-tracker-brief.csv", AWTUI.rowsToCsv(rows), "text/csv;charset=utf-8");
-  }
-}
-
-$("downloadCsv").addEventListener("click", () => downloadCurrent("csv"));
-$("downloadJson").addEventListener("click", () => downloadCurrent("json"));
 
 window.AWT_RENDER = render;
 
