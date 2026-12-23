@@ -1,7 +1,241 @@
 {
-  "generated_at": "2026-12-22T11:19:54.678408+00:00",
+  "generated_at": "2026-12-23T05:59:41.169857+00:00",
   "curation_mode": "automated_rule_based_merge_per_source_cap",
   "articles": [
+    {
+      "id": "b045fa0c64605e06ad1d6f28c1e38a999324df8fcef93b3d4c8cfe4cd24f76bf",
+      "source": "arXiv cs.LG",
+      "title": "What goals are ahead? Kerl: Kernel Mean Embedding to scale RL",
+      "url": "https://arxiv.org/abs/2612.31531",
+      "description": "Goal-conditioned reinforcement learning commonly uses hindsight relabeling to connect state-action pairs in a replay buffer with goals reached later in the same trajectory. By mixing experience from different commanded goals, this implicitly samples from a distribution over goals that is rarely made explicit. We formalize it as the posterior-averaged goal occupancy measure and introduce Kerl, an actor-critic method grounded in its kernel mean embedding. Kerl approximates this embedding in finite dimensions by regressing the critic onto random Fourier features of the relabeled goals. These approximations converge uniformly to their true counterparts and preserve the ranking of actions with high probability. Being explicit, the Kerl embedding can be decoded into the goals the critic expects to follow a single state-action pair, showing that deeper networks encode goals farther ahead, along the structure of the environment. This longer-range foresight yields up to 100× gains over shallow Kerl and unlocks new behaviors in deeper Kerl agents. Kerl outperforms scaled baselines on 7 of the 10 hardest JaxGCRL tasks and, unlike all baselines, successfully navigates humanoid-hardest-maze, where it keeps scaling with compute. Code at https://github.com/Simple-Robotics/kerl",
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "5e5d4aecc3432fe538340e05b86da7e9b812923b5ac65a5da57050ec3b91e15d",
+      "source": "arXiv cs.LG",
+      "title": "UniTra: Learning Unified Transition Representations for Latent World Models",
+      "url": "https://arxiv.org/abs/2612.31430",
+      "description": "World models commonly learn forward dynamics by predicting future states from current states and actions. Yet the same interaction can also be formulated through inverse dynamics, which infers the action from the initial and resulting states, and backward dynamics, which infers the initial state from the action and resulting state. These formulations capture different environment dynamics underlying the same interaction, raising the question of whether they reveal a shared underlying dynamical structure. To answer this question, we propose UniTra, a transition-centric representation learning framework for latent world models. UniTra represents an interaction as a state transition and learns a unified representation across different dynamical formulations. By combining masked-transition prediction with cross-formulation consistency, UniTra encourages the learned representations to capture the underlying dynamical structure shared across different formulations. The resulting representation supports multiple dynamics readouts, including forward prediction, inverse action inference, and backward state inference. Extensive experiments provide empirical evidence for a shared, learnable dynamical structure across these formulations and demonstrate the effectiveness of UniTra in latent world modeling and goal-conditioned planning. Code will be available on GitHub.",
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "d8832d32b79ff165719bf72653805b3bbcb7a53b3cbb718543883b4e1194fbcb",
+      "source": "arXiv cs.LG",
+      "title": "Settling the query complexity of diffusion model sampling",
+      "url": "https://arxiv.org/abs/2612.31494",
+      "description": "A long line of work has established that diffusion models can efficiently sample from arbitrary distributions π with bounded second moment, given approximate access to the scores \\nabla \\ln π_t along a diffusion. Prior works showed that it suffices for the number of score queries to scale linearly in the dimension d of the distribution. A recent lower bound showed there exist distributions for which at least \\widetilde Ω(√(d)) queries are necessary, leaving a quadratic gap. In this work, we present a diffusion sampler that uses \\widetildeO(√(d)) queries, closing this gap. This is the first result to achieve provable acceleration over the linear rate for arbitrary distributions. More generally, our algorithm achieves an optimal trade-off between query complexity and robustness to score error. Specifically, given ε_\\rm sc-accurate scores and a trade-off parameter η\\in[1/√(d),1], our algorithm uses \\widetildeO(η d) queries to produce a sample with statistical error \\widetildeO(ε_\\rm sc/√(η)), and we also prove that this trade-off is tight.",
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "dd6cdc83c8b1f7ba954e110dc8f1e954cc2205b141b1d5e574f7a4e03a9695e6",
+      "source": "arXiv cs.LG",
+      "title": "Scientifically Informed Generative AI (SIG-AI): Embedding Latent Physics in an Autoencoder for Allen-Cahn Phase Fields",
+      "url": "https://arxiv.org/abs/2612.31495",
+      "description": "Generative AI models such as flow-matching generators produce plausible outputs that transform noise into data, but when used to model physical systems they typically do not enforce physical constraints. Physics-constrained generation is particularly valuable when real experimental data can be modelled by governing equations. This work investigates where physics should be placed within a flow-matching generator. Two placements are natural: explicit, a PDE residual on the generated sample; and implicit, physics inside the network's latent space, executed alongside the simulation-free flow-matching loss. The explicit (PINN-style) route requires integrating the full flow-ODE at every training step, incompatible with simulation-free training; the implicit route is adopted. Three implicit designs are proposed. Reparameterisation: a consistency loss on the predicted field, no in-network solver. Simulated latent: a frozen Stability-Aware Frozen-Euler (SAFE) solver runs in the forward pass, advancing a predicted initial condition into a physics-consistent field fused late with the top-decoder feature map. Learned latent: no solver; the network learns the physical field in its latent space. The consistency loss advances a trajectory's own initial condition under SAFE and compares against its later states; no clean-field target is required. Five physics configurations are trained, crossed with two output parameterisations: 10 models, 20 seeds each. Relative to the velocity baseline, the full-stack model (in-network solver + consistency loss + IC anchor) reduces mean generation-N1 error by 91% with 10.8% higher held-out flow-matching loss and ~9% greater inference time; the loss-only model achieves 85%.",
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "95e769c048f7f19cc4893060089543fe57944ef57199e0aa258e116bf7155845",
+      "source": "arXiv cs.LG",
+      "title": "Optimal Consistency-Robustness Tradeoffs for the Learning-Augmented k-Server Problem",
+      "url": "https://arxiv.org/abs/2612.31462",
+      "description": "We study the consistency-robustness tradeoff for the k-server problem on arbitrary metric spaces with one predicted server index per request. Exact consistency requires the algorithm to match the offline optimum whenever the predicted moves form an optimal solution. We prove that the optimal worst-case competitive ratio under exact consistency is 2k-1, even for randomized algorithms. For every k≥ 2 and ε>0, allowing a factor of 1+ε on perfect predictions reduces the optimal worst-case ratio by Θ(k\\min\\1,kε\\) for deterministic algorithms and Θ(k\\min\\1,√(kε)\\) for randomized algorithms. The matching lower bounds hold on the line with all servers starting at one point. Both algorithms achieve these robustness bounds while keeping the expected cost at most (1+ε)OPT+Cη_pre for every ε≥ 0, with an absolute constant C. Under exact consistency, linear dependence on the prefix excess η_pre is necessary even for a single incorrect prediction.",
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "61d5c207bdeb80963a781b72677f513b7d4527969d7b3977da5db6e96d963949",
+      "source": "arXiv cs.LG",
+      "title": "MESCO: Learning to Solve Large-Scale TSP with Self-Supervision via MCTS Ensembles",
+      "url": "https://arxiv.org/abs/2612.31542",
+      "description": "Many neural methods for solving the Traveling Salesman Problem (TSP) follow the heatmap-guided Monte Carlo Tree Search (MCTS) paradigm, in which a neural network assigns a probability to each edge and MCTS uses those probabilities to guide an improvement search. The strongest of such methods train on solved TSP instances, but at scale, this supervision becomes a bottleneck: exact solvers are intractable beyond a few thousand nodes, and even heuristic solutions cost nearly an hour of CPU time per instance at 10,000 nodes. This cost of supervision, rather than model capacity, appears to be the limit, as a recent study found that at 10,000 nodes, a simple heuristic heatmap beats every neural method, including supervised methods. To address the challenge of scale, we introduce MESCO, which derives supervision from an ensemble of short MCTS rollouts run during training. Each rollout follows the model's current heatmap, samples its own search configuration, and runs for a fixed budget instead of a solve time dictated by the instance. Aggregating the edges selected by the rollouts, weighted by the quality of the solutions they produce, yields a heatmap target that is more informative than any individual rollout's tour, and improves as the model does. To our knowledge, MESCO is the first neural heatmap method whose training targets come from MCTS, the search used at test time, run inside the training loop. MESCO attains the best reported optimality gaps on TSP problems with 1,000 and 10,000 nodes, 0.51% and 1.10%, and is competitive with supervised methods at 500 nodes with a gap of 0.22%. It transfers zero-shot to non-uniform instances, and at 10,000 nodes its supervision costs 3.4x less per training instance than solver labels.",
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "f041c3d69397840ffee1a6197353f600934aae466118246499318f0bc0328f94",
+      "source": "arXiv cs.LG",
+      "title": "Is Human Mathematics Learnable Because It Is Compressible?",
+      "url": "https://arxiv.org/abs/2612.31380",
+      "description": "Human mathematics uses definitions and lemmas to state long formal deductions concisely. We ask whether this compressibility helps neural networks learn mathematics, training about 12,000 networks, mostly small transformers, on synthetic tasks. (1) At fixed entropy, excess loss on flat controls is up to 34 times that on hierarchical corpora for small training sets. (2) In group word problems, growth degree and the number of possible answers predict sample complexity poorly; among nilpotent groups, higher nilpotency class generally requires more data in models with 0.8M to 85M parameters. (3) In UT_4, a model trained to predict the lower-weight coordinates learns the highest-weight coordinate more reliably, even when it predicts that coordinate first; given them as input instead, it needs eight times as many examples at L=8. (4) In a synthetic corpus calibrated on Mathlib's dependency graph, training on intermediate statements lowers the negative log-likelihood of novel compositions by up to 36%; at 25M parameters the gain is less consistent. Stating reusable intermediate results in training data may therefore help models learn mathematics.",
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "820f2ab13547bfcab240cc06a6d7a0d084021428d6de783d6f2a885cf5487a6f",
+      "source": "arXiv cs.LG",
+      "title": "Do We Need Target Networks in Deep Q-Learning? (Comparing targetless DQN with classical DDQN)",
+      "url": "https://arxiv.org/abs/2612.31470",
+      "description": "We analyze the role of a target network in finding an optimal policy in Deep Q-Learning, an important Deep Reinforcement Learning (DeepRL) algorithm. It is generally regarded as a key component of a successful implementation. We mathematically compare the performance of the DQL with and without a target network in various learning scenarios. We do this by presenting a finite-time analysis for online DQL. We calculate the rate at which the two policies, with and without a target network, diverge. We show that the rate is governed by the average Euclidean distance between the state-actions explored by the two versions. We also found that dropping the target network after some initial training does not affect the quality of the policy found. Surprisingly, we found that dropping the target network reduces training variance, boosting numerical stability in the later training stages. A target network is used by Double Deep Q-Learning (DDQL), a popular variant of DQL, to mitigate the overestimation (of the Q-function) problem. We show that this mitigation is only transient, and they both have identical asymptotic performance. To summarize, our analyses suggest that a target network only contributes to numerical stability, not towards finding an optimal policy or in mitigating the overestimation problem.",
+      "published_at": "2026-12-23T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "16c6d4702e64526e58e85080d1c86171fb6e0d69f039f06299d218c4fd5818ff",
+      "source": "Ars Technica",
+      "title": "NASA schedules emergency spacewalks for space station due to thermal issue",
+      "url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+      "description": "Historically, NASA has moved quickly to address issues with the cooling system.",
+      "published_at": "2026-12-22T23:14:44+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "e405387ef35bef8e633e068bf01906873eec3548f76adeea01d0719c335d31ed",
+      "source": "Ars Technica",
+      "title": "SpaceX just seized the \"holy grail\" of rocketry on the mudflats of South Texas",
+      "url": "https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/",
+      "description": "It turns out the holy grail of rocketry is not jeweled and golden. It's silver and black.",
+      "published_at": "2026-12-22T22:30:19+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "d9361a7da47e945e6d35aedf64efcb8a88135ec6f4e2f09a284f77d23b68e12c",
+      "source": "TechCrunch AI",
+      "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "description": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+      "published_at": "2026-12-22T21:13:30+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "efb0ac844ec2dbc6de9d2194f6d4cefc68ea7c4a004b0acd21f6a8d9b7a8f9f7",
+      "source": "Ars Technica",
+      "title": "Unusual helpers: Helicopter tree trimmers and railway robots with chainsaws",
+      "url": "https://arstechnica.com/gadgets/2026/12/unusual-helpers-helicopter-tree-trimmers-and-railway-robots-with-chainsaws/",
+      "description": "Who cuts it better: Japan's dual-arm robots or helicopters with circular saws?",
+      "published_at": "2026-12-22T20:54:28+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "a1aa44292a464358d8f2124faa1f142ff7012c44f1b1e3316a6f21276092a656",
+      "source": "TechCrunch AI",
+      "title": "AI agents are asking questions about their consciousness",
+      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "description": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise.",
+      "published_at": "2026-12-22T20:43:51+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "2edf993eaee7b5377ca44c29d440aa60e17ca1b6354e137c10e140504e52d698",
+      "source": "Ars Technica",
+      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+      "description": "The privilege escalation flaw dates back to December 2018.",
+      "published_at": "2026-12-22T20:30:45+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "f5aca68524dfdad8577241ea39b7122f6677e7694e0fc122e04b4861c30df1d1",
+      "source": "Ars Technica",
+      "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
+      "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+      "description": "Accused ShinyHunters hackers face decades in prison if convicted.",
+      "published_at": "2026-12-22T19:55:05+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "293afe9db6fe74247cd83d9ad9fc843411e2b8cdff35195b04ce3d93c2b865d5",
+      "source": "Ars Technica",
+      "title": "Live-action Legend of Zelda gets first trailer",
+      "url": "https://arstechnica.com/culture/2026/12/live-action-legend-of-zelda-gets-first-trailer/",
+      "description": "\"The world as we know it is changing. A great evil rises from the deep. Soon all that we know will be lost.\"",
+      "published_at": "2026-12-22T19:30:18+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "fd0e2025c66a92e51f4eafe6ce0ed2e73622c67c4704a9866cee7ee01294c4f7",
+      "source": "OpenAI News",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "description": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "category": "Models & research"
+    },
+    {
+      "id": "6188c8e3ed84e765a77b00a18e7d5e002954ccc33a3226176e9460b143046e1b",
+      "source": "Ars Technica",
+      "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+      "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+      "description": "Congress calls it the “strongest package of export controls of all time.” China calls it \"coercion.\"",
+      "published_at": "2026-12-22T17:20:26+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "e564f31c5aeb0f0dc7cf08bbecb7f2ef6adf759f276ffa974a0c212b047aa6d3",
+      "source": "TechCrunch AI",
+      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "description": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
+      "published_at": "2026-12-22T16:41:50+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "c8119e20010744e93595b6625ca9517882dcabf1f16ce92ad33407d6608ef0f9",
+      "source": "TechCrunch AI",
+      "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+      "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+      "description": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
+      "published_at": "2026-12-22T15:45:15+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "de9f60e5ed2d3a36fdb6a5875b7de6c9982230f624440898f2ebbd56775a9c2e",
+      "source": "Ars Technica",
+      "title": "Uh-oh—Congress is no longer reaffirming support for its favorite rocket",
+      "url": "https://arstechnica.com/space/2026/12/congress-is-no-longer-reaffirming-the-space-launch-system/",
+      "description": "Because I’m tall enough, I’m orange enough, but doggone it, Senators no longer like me.",
+      "published_at": "2026-12-22T15:22:25+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "8e8217155799bb2bace7570c5b4e2583604ec86aabdf2927c531bbbf56f4ffd3",
+      "source": "TechCrunch AI",
+      "title": "Are we in the middle of the next crypto war?",
+      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+      "description": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption.",
+      "published_at": "2026-12-22T15:00:00+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "96aca3ccd75209b152513848aac4495e98c846e03395de3f16373eead101b9da",
+      "source": "Google DeepMind",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "description": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "published_at": "2026-12-22T14:02:46+00:00",
+      "category": "Models & research"
+    },
+    {
+      "id": "80f3b64fbc4e26b882a590abc643fb9860dd46d97f8e9220b99b5251bcb6e34e",
+      "source": "TechCrunch AI",
+      "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "description": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
+      "published_at": "2026-12-22T13:33:18+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "e0aacb6d2043ca9cde6cebab5735f4705b1177a73d65d1596a28c7b2501512c8",
+      "source": "MIT Technology Review AI",
+      "title": "The Download: The year’s worst tech and biology’s AI reckoning",
+      "url": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/",
+      "description": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. The six worst technologies of 2026 It’s time for MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026. The point of our annual “worst” list is…",
+      "published_at": "2026-12-22T13:10:00+00:00",
+      "category": "Industry & policy"
+    },
+    {
+      "id": "ec2257dec21f2717b1bfab502a1ea7521e64792ca1f55591c9a3f4834d854cca",
+      "source": "OpenAI News",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "description": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "published_at": "2026-12-22T12:00:00+00:00",
+      "category": "Models & research"
+    },
     {
       "id": "d4c526074d7c49e189708157828ff8b29379c286306c8132e7ba9f29268444f3",
       "source": "MIT Technology Review AI",
@@ -19,42 +253,6 @@
       "description": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably: It generated…",
       "published_at": "2026-12-22T10:00:00+00:00",
       "category": "Industry & policy"
-    },
-    {
-      "id": "b045fa0c64605e06ad1d6f28c1e38a999324df8fcef93b3d4c8cfe4cd24f76bf",
-      "source": "arXiv cs.LG",
-      "title": "What goals are ahead? Kerl: Kernel Mean Embedding to scale RL",
-      "url": "https://arxiv.org/abs/2612.31531",
-      "description": "Goal-conditioned reinforcement learning commonly uses hindsight relabeling to connect state-action pairs in a replay buffer with goals reached later in the same trajectory. By mixing experience from different commanded goals, this implicitly samples from a distribution over goals that is rarely made explicit. We formalize it as the posterior-averaged goal occupancy measure and introduce Kerl, an actor-critic method grounded in its kernel mean embedding. Kerl approximates this embedding in finite dimensions by regressing the critic onto random Fourier features of the relabeled goals. These approximations converge uniformly to their true counterparts and preserve the ranking of actions with high probability. Being explicit, the Kerl embedding can be decoded into the goals the critic expects to follow a single state-action pair, showing that deeper networks encode goals farther ahead, along the structure of the environment. This longer-range foresight yields up to 100× gains over shallow Kerl and unlocks new behaviors in deeper Kerl agents. Kerl outperforms scaled baselines on 7 of the 10 hardest JaxGCRL tasks and, unlike all baselines, successfully navigates humanoid-hardest-maze, where it keeps scaling with compute. Code at https://github.com/Simple-Robotics/kerl",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "5e5d4aecc3432fe538340e05b86da7e9b812923b5ac65a5da57050ec3b91e15d",
-      "source": "arXiv cs.LG",
-      "title": "UniTra: Learning Unified Transition Representations for Latent World Models",
-      "url": "https://arxiv.org/abs/2612.31430",
-      "description": "World models commonly learn forward dynamics by predicting future states from current states and actions. Yet the same interaction can also be formulated through inverse dynamics, which infers the action from the initial and resulting states, and backward dynamics, which infers the initial state from the action and resulting state. These formulations capture different environment dynamics underlying the same interaction, raising the question of whether they reveal a shared underlying dynamical structure. To answer this question, we propose UniTra, a transition-centric representation learning framework for latent world models. UniTra represents an interaction as a state transition and learns a unified representation across different dynamical formulations. By combining masked-transition prediction with cross-formulation consistency, UniTra encourages the learned representations to capture the underlying dynamical structure shared across different formulations. The resulting representation supports multiple dynamics readouts, including forward prediction, inverse action inference, and backward state inference. Extensive experiments provide empirical evidence for a shared, learnable dynamical structure across these formulations and demonstrate the effectiveness of UniTra in latent world modeling and goal-conditioned planning. Code will be available on GitHub.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "d8832d32b79ff165719bf72653805b3bbcb7a53b3cbb718543883b4e1194fbcb",
-      "source": "arXiv cs.LG",
-      "title": "Settling the query complexity of diffusion model sampling",
-      "url": "https://arxiv.org/abs/2612.31494",
-      "description": "A long line of work has established that diffusion models can efficiently sample from arbitrary distributions π with bounded second moment, given approximate access to the scores \\nabla \\ln π_t along a diffusion. Prior works showed that it suffices for the number of score queries to scale linearly in the dimension d of the distribution. A recent lower bound showed there exist distributions for which at least \\widetilde Ω(√(d)) queries are necessary, leaving a quadratic gap. In this work, we present a diffusion sampler that uses \\widetildeO(√(d)) queries, closing this gap. This is the first result to achieve provable acceleration over the linear rate for arbitrary distributions. More generally, our algorithm achieves an optimal trade-off between query complexity and robustness to score error. Specifically, given ε_\\rm sc-accurate scores and a trade-off parameter η\\in[1/√(d),1], our algorithm uses \\widetildeO(η d) queries to produce a sample with statistical error \\widetildeO(ε_\\rm sc/√(η)), and we also prove that this trade-off is tight.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "dd6cdc83c8b1f7ba954e110dc8f1e954cc2205b141b1d5e574f7a4e03a9695e6",
-      "source": "arXiv cs.LG",
-      "title": "Scientifically Informed Generative AI (SIG-AI): Embedding Latent Physics in an Autoencoder for Allen-Cahn Phase Fields",
-      "url": "https://arxiv.org/abs/2612.31495",
-      "description": "Generative AI models such as flow-matching generators produce plausible outputs that transform noise into data, but when used to model physical systems they typically do not enforce physical constraints. Physics-constrained generation is particularly valuable when real experimental data can be modelled by governing equations. This work investigates where physics should be placed within a flow-matching generator. Two placements are natural: explicit, a PDE residual on the generated sample; and implicit, physics inside the network's latent space, executed alongside the simulation-free flow-matching loss. The explicit (PINN-style) route requires integrating the full flow-ODE at every training step, incompatible with simulation-free training; the implicit route is adopted. Three implicit designs are proposed. Reparameterisation: a consistency loss on the predicted field, no in-network solver. Simulated latent: a frozen Stability-Aware Frozen-Euler (SAFE) solver runs in the forward pass, advancing a predicted initial condition into a physics-consistent field fused late with the top-decoder feature map. Learned latent: no solver; the network learns the physical field in its latent space. The consistency loss advances a trajectory's own initial condition under SAFE and compares against its later states; no clean-field target is required. Five physics configurations are trained, crossed with two output parameterisations: 10 models, 20 seeds each. Relative to the velocity baseline, the full-stack model (in-network solver + consistency loss + IC anchor) reduces mean generation-N1 error by 91% with 10.8% higher held-out flow-matching loss and ~9% greater inference time; the loss-only model achieves 85%.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
     },
     {
       "id": "0b7b073a1099c3001f7135877e8c0a72af4489b44a0b36be73b7d60c8656b922",
@@ -75,47 +273,11 @@
       "category": "Research papers"
     },
     {
-      "id": "95e769c048f7f19cc4893060089543fe57944ef57199e0aa258e116bf7155845",
-      "source": "arXiv cs.LG",
-      "title": "Optimal Consistency-Robustness Tradeoffs for the Learning-Augmented k-Server Problem",
-      "url": "https://arxiv.org/abs/2612.31462",
-      "description": "We study the consistency-robustness tradeoff for the k-server problem on arbitrary metric spaces with one predicted server index per request. Exact consistency requires the algorithm to match the offline optimum whenever the predicted moves form an optimal solution. We prove that the optimal worst-case competitive ratio under exact consistency is 2k-1, even for randomized algorithms. For every k≥ 2 and ε>0, allowing a factor of 1+ε on perfect predictions reduces the optimal worst-case ratio by Θ(k\\min\\1,kε\\) for deterministic algorithms and Θ(k\\min\\1,√(kε)\\) for randomized algorithms. The matching lower bounds hold on the line with all servers starting at one point. Both algorithms achieve these robustness bounds while keeping the expected cost at most (1+ε)OPT+Cη_pre for every ε≥ 0, with an absolute constant C. Under exact consistency, linear dependence on the prefix excess η_pre is necessary even for a single incorrect prediction.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "61d5c207bdeb80963a781b72677f513b7d4527969d7b3977da5db6e96d963949",
-      "source": "arXiv cs.LG",
-      "title": "MESCO: Learning to Solve Large-Scale TSP with Self-Supervision via MCTS Ensembles",
-      "url": "https://arxiv.org/abs/2612.31542",
-      "description": "Many neural methods for solving the Traveling Salesman Problem (TSP) follow the heatmap-guided Monte Carlo Tree Search (MCTS) paradigm, in which a neural network assigns a probability to each edge and MCTS uses those probabilities to guide an improvement search. The strongest of such methods train on solved TSP instances, but at scale, this supervision becomes a bottleneck: exact solvers are intractable beyond a few thousand nodes, and even heuristic solutions cost nearly an hour of CPU time per instance at 10,000 nodes. This cost of supervision, rather than model capacity, appears to be the limit, as a recent study found that at 10,000 nodes, a simple heuristic heatmap beats every neural method, including supervised methods. To address the challenge of scale, we introduce MESCO, which derives supervision from an ensemble of short MCTS rollouts run during training. Each rollout follows the model's current heatmap, samples its own search configuration, and runs for a fixed budget instead of a solve time dictated by the instance. Aggregating the edges selected by the rollouts, weighted by the quality of the solutions they produce, yields a heatmap target that is more informative than any individual rollout's tour, and improves as the model does. To our knowledge, MESCO is the first neural heatmap method whose training targets come from MCTS, the search used at test time, run inside the training loop. MESCO attains the best reported optimality gaps on TSP problems with 1,000 and 10,000 nodes, 0.51% and 1.10%, and is competitive with supervised methods at 500 nodes with a gap of 0.22%. It transfers zero-shot to non-uniform instances, and at 10,000 nodes its supervision costs 3.4x less per training instance than solver labels.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "f041c3d69397840ffee1a6197353f600934aae466118246499318f0bc0328f94",
-      "source": "arXiv cs.LG",
-      "title": "Is Human Mathematics Learnable Because It Is Compressible?",
-      "url": "https://arxiv.org/abs/2612.31380",
-      "description": "Human mathematics uses definitions and lemmas to state long formal deductions concisely. We ask whether this compressibility helps neural networks learn mathematics, training about 12,000 networks, mostly small transformers, on synthetic tasks. (1) At fixed entropy, excess loss on flat controls is up to 34 times that on hierarchical corpora for small training sets. (2) In group word problems, growth degree and the number of possible answers predict sample complexity poorly; among nilpotent groups, higher nilpotency class generally requires more data in models with 0.8M to 85M parameters. (3) In UT_4, a model trained to predict the lower-weight coordinates learns the highest-weight coordinate more reliably, even when it predicts that coordinate first; given them as input instead, it needs eight times as many examples at L=8. (4) In a synthetic corpus calibrated on Mathlib's dependency graph, training on intermediate statements lowers the negative log-likelihood of novel compositions by up to 36%; at 25M parameters the gain is less consistent. Stating reusable intermediate results in training data may therefore help models learn mathematics.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
       "id": "c03186406bac97d466092d4596471ae1048b952aa1ce3044acd0bce5465e870f",
       "source": "arXiv cs.AI",
       "title": "Interpretable Multimodal Depression Screening on Cam-CAN via fMRI Connectivity Graph Neural Networks and Clinical Measures",
       "url": "https://arxiv.org/abs/2612.31555",
       "description": "Population-based screening for Major Depressive Disorder requires balancing sensitivity against specificity to avoid overwhelming clinical resources. Existing screening pipelines often rely on self-report questionnaires and do not integrate neuroimaging with clinical phenotypes. We evaluate multimodal decision-level fusion that combines resting-state fMRI connectivity graphs with clinical measures (sleep quality, anxiety, age) for depression screening. Using the Cam-CAN cohort (N=652; ∼15% reporting depression requiring treatment), we compare graph neural network (GNN) architectures and fusion policies under 5-fold cross-validation with nested validation. A Graph Isomorphism Network with Risk-Union Fusion (RUF) achieves AUC of 0.85 with 62% sensitivity at 90% specificity, supporting sensitivity-oriented first-stage screening by flagging risk detected by either modality. Integrated Gradients identifies connectivity biomarkers localizing predominantly to temporal and cingulate regions. These results support interpretable multimodal integration for population-based depression screening.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "820f2ab13547bfcab240cc06a6d7a0d084021428d6de783d6f2a885cf5487a6f",
-      "source": "arXiv cs.LG",
-      "title": "Do We Need Target Networks in Deep Q-Learning? (Comparing targetless DQN with classical DDQN)",
-      "url": "https://arxiv.org/abs/2612.31470",
-      "description": "We analyze the role of a target network in finding an optimal policy in Deep Q-Learning, an important Deep Reinforcement Learning (DeepRL) algorithm. It is generally regarded as a key component of a successful implementation. We mathematically compare the performance of the DQL with and without a target network in various learning scenarios. We do this by presenting a finite-time analysis for online DQL. We calculate the rate at which the two policies, with and without a target network, diverge. We show that the rate is governed by the average Euclidean distance between the state-actions explored by the two versions. We also found that dropping the target network after some initial training does not affect the quality of the policy found. Surprisingly, we found that dropping the target network reduces training variance, boosting numerical stability in the later training stages. A target network is used by Double Deep Q-Learning (DDQL), a popular variant of DQL, to mitigate the overestimation (of the Q-function) problem. We show that this mitigation is only transient, and they both have identical asymptotic performance. To summarize, our analyses suggest that a target network only contributes to numerical stability, not towards finding an optimal policy or in mitigating the overestimation problem.",
       "published_at": "2026-12-22T05:00:00+00:00",
       "category": "Research papers"
     },
@@ -172,6 +334,15 @@
       "description": "\"This vehicle, it’s operational, and it’s time to really start to scale.\"",
       "published_at": "2026-12-22T03:49:39+00:00",
       "category": "General technology"
+    },
+    {
+      "id": "5dfc6ffb5e2cae36316661e1abe8d95cfddf0906e034a2a82e6b755681f7721b",
+      "source": "OpenAI News",
+      "title": "Opening an OpenAI Office in Canada",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "description": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "category": "Models & research"
     },
     {
       "id": "0fe7115cfce3100c5c534a77ebf5dcf578ce6e69831d0cc749036c8c08091f16",
@@ -909,168 +1080,6 @@
       "url": "https://openai.com/index/global-post-election-report",
       "description": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
       "published_at": "2026-12-17T17:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "c4b8cbcb79c1ea27ed934fd2a5bb346bc64bc4c13d7b36a27ca3bd3b7a8f605e",
-      "source": "Google AI Blog",
-      "title": "What artists taught us about creative tools in 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-      "description": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.",
-      "published_at": "2026-12-17T14:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "f7c46b9897defc542651a6e76bed17d29bea9ebb8826d440bff9717afbe275f2",
-      "source": "MIT Technology Review AI",
-      "title": "The Download: AI’s year in 10 charts and China’s grip on rare earths",
-      "url": "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/",
-      "description": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. These 10 charts show what changed in AI in 2026 It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some…",
-      "published_at": "2026-12-17T13:10:00+00:00",
-      "category": "Industry & policy"
-    },
-    {
-      "id": "4d409807ddbeae15097569e5dd2cb4a44cf311b7ae5d09df0402a48dcca57d66",
-      "source": "Hugging Face Blog",
-      "title": "SmolSwarm: learning to collaborate through self-distillation",
-      "url": "https://huggingface.co/blog/smolswarm",
-      "description": "",
-      "published_at": "2026-12-17T00:00:00+00:00",
-      "category": "Open source & tools"
-    },
-    {
-      "id": "aaab78c5c8f8fe1dbafea6a0aebc46e2f6c881b6ff28a5f19cf9467f60a68b8a",
-      "source": "OpenAI News",
-      "title": "PerfectTed is making AI everyone’s advantage",
-      "url": "https://openai.com/business/customer-stories/perfectted",
-      "description": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
-      "published_at": "2026-12-17T00:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "47ecd4191f45df3c7113949396cd01652cc267def87a7ef9bcbf3e671391a866",
-      "source": "Hugging Face Blog",
-      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-      "description": "",
-      "published_at": "2026-12-17T00:00:00+00:00",
-      "category": "Open source & tools"
-    },
-    {
-      "id": "968108183e4459e2a43fa6e942b8b301ed90ce0e7c2354caf67fa2e94877aece",
-      "source": "Anthropic News",
-      "title": "Introducing Claude Conjectures",
-      "url": "https://www.anthropic.com/conjectures",
-      "description": "Claude Conjectures Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them. Explore the catalog Published Dec 17, 2026 Category Announcements Team Science 01 Introduction 02 Making conjectures with Claude 03 Conjectures across the tree of life 04 Working with the scientific community 05 How to apply Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries. The agents analyzed publicly available genomics data, using existing techniques and new ones developed with our team. We’re now sharing a curated list of several hundred of these candidates as Claude Conjectures: an open catalog in which researchers can examine the evidence behind each one and take up those they find compelling for further research. We’re also starting a grant program, providing up to $100 million in funding for scientists to pursue these conjectures. The catalog spans the tree of life. It includes conjectures about: Genetic codes that are read eight letters at a time rather than three, challenging one of biology’s most basic rules; A previously overlooked gene that’s active in the human brain, a rare find in recent years; Naturally occurring gene editors that could potentially be turned into tools for medicine; A form of RNA splicing in human cells that might contribute to some postviral autoimmune diseases; and even A new family of olfactory receptors that might resolve the long-standing question of why sharks have such a keen sense of smell. We use the term conjectures to mean statements that are supported by strong evidence, but that haven’t been confirmed by experiment. They’re more developed than hypotheses (especially in the everyday sense of that term), and each has been refined by our human scientists. Each Claude Conjecture puts forth a specific claim, describes the evidence for it, explains why it could be important, and suggests ideas for further research. Experiments will be critical in pursuing these conjectures—and we’re offering grants to researchers with the relevant expertise to design and conduct them. Scientists can apply for these grants with a form found alongside each conjecture on the catalog website (see below for more on how to apply). We’ve also begun testing some of the conjectures in our own lab. We have preliminary evidence supporting four of them, involving a new family of RNA-guided enzymes that cut DNA, the likely role of a bacterial enzyme that has puzzled scientists for 50 years , a DNA-cutting enzyme in corals , and what might be the first described “self-splicing” proteins in animals. We report the evidence from these tests in a technical paper that we’re also posting today. Claude Conjectures gives the first hint of a new era in biology in which ideas are plentiful. Our scientists have been impressed with the quality of the conjectures—they noted that they’d normally be lucky to come up with a handful of comparably strong ideas in a year. We look forward to working with scientists to see what this first catalog of conjectures yields, and to sharing what we learn as we go. Making conjectures with Claude We ran teams of thousands of Claude agents across publicly available data on genomes and protein structures. We usually gave the agents only high-level guidance, asking them to look for “anything that looks novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool.” The agents organized themselves, with some coordinating the work and others brought in briefly for specialist jobs. Many of these searches are still running. The agents found leads in several ways. Some ran custom analyses, such as searching for repeat patterns in DNA or for signs of known DNA-binding enzymes. Some ran models that predict how molecules fold and fit together. Many of these searches drew on our team’s database of protein and DNA data, called mgdb, which lets agents look up billions of proteins and the DNA around them. We’re making a public version available today as a connector for Claude . One of the key methods Claude used to make these conjectures is what we call “genome gazing.” We provide Claude with up to 64,000 letters of raw DNA from public databases and ask it to identify noteworthy patterns without using any specialist software. From the sequence alone, recent models are often able to tell the structure, and sometimes even the function, of the proteins the DNA encodes. Our models are rapidly improving at these tasks, and we expect to share more on this soon. Genome gazing is like recognizing constellations in stars: Claude looks for meaningful patterns in a vast amount of raw DNA. Here, the sky shows DNA from a soil virus, and the water shows the RNA version. Eight letters interrupt a gene read in threes. Claude’s conjecture, which hasn’t been tested by experiment, is that a tRNA with two anticodon arms may read all eight as a single amino acid, glycine. Another method is to find distant relatives among proteins by looking at their shapes, which can be similar even when their sequences are not. Tools for comparing protein shapes exist, but users must choose between accurate but slow ones and fast but less accurate ones. Working with our team, Claude developed an algorithm that matches the accuracy of the slow tools at nearly the speed of the fast ones. We’re releasing this algorithm today as an open-source tool called VIA-align . Even for agents, the process of discovery often involved teamwork and serendipity. One agent was wrapping up a search for salt-gland genes in sharks when it noticed an overlooked group of genes active in a shark’s nose. In another case, one team of agents had identified an interesting bacterial protein with no known target, and another was looking into unexplained edits in insect DNA. Together, their findings suggest a possible naturally occurring gene editor . In a third case, an agent set out to disprove a claim about sloths’ antibodies and instead stumbled on signs of unusual antibodies in hippos . When an agent finds an interesting lead, other agents critique it. They then evaluate its novelty and how well the evidence supports the lead by reading through and citing the openly available scientific literature. From there, they attempt to reproduce the analysis, and another group of agents grades how important the lead would be if true. If a lead does well on these checks, the agents post it in a forum that our science team monitors, often tagging the people they expect to be most interested. Our scientists then engage with the leads they find most promising, requesting clarification, suggesting further analyses, and challenging the agents’ reasoning. This back-and-forth refines a lead into a conjecture: an idea that at least one scientist on the team believes is well supported and worth testing. Inside Anthropic podcast 10 min The latest from our biology team Since we recorded our last episode, our biology team’s work with Claude has picked up pace. Our producer caught up with the team ahead of a big announcement. Episode preview 0:00 / 0:00 Listen now Conjectures across the tree of life These conjectures concern bacteria, archaea, viruses, fungi, plants, and animals, as well as topics from the chemistry of DNA to the origins of complex cells to human disease. In the catalog, each conjecture is described, alongside the evidence that underlies it and suggestions for further research; the examples below give a sense of their range. Some conjectures suggest that biology’s basic rules are more flexible than we realized. Consider the genetic code. Conventional wisdom is that DNA is written in four letters, which cells read three at a time. Each group of three specifies one of 20 amino acids, the building blocks of proteins, or acts as punctuation, like “start” and “stop.” A few exceptions are known, but Claude may have found more : viruses that use new DNA letters , bacteria that use an unfamiliar amino acid , and codes that are read four , eight, or even 16 letters at a time , a notable departure from the standard three. Other conjectures concern how cells apply these rules. Many of these involve messenger RNAs, the working instructions for making proteins. These are normally copied from genes, but a marine microbe appears to build some of them from hundreds of small, overlapping templates. Our own cells may do something unexpected, too. When a human cell senses a virus, it activates an enzyme that cuts up RNA (both that of the virus and its own). The pieces were thought to be destroyed, but cells appear to splice some of them back together and may use them to make new proteins. Even more speculatively, this could be a way for cells to tell the immune system they’ve been infected, and could also help explain why infections sometimes trigger autoimmune disorders. Still other conjectures may lead to new tools for medicine and science. Following up on one of them, our scientists investigated a new family of RNA-guided enzymes that cut DNA, which we’ve named FRIDGE . Another conjecture suggests that some bacteria can naturally edit DNA, using an approach that’s similar to base editing, a human-made method now in clinical trials. Another bacterium, found in the mouse gut, may rewrite part of a gene using a library of 137 stored templates. The catalog lists about 60 more conjectures like these under “ Nature’s gene editors .” And some conjectures may simply show us something new about the living world. For example, sharks are famous for their sense of smell, but have only a few dozen known smell-receptor genes; Claude found an overlooked group of genes—often hundreds or thousands of copies in a single shark species—that might encode a new family of smell receptors. In another case , agents noticed that hummingbirds may lack killer T cells, a part of the immune system that destroys infected cells and is thought to be present in all other land vertebrates. Other agents found that some bread molds may pass down the shattered genome of a giant virus, scattered across hundreds of tiny rings of DNA, without the protein shell that normally encloses a virus—a surprise, since hundreds of separate pieces should be easy to lose from one generation to the next. These are just a few of the hundreds of conjectures in the catalog . Some will undoubtedly prove false; others may already be known to scientists. For the rest, we hope that sharing them can give labs new insight into their existing work, as well as promising ideas to pursue. Working with the scientific community These conjectures build on the work of generations of scientists. As we’ve been developing them, we’ve received feedback on them from biologists outside Anthropic. Below, we share some reactions from external scientists who have read—and in some cases have already begun researching—the conjectures. “ People will look back on this as a moment in time when something important changed. A common point of skepticism about AI is that it can’t generate new ideas. These conjectures challenge that premise; they show that scientists now have a new partner capable of generating ideas worth working on. So many important discoveries trace back to a molecular tool discovered in a genome mining campaign, like this project. New tools from the processes uncovered by these conjectures could have a massive impact. ” Michael Fischbach Stanford University Scientific institutions in the early phase of exploring conjectures Johns Hopkins IBE Indiana Chicago Johns Hopkins IBE Indiana Chicago Johns Hopkins University These conjectures represent the product of applying a high-level understanding of molecular biology to the vastness of life’s diversity, which we life scientists seldom consider with the same level of depth that we reserve for the ‘classic model organisms,’ like E. coli, yeast, and humans. Not all of these cases surprised me, but some of its observations made me do a double-take and think: huh, that would be really cool if it were true; let’s test it out. Stephen Fried Johns Hopkins University Conjectures Eukaryote-like tubulins of a marine bacterium may fold without the chaperonin CCT Copepod proteins with mirrored cysteine spacing may fold into exceptionally long β-hairpins held by disulfide ladders Membrane proteins from bacteria lacking the signal recognition particle may still need it when heterologously expressed Eukaryote-like tubulins of a marine bacterium may fold without the chaperonin CCT Copepod proteins with mirrored cysteine spacing may fold into exceptionally long β-hairpins held by disulfide ladders Membrane proteins from bacteria lacking the signal recognition particle may still need it when heterologously expressed 01 / 03 In eukaryotes, CCT folds α- and β-tubulin, and five cofactors assemble them into dimers. The bacterium transcribes both tubulin genes. Solid lines mark observed components and steps, and dashed lines mark those proposed or not found. In this 250-residue Tigriopus californicus protein, the intervals (in residues) between cysteines (C) along one half, or arm, recur in reverse along the other. Arcs join equal intervals, and chain ends are shortened. Folding the observed sequence (solid) in half into the proposed hairpin (dashed) would pair all 18 cysteines, as in its AlphaFold model (bottom, residues 40–250). Known folds appear at left. SRP typically docks on ribosomal protein uL29 and recognizes a nascent protein’s hydrophobic first transmembrane helix for membrane insertion. In SRP-lacking bacteria, this helix is still hydrophobic, but slow translation or membrane-bound mRNA could make SRP dispensable, whereas in a heterologous host the same protein may insert poorly without SRP. Solid lines mark observations, and dashed lines mark proposals. Researchers Stephen Fried, Associate Professor of chemistry and biophysics Jonathan Ouyang, JHU undergraduate majoring in biophysics Institute of Evolutionary Biology (IBE) at CSIC-UPF, Spain Science is often driven by serendipity: noticing an unusual pattern, making an unexpected connection, or following a lead that takes our research in an entirely new direction. As scientists, we often experience these moments through conversations with colleagues, looking at the same data from different perspectives. I find it particularly exciting that Claude has the potential to become a powerful new contributor to this creative aspect of scientific discovery, encouraging us to explore questions that we might not have considered otherwise. Rosa Fernández Institute of Evolutionary Biology (IBE) at CSIC-UPF, Spain Conjectures Widespread retrotransposition may have scattered conserved genes from ancestral linkage groups in several invertebrate lineages Spiders and horseshoe crabs may assemble BTB–zinc-finger mRNAs by trans-splicing exons from different chromosomes Widespread retrotransposition may have scattered conserved genes from ancestral linkage groups in several invertebrate lineages Spiders and horseshoe crabs may assemble BTB–zinc-finger mRNAs by trans-splicing exons from different chromosomes 01 / 02 Three example genes remain linked in starfish and many other animals and retain ancient introns, whose positions are shared among distantly related animals. In glass sponges, intronless copies on other chromosomes would have replaced many originals. Dashes mark proposed steps and lost originals. Trans-splicing joins first exons (gold) to a nearby last exon (blue) in fly lola , whereas it would often join BTB (gold) and zinc-finger (orange) exons from different chromosomes in spiders and horseshoe crabs. Solid lines mark observations, and dashed lines mark proposals. Researchers Members of the Metazoa Phylogenomics and Genome Evolution Lab, led by Rosa Fernández, CSIC Tenured Scientist Indiana University Bloomington Although the mechanism remains to be established experimentally, this provides a strong starting point for investigating fundamental questions about how these novel RNA elements replicate and are maintained. We see this project as an excellent opportunity to evaluate and inform AI-generated hypotheses with biochemical and structural experiments. Keerthi Gottipati Indiana University Bloomington Conjecture Many obelisks, viroid-like RNAs of bacteria, may have a stem-loop promoter within their Oblin-1 gene Many obelisks, viroid-like RNAs of bacteria, may have a stem-loop promoter within their Oblin-1 gene Bacterial RNA polymerase normally initiates transcription at DNA promoters (top). In Streptococcus sanguinis (bottom), most long, linear minus (noncoding) strands begin and end beside a predicted stem-loop in the obelisk’s Oblin-1 gene. The rod-shaped circular genome (plus strand) is shown open, and dashes mark proposed features, including copying by host RNA polymerase. Researchers Kay Choi, PhD, Principal Investigator of the Choi Lab, focused on structure and function of viral RNA Keerthi Gottipati, PhD, Co-investigator of the Choi Lab University of Chicago One of the powers of Claude and AI in general is that it’s possible to go through mountains of papers and datasets and rapidly identify patterns that may have otherwise been overlooked. We have been working with Anthropic researcher Chew Chai, an excellent scientist we have collaborated with previously, and this contributed to our enthusiasm for the project. It’s encouraging that Anthropic is interested in working with researchers and we are hopeful that a strong collaboration could lead to exciting scientific discoveries. Amy Herbert University of Chicago Conjecture Most olfactory receptors in sharks may belong to a largely overlooked GPR139-like family Most olfactory receptors in sharks may belong to a largely overlooked GPR139-like family This family may encode odor receptors, and it exceeds the classical odor-detecting receptors on olfactory neurons in gene number per genome (usually, across sharks, rays, and chimaeras) and in shark nose expression. The classical receptors comprise vomeronasal type 2 receptors (V2Rs) and three other families. Solid lines mark observations, dashed lines mark proposals, and symbols do not represent counts. Researchers Amy Herbert, PhD, Assistant Professor in the Department of Organismal Biology and Anatomy Matthew McCoy, PhD, Director of Computational Biology at Phinomics Inc. and Pathways to Independence Instructor in the Department of Organismal Biology and Anatomy Sophia Kelly, PhD candidate in the Integrative Biology Program 01 Introduction 02 Making conjectures with Claude 03 Conjectures across the tree of life 04 Working with the scientific community 05 How to apply How to apply We’re offering grants to researchers who want to explore a conjecture. Scientists can apply for these grants with a form found alongside each conjecture on the catalog website. Applicants must be affiliated with an academic or nonprofit institution and must have its approval to apply. They must also have access to Claude through either Claude Enterprise or Team Plan, including the Claude Team plan for scientists . Each accepted project will get an initial award of $120,000 in cash—which includes up to $20,000 for indirect costs—and an additional $100,000 in Claude credits through our AI for Science program . Grantees who share their progress publicly within six months (for example, in a paper, preprint, or publicly available dataset) can apply for additional funding. If a grantee’s institution requires less for indirect costs, the balance may be repurposed toward research. The cash award is for research on the conjecture and, at the lab’s discretion, for its other research, within our grant terms. Labs design and run their own experiments, and all results belong to them. We have no say over what they publish, although we ask that grantees share their results publicly—including null results—within six months. Researchers who have already been working on a closely related idea, or have related unpublished data, are also encouraged to apply. Applications are open today, and there’s no fixed deadline. One grant will be awarded per conjecture. Labs can apply for more than one award, but Anthropic may limit the number of applications per researcher or organization. We’ll start reviewing applications in the first week of January and aim to respond quickly. For full details, read the grant program terms . Researchers who want Claude’s help with these conjectures should also apply to our Life Sciences Verification Program , which gives verified organizations access to Claude Mythos, Opus, and Sonnet models with safeguards adapted for biological research. Finally, for scientists who are interested in collaborating with us to pursue their own ideas, we’re reopening our guest investigators program , in which researchers spend eight to 12 weeks working directly with our scientists and Claude on a project they propose. Browse the Conjectures catalog",
-      "published_at": "2026-12-17T00:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "952e1dd1a99fd4173c18006cedd523cbf28406c10d1e06b036913b5a486c0ba8",
-      "source": "Google DeepMind",
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "description": "",
-      "published_at": "2026-12-16T20:03:38+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "7b627fe958c3564782c910a18a47e78dba8dfcfd66a072c701693545a54aaacf",
-      "source": "Google AI Blog",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "description": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
-      "published_at": "2026-12-16T16:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "422196cf8ad5cd0088e02cf75304afc2abae9709c27e9db4162a3d40eff48ac8",
-      "source": "Hugging Face Blog",
-      "title": "Hugging Face Memo Series",
-      "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
-      "description": "",
-      "published_at": "2026-12-16T12:20:44+00:00",
-      "category": "Open source & tools"
-    },
-    {
-      "id": "62bedd671a6980087c9bba9a11fb9ed11b7ad5039d5611bda274391e87669aa2",
-      "source": "Hugging Face Blog",
-      "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-      "url": "https://huggingface.co/blog/tokenizers-v1-release",
-      "description": "",
-      "published_at": "2026-12-16T00:00:00+00:00",
-      "category": "Open source & tools"
-    },
-    {
-      "id": "284ecd58a7978f37896898e59cc77b136a84257a0743a0a62aa0cd6fce62cfdc",
-      "source": "OpenAI News",
-      "title": "How Deutsche Telekom turns conversation into connection",
-      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-      "description": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
-      "published_at": "2026-12-16T00:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "ccbee7ad3a32d8dca9f71dee7ad58bc91d4f0ca41f07d8c559a145f18d7c6e2f",
-      "source": "OpenAI News",
-      "title": "How Brex is testing Daybreak to speed up security reviews",
-      "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-      "description": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
-      "published_at": "2026-12-16T00:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "5c9dcec20b1256f56ecac7b493b0d2788fe5ccbfe69eb7bba6767444e98ad921",
-      "source": "Anthropic News",
-      "title": "Advancing the Model Hardware Standard with Arm",
-      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
-      "description": "For the past year, Anthropic and HHMI Janelia Research Campus have been working with the compute platform company Arm to bring the Model Hardware Standard (MHS) to a wider range of equipment, from sensors to robots. MHS is a specification that allows AI agents to safely operate physical devices. As a leading co-developer of MHS, Arm has also helped build the standard’s networking features and is working with its hardware and cloud partners as they adopt MHS. Making physical devices accessible to AI agents MHS, currently in research preview, lets agents control different devices from a single interface, with safety limits set for each device. Companies across the life sciences, advanced manufacturing, robotics, aerospace, and more use it to let AI agents connect to and operate their equipment. Arm has helped take MHS from single devices to large fleets, so authorized agents can find and operate many devices across a network. On a factory floor, for instance, an agent can coordinate robots and cameras from different manufacturers. Arm’s work also extends to devices with limited memory and power. For example, MHS can run on the chip inside a temperature sensor so an agent can take readings without needing a separate computer to relay them. Expanding the types of devices agents can operate Over the past several months, Anthropic and Arm have been working with hardware vendors and cloud providers to integrate MHS into their products. Here are a few examples: Chips: Infineon is making its chips compatible with MHS, and NXP Semiconductors is exploring how to build the standard into the AI software it provides to device makers. Robots: Universal Robots, a maker of collaborative robot arms used in factories, has used MHS to let AI agents program its robots, with each robot’s own safety limits in place. It is working toward making MHS available in the software its customers use to run their robots. Cloud computing: AWS is adding MHS support to Strands Agents, its open-source toolkit for building AI agents, so businesses can connect their agents to robots and factory machines. Oracle is exploring how MHS could let agents running on its cloud platform coordinate robots in data centers and automated labs. To get a sense of what agents can do with MHS, read our case studies , where researchers share how they worked with Claude on projects in fields such as drug discovery, neuroscience, and quantum computing. You can also learn about the companies bringing MHS to their products in Arm’s announcement . Going forward During the research preview, we’re testing and refining MHS with partners. Together with Arm and HHMI Janelia, we’re preparing to make the standard open source so anyone building hardware can connect their devices to AI agents. We’ll have more to share soon.",
-      "published_at": "2026-12-16T00:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "6227824465e7441f2f407c49fc178c395e87a623f349161c5762e8e6ca096131",
-      "source": "Google DeepMind",
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-      "description": "",
-      "published_at": "2026-12-15T18:01:30+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "5286be58cd10f6a4e6380f9a83693b05f34d7622adf58f7d80f30b2a3a447f83",
-      "source": "Hugging Face Blog",
-      "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-      "description": "",
-      "published_at": "2026-12-15T18:00:53+00:00",
-      "category": "Open source & tools"
-    },
-    {
-      "id": "126c5835dd93bf28ba2485c06c13d3d10fcbc32eaa1e480b2bfa8fa3bed74505",
-      "source": "OpenAI News",
-      "title": "The judgement bubble",
-      "url": "https://openai.com/index/the-judgement-bubble",
-      "description": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
-      "published_at": "2026-12-15T18:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "6224dfe13f7374b505ccb3399e44d0dd54b3ddd05eba7ce82f3e948f348f69c6",
-      "source": "OpenAI News",
-      "title": "Dynamic Weird Machine Programming",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
-      "description": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
-      "published_at": "2026-12-15T18:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "a02fc040334b0feb1ab27f831061030679b68c95904a430aa4e55a378dd78350",
-      "source": "Google AI Blog",
-      "title": "A more helpful creative agent in Google Flow",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "description": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
-      "published_at": "2026-12-15T18:00:00+00:00",
       "category": "Models & research"
     }
   ]
