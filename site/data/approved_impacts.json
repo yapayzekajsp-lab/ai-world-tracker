@@ -1,7 +1,63 @@
 {
-  "generated_at": "2026-12-23T05:59:41.169857+00:00",
+  "generated_at": "2026-12-24T06:02:11.545851+00:00",
   "note": "Merged curated rule-based matches, including previously approved records; new candidates require high-confidence matches. Mentions do not prove workplace adoption, automation, or job displacement.",
   "impacts": [
+    {
+      "id": "6b4ea90993cdeb27bfe38286178816814680e350f30e307e30a917db83ad0a3e",
+      "article_id": "8e029bd026607def42bd81fd2c8e8e2639df770ecb987e3db59fda8076f82bba",
+      "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+      "url": "https://arxiv.org/abs/2612.37840",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-24T05:00:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "manufacturing",
+          "name": "Manufacturing",
+          "matched_terms": [
+            "supply chain"
+          ],
+          "match_strength": "strong"
+        },
+        {
+          "id": "transport",
+          "name": "Transport & logistics",
+          "matched_terms": [
+            "supply chain"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "AI adoption signal",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-24T06:02:13.876159+00:00"
+    },
+    {
+      "id": "e92ba9d7cd4fc3ed670ed465f792aa6c6dc77f3f078ff2dab58055466cadd7e8",
+      "article_id": "77e2a03979e9f076f98209048db63c578348b4ed6fc62c3a0d1007234a13ac08",
+      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-23T22:19:38+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "public_sector",
+          "name": "Public sector",
+          "matched_terms": [
+            "federal government"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-24T06:02:14.115647+00:00"
+    },
     {
       "id": "5d58d13437a68ae5ee5259f1457522a5887ccbba8308740b1f1ff921726f6b5b",
       "article_id": "fd0e2025c66a92e51f4eafe6ce0ed2e73622c67c4704a9866cee7ee01294c4f7",
