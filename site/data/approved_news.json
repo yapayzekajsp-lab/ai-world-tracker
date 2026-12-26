@@ -1,7 +1,34 @@
 {
-  "generated_at": "2026-12-25T06:05:08.177779+00:00",
+  "generated_at": "2026-12-26T05:53:49.307599+00:00",
   "curation_mode": "automated_rule_based_merge_per_source_cap",
   "articles": [
+    {
+      "id": "498ace7e7129dc1e9430e4317282eb8571d3ff21af8c5d6bd533f8d3c998b77c",
+      "source": "TechCrunch AI",
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "description": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond.",
+      "published_at": "2026-12-25T23:25:29+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "1f09d7f0db88c4eb54f5096698d818692af4e547f84c160350f6473985548fb6",
+      "source": "Ars Technica",
+      "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
+      "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
+      "description": "This holiday season, give the gift of repairability.",
+      "published_at": "2026-12-25T11:00:28+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "1d177f4f4435b5c223ec5c6c93a139579efa96799c8b4cdc009b410717761ecf",
+      "source": "MIT Technology Review AI",
+      "title": "Tiny trackers are unlocking the lives of insects",
+      "url": "https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects/",
+      "description": "In an app on his phone, Jaret Daniels could see the line of small blue dots heading north from central Florida. They started near Gainesville and popped up again near Atlanta, in eastern Tennessee, and finally in southeastern Ohio. Daniels, an entomologist at the University of Florida, was watching a single monarch butterfly migrate north,…",
+      "published_at": "2026-12-25T10:00:00+00:00",
+      "category": "Industry & policy"
+    },
     {
       "id": "9da119d5ee88c39fb35a275667dd57de48b4460db1254d28b16de4b3899fcbc7",
       "source": "arXiv cs.AI",
@@ -1053,33 +1080,6 @@
       "url": "https://openai.com/index/voyager",
       "description": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
       "published_at": "2026-12-21T14:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "9e96c7e6476ea1c50dfc76b99aa8a3a2cb6c430d82808fc80a64efe04c880626",
-      "source": "MIT Technology Review AI",
-      "title": "The Download: AI’s hidden methane problem and our hunt for young innovators",
-      "url": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
-      "description": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. The shocking methane math of the data center boom In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine that…",
-      "published_at": "2026-12-21T13:10:00+00:00",
-      "category": "Industry & policy"
-    },
-    {
-      "id": "0abc73d7bdb4444a7824426232f6a90baaea01c806063778efe12b33b27d1a08",
-      "source": "MIT Technology Review AI",
-      "title": "The six worst technologies of 2026",
-      "url": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
-      "description": "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026. The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the stockings of companies and individuals when we think they are deploying technology in ways more worrisome than…",
-      "published_at": "2026-12-21T10:00:00+00:00",
-      "category": "Industry & policy"
-    },
-    {
-      "id": "76c534d2d18d1b62e79029d2524b32a30c8f6194668dbbafac535be4888000fe",
-      "source": "OpenAI News",
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "url": "https://openai.com/index/gpt-ada-physics",
-      "description": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "published_at": "2026-12-21T06:00:00+00:00",
       "category": "Models & research"
     }
   ]

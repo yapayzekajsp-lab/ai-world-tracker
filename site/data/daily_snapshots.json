@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:05:08.177779+00:00",
+  "generated_at": "2026-12-26T05:53:49.307599+00:00",
   "definition": {
     "approved_news_count": "Merged curated news published on this date (UTC).",
     "approved_impact_count": "All merged high-confidence impact records as of this snapshot.",
@@ -96,6 +96,17 @@
         "Research papers": 16
       },
       "created_at": "2026-12-25T06:05:08.177779+00:00",
+      "definition_version": "v4-clean-text-case-aware-high-confidence-utc"
+    },
+    {
+      "snapshot_date": "2026-12-26",
+      "approved_news_count": 0,
+      "approved_impact_count": 29,
+      "occupation_topics_count": 9,
+      "sector_topics_count": 10,
+      "country_mentions_count": 6,
+      "category_breakdown": {},
+      "created_at": "2026-12-26T05:53:49.307599+00:00",
       "definition_version": "v4-clean-text-case-aware-high-confidence-utc"
     }
   ]
