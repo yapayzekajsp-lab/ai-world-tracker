@@ -14,8 +14,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from analyze_impact import filter_high_confidence
-from text_utils import clean_text
+from analyze_impact import filter_high_confidence, revalidate_impact
+from text_utils import clean_text, is_ai_related
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "aiwt.sqlite"
@@ -24,6 +24,7 @@ NEWS_JSON = SITE_DATA / "approved_news.json"
 IMPACTS_JSON = SITE_DATA / "approved_impacts.json"
 SNAP_JSON = SITE_DATA / "daily_snapshots.json"
 TAXONOMY = ROOT / "data" / "impact_taxonomy.json"
+SOURCES = ROOT / "data" / "sources.json"
 
 MAX_PER_SOURCE = 8
 MAX_NEWS_TOTAL = 120
@@ -85,6 +86,44 @@ def dedupe_news(items):
     return [best[key] for key in order]
 
 
+def filter_news(items, sources):
+    """Drop stories without an explicit AI mention from feeds flagged with "ai_filter"."""
+    flagged = {s["name"] for s in sources if s.get("ai_filter")}
+    return [
+        x for x in items
+        if x.get("source") not in flagged or is_ai_related(f"{x.get('title') or ''} {x.get('description') or ''}")
+    ]
+
+
+def refresh_snapshot_counts(snapshots, news, today):
+    """Recount news per publication day, so late-arriving stories reach finished days.
+
+    The oldest retained day may already be trimmed by MAX_NEWS_TOTAL, so it and anything
+    before it keep their recorded count. Today is marked incomplete.
+    """
+    by_day = {}
+    for item in news:
+        day = (item.get("published_at") or "")[:10]
+        if day:
+            by_day.setdefault(day, []).append(item)
+    oldest = min(by_day, default=today)
+    out = []
+    for snap in snapshots:
+        snap = dict(snap)
+        day = snap["snapshot_date"]
+        if day > oldest or day == today:
+            stories = by_day.get(day, [])
+            categories = {}
+            for item in stories:
+                cat = item.get("category") or "Uncategorized"
+                categories[cat] = categories.get(cat, 0) + 1
+            snap["approved_news_count"] = len(stories)
+            snap["category_breakdown"] = categories
+            snap["news_complete"] = day < today
+        out.append(snap)
+    return out
+
+
 def main():
     if not DB.exists():
         raise SystemExit("Database not found. Run scripts/collect_news.py first.")
@@ -106,18 +145,20 @@ def main():
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
 
+    source_config = json.loads(SOURCES.read_text(encoding="utf-8"))
     sources = [r["source_id"] for r in conn.execute("SELECT DISTINCT source_id FROM articles").fetchall()]
     for sid in sources:
-        ids = [
-            r["id"]
+        rows = [
+            dict(r)
             for r in conn.execute(
-                """SELECT id FROM articles
+                """SELECT id, source_name AS source, title, description FROM articles
                    WHERE source_id = ? AND review_status IN ('pending', 'approved')
-                   ORDER BY COALESCE(published_at, collected_at) DESC
-                   LIMIT ?""",
-                (sid, MAX_PER_SOURCE),
-            ).fetchall()
+                   ORDER BY COALESCE(published_at, collected_at) DESC""",
+                (sid,),
+            )
         ]
+        # Filter before the cap so off-topic stories do not use up a source's slots.
+        ids = [r["id"] for r in filter_news(rows, source_config)[:MAX_PER_SOURCE]]
         if ids:
             ph = ",".join("?" * len(ids))
             conn.execute(
@@ -168,7 +209,7 @@ def main():
             news_map[key] = d
 
     merged_news = sorted(
-        news_map.values(),
+        filter_news(news_map.values(), source_config),
         key=lambda x: (x.get("published_at") or "", x.get("title") or ""),
         reverse=True,
     )[:MAX_NEWS_TOTAL]
@@ -189,10 +230,13 @@ def main():
         encoding="utf-8",
     )
 
+    # Older records are held to the current rules too, so retired keywords do not linger.
+    taxonomy = json.loads(TAXONOMY.read_text(encoding="utf-8"))
     impact_map = {}
     for item in existing_impacts_data.get("impacts", []):
         key = item.get("url") or item.get("id")
-        if key:
+        item = revalidate_impact(item, taxonomy)
+        if key and item:
             impact_map[key] = item
     existing_impact_keys = set(impact_map)
 
@@ -213,8 +257,7 @@ def main():
             continue
         key = d.get("url") or d.get("id")
         if key and key in existing_impact_keys:
-            # Preserve already-approved records, including previously curated
-            # single-term links; only newly discovered candidates enter the map.
+            # Already published and revalidated above; only new candidates enter the map.
             continue
         if key:
             impact_map[key] = d
@@ -229,7 +272,7 @@ def main():
         json.dumps(
             {
                 "generated_at": now,
-                "note": "Merged curated rule-based matches, including previously approved records; new candidates require high-confidence matches. Mentions do not prove workplace adoption, automation, or job displacement.",
+                "note": "Merged curated rule-based matches; every record, old or new, must pass the current high-confidence rules. Mentions do not prove workplace adoption, automation, or job displacement.",
                 "impacts": merged_impacts,
             },
             ensure_ascii=False,
@@ -240,11 +283,6 @@ def main():
     conn.close()
 
     today_news = [a for a in merged_news if (a.get("published_at") or "").startswith(today_utc)]
-    categories = {}
-    for a in today_news:
-        cat = a.get("category") or "Uncategorized"
-        categories[cat] = categories.get(cat, 0) + 1
-
     occ_set, sec_set, cty_set = set(), set(), set()
     for item in merged_impacts:
         for x in safe_list(item.get("occupations")):
@@ -267,21 +305,21 @@ def main():
         "occupation_topics_count": len(occ_set),
         "sector_topics_count": len(sec_set),
         "country_mentions_count": len(cty_set),
-        "category_breakdown": categories,
+        "category_breakdown": {},
         "created_at": now,
-        "definition_version": "v4-clean-text-case-aware-high-confidence-utc",
+        "definition_version": "v5-ai-filter-revalidated-recounted-days-utc",
     }
 
     snap_by_date = {s["snapshot_date"]: s for s in existing_snap_data.get("snapshots", []) if s.get("snapshot_date")}
     snap_by_date[today_utc] = today_snap
-    history = [snap_by_date[d] for d in sorted(snap_by_date)]
+    history = refresh_snapshot_counts([snap_by_date[d] for d in sorted(snap_by_date)], merged_news, today_utc)
 
     SNAP_JSON.write_text(
         json.dumps(
             {
                 "generated_at": now,
                 "definition": {
-                    "approved_news_count": "Merged curated news published on this date (UTC).",
+                    "approved_news_count": "Merged curated news published on this date (UTC). Recounted after the day ends; news_complete is false while the day is running.",
                     "approved_impact_count": "All merged high-confidence impact records as of this snapshot.",
                     "occupation_topics_count": "Distinct occupations linked to merged evidence.",
                     "sector_topics_count": "Distinct sectors linked to merged evidence.",

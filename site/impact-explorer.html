@@ -22,16 +22,16 @@
 <meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
 <div class="wrap">
 <header>
   <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
   <nav aria-label="Primary navigation">
-    <a href="index.html">Dashboard</a>
-    <a href="job-profile.html">Job Profiles</a>
-    <a href="daily-brief.html">Daily Brief</a>
-    <a class="active" href="impact-explorer.html" aria-current="page">Impact Explorer</a>
-    <a href="methodology.html">Methodology</a>
+    <a href="index.html" data-i18n="common.dashboard">Dashboard</a>
+    <a href="job-profile.html" data-i18n="common.jobs">Job Profiles</a>
+    <a href="daily-brief.html" data-i18n="common.dailyBrief">Daily Brief</a>
+    <a class="active" href="impact-explorer.html" aria-current="page" data-i18n="common.impactExplorer">Impact Explorer</a>
+    <a href="methodology.html" data-i18n="common.methodology">Methodology</a>
     <a href="monthly-brief.html" data-i18n="nav.managerBrief">Manager Brief (PDF)</a>
   </nav>
   <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
@@ -39,7 +39,7 @@
 
 <main id="main-content">
 <div class="eyebrow" data-i18n="explorer.eyebrow">Occupations · Sectors · Countries</div>
-<h1>Impact <em>Explorer</em></h1>
+<h1 data-i18n-html="explorer.h1">Impact <em>Explorer</em></h1>
 <p data-i18n="explorer.intro">Curated high-confidence topic matches linking AI developments to jobs, industries, and countries. Click any sector or country chip to filter instantly.</p>
 <div class="notice" role="note" data-i18n="explorer.notice">Topic matching is not proof of workplace adoption, causality, automation, or job displacement. Always verify the original source.</div>
 
@@ -52,7 +52,7 @@
 
 <section class="controls" aria-label="Filter and sort signals">
   <div class="search-row">
-    <label class="sr-only" for="q">Search story, occupation, sector, or country</label>
+    <label class="sr-only" for="q" data-i18n="explorer.searchPlaceholder">Search story, occupation, sector, or country</label>
     <input id="q" class="search" type="search" placeholder="Search story, occupation, sector, or country…" data-i18n-placeholder="explorer.searchPlaceholder" data-quick-search>
     <label class="sr-only" for="sortBy">Sort impact records</label>
     <select id="sortBy" class="sort-select" aria-label="Sort impact records">
@@ -69,7 +69,7 @@
 
 <section class="newsletter" aria-label="Weekly newsletter">
   <div>
-    <div class="eyebrow" style="margin:0 0 5px">FREE WEEKLY DIGEST</div>
+    <div class="eyebrow" style="margin:0 0 5px" data-i18n="common.weeklyDigest">FREE WEEKLY DIGEST</div>
     <h3>AI World Tracker Weekly</h3>
     <p data-i18n="common.newsletterText">Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
   </div>
@@ -123,7 +123,7 @@ function applyQueryParams() {
 function renderFilters() {
   const sigs = ["All", ...new Set(items.map(x => x.impact_type || "General AI development"))];
   document.getElementById("sigFilters").innerHTML = sigs.map(sig =>
-    `<button type="button" class="chip ${activeSig === sig ? "active" : ""}" aria-pressed="${activeSig === sig}" data-sig="${esc(sig)}">${esc(sig)}</button>`
+    `<button type="button" class="chip ${activeSig === sig ? "active" : ""}" aria-pressed="${activeSig === sig}" data-sig="${esc(sig)}">${esc(sig === "All" ? t("common.all") : sig)}</button>`
   ).join("");
   document.querySelectorAll("#sigFilters button").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -199,11 +199,11 @@ function render() {
   const hasFilter = activeSig !== "All" || Boolean(activeTag) || Boolean(activeOcc) || Boolean(activeCountry) || Boolean(q);
   if (hasFilter) {
     const parts = [];
-    if (activeSig !== "All") parts.push(`Signal: ${esc(activeSig)}`);
-    if (activeOcc) parts.push(`Occupation: ${esc(activeOcc)}`);
-    if (activeTag) parts.push(`Tag: ${esc(activeTag)}`);
-    if (activeCountry) parts.push(`Country: ${esc(activeCountry)}`);
-    if (q) parts.push(`Search: “${esc(q)}”`);
+    if (activeSig !== "All") parts.push(`${t("common.filterSignal")}: ${esc(activeSig)}`);
+    if (activeOcc) parts.push(`${t("common.filterOccupation")}: ${esc(activeOcc)}`);
+    if (activeTag) parts.push(`${t("common.filterTag")}: ${esc(activeTag)}`);
+    if (activeCountry) parts.push(`${t("common.filterCountry")}: ${esc(activeCountry)}`);
+    if (q) parts.push(`${t("common.filterSearch")}: “${esc(q)}”`);
     bar.innerHTML = `<span>${t("explorer.activeFilters", { parts: parts.join(" · "), n: list.length, es: list.length === 1 ? "" : "es" })}</span><button type="button" class="clear-btn" id="clearFiltersBtn">${esc(t("common.clearFilters"))}</button>`;
     document.getElementById("clearFiltersBtn").addEventListener("click", clearFilters);
   } else {
@@ -267,7 +267,7 @@ function render() {
   });
 }
 
-window.AWT_RENDER = render;
+window.AWT_RENDER = () => { if (items.length) { renderFilters(); render(); } };
 
 fetch("data/approved_impacts.json", { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })

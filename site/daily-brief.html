@@ -22,16 +22,16 @@
 <meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
 <div class="wrap">
 <header>
   <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
   <nav aria-label="Primary navigation">
-    <a href="index.html">Dashboard</a>
-    <a href="job-profile.html">Job Profiles</a>
-    <a class="active" href="daily-brief.html" aria-current="page">Daily Brief</a>
-    <a href="impact-explorer.html">Impact Explorer</a>
-    <a href="methodology.html">Methodology</a>
+    <a href="index.html" data-i18n="common.dashboard">Dashboard</a>
+    <a href="job-profile.html" data-i18n="common.jobs">Job Profiles</a>
+    <a class="active" href="daily-brief.html" aria-current="page" data-i18n="common.dailyBrief">Daily Brief</a>
+    <a href="impact-explorer.html" data-i18n="common.impactExplorer">Impact Explorer</a>
+    <a href="methodology.html" data-i18n="common.methodology">Methodology</a>
     <a href="monthly-brief.html" data-i18n="nav.managerBrief">Manager Brief (PDF)</a>
   </nav>
   <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
@@ -39,7 +39,7 @@
 
 <main id="main-content">
 <div class="eyebrow" data-i18n="brief.eyebrow">Balanced feed · 12 trusted publishers</div>
-<h1>Daily AI <em>Brief</em></h1>
+<h1 data-i18n-html="brief.h1">Daily AI <em>Brief</em></h1>
 <p id="status" aria-live="polite">Loading curated stories…</p>
 
 <section class="top-stats-3" aria-label="Brief summary">
@@ -50,7 +50,7 @@
 
 <section class="controls" aria-label="Filter and sort stories">
   <div class="search-row">
-    <label class="sr-only" for="q">Search headlines, topics, or sources</label>
+    <label class="sr-only" for="q" data-i18n="brief.searchPlaceholder">Search headlines, topics, or sources</label>
     <input id="q" class="search" type="search" placeholder="Search headline, topic, or source…" data-i18n-placeholder="brief.searchPlaceholder" data-quick-search>
     <label class="sr-only" for="sortBy">Sort stories</label>
     <select id="sortBy" class="sort-select" aria-label="Sort stories">
@@ -69,7 +69,7 @@
 
 <section class="newsletter" aria-label="Weekly newsletter">
   <div>
-    <div class="eyebrow" style="margin:0 0 5px">FREE WEEKLY DIGEST</div>
+    <div class="eyebrow" style="margin:0 0 5px" data-i18n="common.weeklyDigest">FREE WEEKLY DIGEST</div>
     <h3>AI World Tracker Weekly</h3>
     <p data-i18n="common.newsletterText">Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
   </div>
@@ -105,7 +105,7 @@ let articles = [], activeSource = "All", visibleCount = PAGE_SIZE, lastFiltered 
 function renderFilters(){
   const sources = ["All", ...new Set(articles.map(x => x.source || "Other").filter(Boolean))];
   document.getElementById("sourceFilters").innerHTML = sources.map(src =>
-    `<button type="button" class="chip ${activeSource === src ? "active" : ""}" aria-pressed="${activeSource === src}" data-src="${esc(src)}">${esc(src)}</button>`
+    `<button type="button" class="chip ${activeSource === src ? "active" : ""}" aria-pressed="${activeSource === src}" data-src="${esc(src)}">${esc(src === "All" ? t("common.all") : src)}</button>`
   ).join("");
   document.querySelectorAll("#sourceFilters button").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -159,8 +159,8 @@ function render(){
   const hasFilter = activeSource !== "All" || Boolean(q);
   if (hasFilter) {
     const parts = [];
-    if (activeSource !== "All") parts.push(`Source: ${esc(activeSource)}`);
-    if (q) parts.push(`Search: “${esc(q)}”`);
+    if (activeSource !== "All") parts.push(`${t("common.filterSource")}: ${esc(activeSource)}`);
+    if (q) parts.push(`${t("common.filterSearch")}: “${esc(q)}”`);
     bar.innerHTML = `<span>${t("brief.activeFilters", { parts: parts.join(" · "), n: list.length, es: list.length === 1 ? "" : "es" })}</span><button type="button" class="clear-btn" id="clearFiltersBtn">${esc(t("common.clearFilters"))}</button>`;
     document.getElementById("clearFiltersBtn").addEventListener("click", clearFilters);
   } else {
@@ -195,7 +195,7 @@ function render(){
   }
 }
 
-window.AWT_RENDER = render;
+window.AWT_RENDER = () => { if (articles.length) { renderFilters(); render(); } };
 
 fetch("data/approved_news.json", { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
