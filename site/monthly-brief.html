@@ -26,6 +26,7 @@
     .brief-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .bar-list { display: grid; gap: 10px; }
     .bar-row { display: grid; grid-template-columns: minmax(120px, 180px) 1fr 48px; gap: 10px; align-items: center; font-size: 12px; }
+    a.bar-label { color: var(--mint); }
     .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bar-track { height: 12px; background: var(--panel2); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--mint); border-radius: 999px; }
@@ -40,6 +41,8 @@
     .source-item a { color: var(--mint); }
     .brief-small { font-size: 12px; color: var(--muted); }
     @media (max-width: 920px) {
+      .brief-hero { flex-direction: column; align-items: stretch; }
+      .brief-toolbar { align-items: stretch; }
       .brief-hero, .brief-charts, .brief-signals, .brief-bottom { grid-template-columns: 1fr; }
       .brief-metrics { grid-template-columns: repeat(2, 1fr); }
       .bar-row { grid-template-columns: 130px 1fr 40px; }
@@ -87,6 +90,8 @@
         <p class="lead" data-i18n="monthly.intro">A one-page, data-driven snapshot of the latest curated news and high-confidence impact records. It is for orientation, not a measurement of adoption, automation or job loss.</p>
       </div>
       <div class="brief-toolbar no-print">
+        <label class="sr-only" for="monthBy" data-i18n="common.period">Period</label>
+        <select id="monthBy" class="sort-select" hidden></select>
         <button type="button" class="btn-primary" onclick="window.print()" data-i18n="monthly.print">Save as PDF / Print</button>
         <small data-i18n="monthly.printHint">The print button is hidden in print; use your browser's Save as PDF.</small>
       </div>
@@ -187,9 +192,18 @@
   let news = [];
   let impacts = [];
 
+  let months = [];
+  let month = new Date().toISOString().slice(0, 7);
+  let loadId = 0;
+
   function monthYear() {
-    const lang = window.AWT.getLang();
-    return new Date().toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { month: "long", year: "numeric" });
+    return window.AWTUI.monthLabel(month, window.AWT.getLang());
+  }
+
+  function renderMonths() {
+    $("monthBy").innerHTML = window.AWTUI.monthOptions(months, window.AWT.getLang());
+    $("monthBy").value = month;
+    $("monthBy").hidden = !months.length;
   }
 
   function barRow(label, value, max, href) {
@@ -242,6 +256,7 @@
   }
 
   function render() {
+    renderMonths();
     const now = new Date();
     if ($("briefTitle")) $("briefTitle").textContent = t("monthly.title", { monthYear: monthYear() });
     if ($("briefGenerated")) $("briefGenerated").textContent = t("monthly.generated", { generated: now.toISOString() });
@@ -294,16 +309,34 @@
   }
 
   window.AWT_RENDER = render;
-  Promise.all([
-    fetch("data/approved_news.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("news"); return r.json(); }),
-    fetch("data/approved_impacts.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("impacts"); return r.json(); })
-  ]).then(([newsData, impactData]) => {
-    news = Array.isArray(newsData.articles) ? newsData.articles : [];
-    impacts = Array.isArray(impactData.impacts) ? impactData.impacts : [];
-    render();
-  }).catch(() => {
-    const host = $("briefMetrics");
-    if (host) host.innerHTML = '<div class="empty">' + esc(t("monthly.noData")) + '</div>';
+
+  function showError() {
+    $("briefMetrics").innerHTML = '<div class="empty">' + esc(t("monthly.noData")) + '</div>';
+  }
+
+  function loadMonth() {
+    const id = ++loadId;
+    return window.AWTUI.getJson("data/archive/" + month + ".json").then(d => {
+      if (id !== loadId) return; // a newer selection is already loading
+      news = d.articles || [];
+      impacts = d.impacts || [];
+      render();
+    });
+  }
+
+  window.AWTUI.getJson("data/archive/index.json").then(d => {
+    months = d.months || [];
+    const wanted = new URLSearchParams(location.search).get("month");
+    if (months.length) month = (months.find(m => m.month === wanted) || months[0]).month;
+    return loadMonth();
+  }).catch(showError);
+
+  $("monthBy").addEventListener("change", e => {
+    month = e.target.value;
+    const url = new URL(location.href);
+    url.searchParams.set("month", month);
+    history.replaceState(null, "", url.toString());
+    loadMonth().catch(showError);
   });
 </script>
 </body>

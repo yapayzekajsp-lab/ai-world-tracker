@@ -58,6 +58,8 @@
       "common.filterSearch": "Search",
       "common.filterSource": "Source",
       "common.all": "All",
+      "common.period": "Period",
+      "common.latestStories": "Latest stories",
 
       "index.eyebrow": "Evidence-first · 12 tracked sources · 14 occupations",
       "index.h1": "AI's impact,<br><em>day by day.</em>",
@@ -352,7 +354,7 @@
       "monthly.sources": "Sources",
       "monthly.sourceLinks": "Open the original source",
       "monthly.noData": "No data yet.",
-      "monthly.intro": "A one-page, data-driven snapshot of the latest curated news and high-confidence impact records. It is for orientation, not a measurement of adoption, automation or job loss.",
+      "monthly.intro": "A one-page, data-driven snapshot of the selected month's curated news and high-confidence impact records. It is for orientation, not a measurement of adoption, automation or job loss.",
       "selfcheck.eyebrow": "30-SECOND ROLE SELF-CHECK",
     },
     tr: {
@@ -408,6 +410,8 @@
       "common.filterSearch": "Arama",
       "common.filterSource": "Kaynak",
       "common.all": "Tümü",
+      "common.period": "Dönem",
+      "common.latestStories": "Son haberler",
 
       "index.eyebrow": "Önce kanıt · 12 izlenen kaynak · 14 meslek",
       "index.h1": "Yapay zekânın etkisi,<br><em>gün gün.</em>",
@@ -702,7 +706,7 @@
       "monthly.sources": "Kaynaklar",
       "monthly.sourceLinks": "Orijinal kaynağı gör",
       "monthly.noData": "Henüz veri yok.",
-      "monthly.intro": "En son seçilmiş haberlerin ve yüksek güvenilirlikli etki kayıtlarının tek sayfalık, veriye dayalı özeti. Yön göstermek içindir; benimseme, otomasyon veya iş kaybı ölçümü değildir.",
+      "monthly.intro": "Seçilen aya ait haberlerin ve yüksek güvenilirlikli etki kayıtlarının tek sayfalık, veriye dayalı özeti. Yön göstermek içindir; benimseme, otomasyon veya iş kaybı ölçümü değildir.",
       "selfcheck.eyebrow": "30 SANİYELİK ÖZ DEĞERLENDİRME",
     }
   };

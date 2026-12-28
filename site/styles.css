@@ -250,7 +250,9 @@ p {
 
 .search-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
   gap: 10px;
   align-items: center;
 }
@@ -1020,6 +1022,7 @@ footer a:hover {
 
   .search-row {
     grid-template-columns: 1fr;
+    grid-auto-flow: row;
   }
 
   .sort-select {

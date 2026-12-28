@@ -23,6 +23,7 @@ SITE_DATA = ROOT / "site" / "data"
 NEWS_JSON = SITE_DATA / "approved_news.json"
 IMPACTS_JSON = SITE_DATA / "approved_impacts.json"
 SNAP_JSON = SITE_DATA / "daily_snapshots.json"
+ARCHIVE_DIR = SITE_DATA / "archive"
 TAXONOMY = ROOT / "data" / "impact_taxonomy.json"
 SOURCES = ROOT / "data" / "sources.json"
 
@@ -93,6 +94,46 @@ def filter_news(items, sources):
         x for x in items
         if x.get("source") not in flagged or is_ai_related(f"{x.get('title') or ''} {x.get('description') or ''}")
     ]
+
+
+def by_newest(items):
+    return sorted(
+        items,
+        key=lambda x: (x.get("published_at") or x.get("created_at") or "", x.get("title") or ""),
+        reverse=True,
+    )
+
+
+def update_archive(directory, articles, impacts, sources, taxonomy):
+    """Merge records into one file per publication month; months are never trimmed.
+
+    Archived records are held to the current filter and matching rules. An unreadable
+    archive file raises instead of being replaced, so history cannot be lost silently.
+    """
+    directory.mkdir(parents=True, exist_ok=True)
+    months = {}
+    for path in directory.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json"):
+        months[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+    for kind, items in (("articles", articles), ("impacts", impacts)):
+        for item in items:
+            month = (item.get("published_at") or "")[:7]
+            if re.fullmatch(r"\d{4}-\d{2}", month) and item.get("url"):
+                months.setdefault(month, {}).setdefault(kind, []).append(item)
+
+    index = []
+    for month in sorted(months, reverse=True):
+        # Later entries win, so a fresh copy replaces the archived one.
+        news = {x["url"]: x for x in months[month].get("articles", [])}
+        news = by_newest(dedupe_news(by_newest(filter_news(news.values(), sources))))
+        links = {x["url"]: x for x in months[month].get("impacts", [])}
+        links = by_newest(r for r in (revalidate_impact(x, taxonomy) for x in links.values()) if r)
+        data = {"month": month, "articles": news, "impacts": links}
+        (directory / f"{month}.json").write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        index.append({"month": month, "news": len(news), "impacts": len(links)})
+    (directory / "index.json").write_text(
+        json.dumps({"months": index}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return index
 
 
 def refresh_snapshot_counts(snapshots, news, today):
@@ -208,11 +249,8 @@ def main():
         if key:
             news_map[key] = d
 
-    merged_news = sorted(
-        filter_news(news_map.values(), source_config),
-        key=lambda x: (x.get("published_at") or "", x.get("title") or ""),
-        reverse=True,
-    )[:MAX_NEWS_TOTAL]
+    all_news = by_newest(filter_news(news_map.values(), source_config))
+    merged_news = all_news[:MAX_NEWS_TOTAL]
     news_before_dedup = len(merged_news)
     merged_news = dedupe_news(merged_news)
     news_after_dedup = len(merged_news)
@@ -262,11 +300,9 @@ def main():
         if key:
             impact_map[key] = d
 
-    merged_impacts = sorted(
-        impact_map.values(),
-        key=lambda x: (x.get("published_at") or x.get("created_at") or "", x.get("title") or ""),
-        reverse=True,
-    )[:MAX_IMPACTS_TOTAL]
+    all_impacts = by_newest(impact_map.values())
+    merged_impacts = all_impacts[:MAX_IMPACTS_TOTAL]
+    archive = update_archive(ARCHIVE_DIR, all_news, all_impacts, source_config, taxonomy)
 
     IMPACTS_JSON.write_text(
         json.dumps(
@@ -338,7 +374,8 @@ def main():
         f"Merge auto-curation complete: {len(merged_news)} news total "
         f"({news_before_dedup} before dedup, {news_after_dedup} after dedup, "
         f"{len(today_news)} dated {today_utc}), {auto_count} new strong impacts approved "
-        f"({len(merged_impacts)} total), {len(occ_set)} occupations, {len(sec_set)} sectors, {len(cty_set)} countries."
+        f"({len(merged_impacts)} total), {len(occ_set)} occupations, {len(sec_set)} sectors, {len(cty_set)} countries. "
+        f"Archive: {sum(m['news'] for m in archive)} news in {len(archive)} months."
     )
 
 

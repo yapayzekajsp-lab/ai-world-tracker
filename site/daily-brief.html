@@ -52,6 +52,8 @@
   <div class="search-row">
     <label class="sr-only" for="q" data-i18n="brief.searchPlaceholder">Search headlines, topics, or sources</label>
     <input id="q" class="search" type="search" placeholder="Search headline, topic, or source…" data-i18n-placeholder="brief.searchPlaceholder" data-quick-search>
+    <label class="sr-only" for="monthBy" data-i18n="common.period">Period</label>
+    <select id="monthBy" class="sort-select" hidden></select>
     <label class="sr-only" for="sortBy">Sort stories</label>
     <select id="sortBy" class="sort-select" aria-label="Sort stories">
       <option value="newest" data-i18n="brief.sortNewest">Newest first</option>
@@ -195,20 +197,52 @@ function render(){
   }
 }
 
-window.AWT_RENDER = () => { if (articles.length) { renderFilters(); render(); } };
+let months = [], month = "", loadId = 0;
 
-fetch("data/approved_news.json", { cache: "no-store" })
-  .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
-  .then(d => {
-    articles = Array.isArray(d.articles) ? d.articles : [];
-    document.getElementById("status").textContent = t("brief.count", { n: articles.length });
-    renderFilters();
-    render();
-  })
-  .catch(() => {
-    document.getElementById("status").textContent = t("brief.loadError");
-    document.getElementById("cards").innerHTML = `<div class="empty">${esc(t("brief.noData"))}</div>`;
+function renderMonths(){
+  const select = $("monthBy");
+  select.innerHTML = `<option value="">${esc(t("common.latestStories"))}</option>` + AWTUI.monthOptions(months, window.AWT.getLang());
+  select.value = month;
+  select.hidden = !months.length;
+}
+
+window.AWT_RENDER = () => { renderMonths(); if (articles.length) { renderFilters(); render(); } };
+
+function loadStories(){
+  const id = ++loadId;
+  return AWTUI.getJson(month ? `data/archive/${month}.json` : "data/approved_news.json")
+    .then(d => {
+      if (id !== loadId) return; // a newer selection is already loading
+      articles = Array.isArray(d.articles) ? d.articles : [];
+      activeSource = "All";
+      visibleCount = PAGE_SIZE;
+      renderFilters();
+      render();
+    })
+    .catch(() => {
+      if (id !== loadId) return;
+      $("status").textContent = t("brief.loadError");
+      $("cards").innerHTML = `<div class="empty">${esc(t("brief.noData"))}</div>`;
+    });
+}
+
+AWTUI.getJson("data/archive/index.json")
+  .then(d => { months = d.months || []; })
+  .catch(() => { months = []; }) // the latest stories still work without the archive
+  .then(() => {
+    const wanted = new URLSearchParams(location.search).get("month");
+    if (months.some(m => m.month === wanted)) month = wanted;
+    renderMonths();
+    return loadStories();
   });
+
+$("monthBy").addEventListener("change", e => {
+  month = e.target.value;
+  const url = new URL(location.href);
+  if (month) url.searchParams.set("month", month); else url.searchParams.delete("month");
+  history.replaceState(null, "", url.toString());
+  loadStories();
+});
 
 document.getElementById("q").addEventListener("input", () => { visibleCount = PAGE_SIZE; render(); });
 document.getElementById("sortBy").addEventListener("change", () => { visibleCount = PAGE_SIZE; render(); });
