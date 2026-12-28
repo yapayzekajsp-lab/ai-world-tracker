@@ -1,6 +1,7 @@
 """Run with: python -m unittest discover tests"""
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -8,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from analyze_impact import revalidate_impact  # noqa: E402
-from auto_curate import filter_news, refresh_snapshot_counts  # noqa: E402
+from auto_curate import filter_news, refresh_snapshot_counts, update_archive  # noqa: E402
 from text_utils import is_ai_related  # noqa: E402
 
 TAX = json.loads((ROOT / "data" / "impact_taxonomy.json").read_text(encoding="utf-8"))
@@ -73,6 +74,48 @@ class Snapshots(unittest.TestCase):
         self.assertEqual([s["approved_news_count"] for s in got], [9, 2, 1])
         self.assertEqual([s.get("news_complete") for s in got], [None, True, False])
         self.assertEqual(got[1]["category_breakdown"], {"c": 2})
+
+
+class Archive(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name) / "archive"
+
+    def news(self, url, day, title=None):
+        return {"url": url, "title": title or url, "source": "Lab", "description": "", "published_at": day + "T00:00:00+00:00"}
+
+    def update(self, *articles, sources=()):
+        return update_archive(self.dir, articles, [], sources, TAX)
+
+    def urls(self, month):
+        return [a["url"] for a in json.loads((self.dir / f"{month}.json").read_text(encoding="utf-8"))["articles"]]
+
+    def test_keeps_old_stories_that_left_the_live_list(self):
+        self.update(self.news("a", "2026-01-05"), self.news("b", "2026-02-01"))
+        index = self.update(self.news("c", "2026-02-02"))
+        self.assertEqual(self.urls("2026-01"), ["a"])
+        self.assertEqual(self.urls("2026-02"), ["c", "b"])
+        self.assertEqual([m["month"] for m in index], ["2026-02", "2026-01"])
+
+    def test_rerun_changes_nothing(self):
+        self.update(self.news("a", "2026-01-05"))
+        before = {p.name: p.read_text(encoding="utf-8") for p in self.dir.iterdir()}
+        self.update(self.news("a", "2026-01-05"))
+        self.assertEqual(before, {p.name: p.read_text(encoding="utf-8") for p in self.dir.iterdir()})
+
+    def test_fresh_copy_wins_and_undated_is_skipped(self):
+        self.update(self.news("a", "2026-01-05", "old"))
+        self.update(self.news("a", "2026-01-05", "new"), {"url": "x", "title": "x", "published_at": None})
+        data = json.loads((self.dir / "2026-01.json").read_text(encoding="utf-8"))
+        self.assertEqual([a["title"] for a in data["articles"]], ["new"])
+
+    def test_unreadable_file_is_not_overwritten(self):
+        self.update(self.news("a", "2026-01-05"))
+        (self.dir / "2026-01.json").write_text("{broken", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.update(self.news("b", "2026-01-06"))
+        self.assertEqual((self.dir / "2026-01.json").read_text(encoding="utf-8"), "{broken")
 
 
 class SourceConfig(unittest.TestCase):

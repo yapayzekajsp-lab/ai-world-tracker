@@ -64,6 +64,23 @@
     return "signal";
   }
 
+  function getJson(path) {
+    return fetch(path, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error(path);
+      return r.json();
+    });
+  }
+
+  function monthLabel(month, lang) {
+    return new Date(month + "-01T00:00:00Z").toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  }
+
+  function monthOptions(months, lang) {
+    return months.map(function (m) {
+      return '<option value="' + esc(m.month) + '">' + esc(monthLabel(m.month, lang)) + " (" + m.news + ")</option>";
+    }).join("");
+  }
+
   function typeKey(item) {
     var kind = classifyCard(item);
     if (kind === "research") return "brief.typeResearch";
@@ -157,6 +174,9 @@
     formatDate: formatDate,
     classifyCard: classifyCard,
     typeKey: typeKey,
+    getJson: getJson,
+    monthLabel: monthLabel,
+    monthOptions: monthOptions,
     rowsToCsv: rowsToCsv,
     csvEscape: csvEscape,
     download: download,

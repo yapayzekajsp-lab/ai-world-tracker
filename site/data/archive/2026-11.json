@@ -1,0 +1,146 @@
+{
+  "month": "2026-11",
+  "articles": [
+    {
+      "id": "4ed7d6feec282e03bac9d4a5daa2d63979b7059e05ed6fb040f4bfe00cc22703",
+      "source": "Microsoft Research",
+      "title": "Forgotten, or just hidden? Stress testing how AI models unlearn",
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "description": "When AI “forgets,” is the information really gone? Standard tests can suggest an AI model has successfully forgotten specific information. A controlled Microsoft Research study found a different picture when researchers changed the questions and used strategic prompts. The findings point to a gap between looking like information is forgotten and making it resistant to recovery. The post Forgotten, or just hidden? Stress testing how AI models unlearn appeared first on Microsoft Research .",
+      "published_at": "2026-11-30T17:00:54+00:00",
+      "category": "Research & enterprise"
+    },
+    {
+      "id": "57d2201612bda9e5e939d0ec8c8d4399f3ed63532cfe5ac8eda09a16ddf3f9bf",
+      "source": "Anthropic News",
+      "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of...",
+      "url": "https://www.anthropic.com/news/ipo-close",
+      "description": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price. The offering consisted of 1,103,351,354 shares sold by Anthropic and 23,648,646 shares sold by certain selling stockholders. The aggregate gross proceeds from the offering, before deducting underwriting discounts and commissions and other offering expenses, were approximately $93.5 billion, of which approximately $91.6 billion was received by Anthropic. Anthropic did not receive any proceeds from the sale of shares by the selling stockholders. Anthropic’s Class A common stock began trading on the Nasdaq Global Select Market on November 19, 2026 under the symbol “ANT.” In addition to the shares of Class A common stock sold in the initial public offering, Anthropic closed the concurrent sale of an aggregate of 313,253,007 shares of Class N common stock to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd. at the public offering price of $83.00 per share, in a private placement for an aggregate purchase price of approximately $26.0 billion. The sale of these shares of Class N common stock was not registered under the Securities Act of 1933, as amended (the “Securities Act”). Aggregate gross proceeds from the initial public offering, including the shares sold by the selling stockholders, and the concurrent private placement were approximately $119.5 billion, before deducting underwriting discounts and commissions and other offering expenses. Goldman Sachs & Co. LLC and Morgan Stanley acted as lead book-running managers for the offering. J.P. Morgan, Citigroup, Barclays, Wells Fargo Securities, BofA Securities, Deutsche Bank Securities, RBC Capital Markets, and UBS Investment Bank acted as book-running managers for the offering. BMO Capital Markets, BNP Paribas, Credit Agricole CIB, Jefferies, Mizuho, MUFG, and TD Securities acted as additional book-running managers for the offering. BTIG, Cantor, Capital One Securities, Macquarie Capital, and Societe Generale acted as co-managers for the offering. A registration statement relating to these securities was declared effective by the Securities and Exchange Commission on November 18, 2026, and a related registration statement filed pursuant to Rule 462(b) under the Securities Act became effective upon filing on November 18, 2026. The offering was made only by means of a prospectus. Copies of the final prospectus may be obtained from: Goldman Sachs & Co. LLC, Attention: Prospectus Department, 200 West Street, New York, NY 10282, by telephone at (866) 471-2526, or by email at prospectus-ny@ny.email.gs.com; or Morgan Stanley & Co. LLC, Attention: Prospectus Department, 180 Varick Street, 2nd Floor, New York, NY 10014, or by email at prospectus@morganstanley.com. Today’s announcement does not constitute an offer to sell or the solicitation of an offer to buy these securities, nor shall there be any sale of these securities in any state or jurisdiction in which such offer, solicitation, or sale would be unlawful prior to registration or qualification under the securities laws of any such state or jurisdiction.",
+      "published_at": "2026-11-20T00:00:00+00:00",
+      "category": "Models & research"
+    },
+    {
+      "id": "dc0180cd6e79c445a48964dfc43803fb51789181674704c4f4c4af8a163c7967",
+      "source": "Microsoft Research",
+      "title": "Can AI help build a healthier future?",
+      "url": "https://www.microsoft.com/en-us/research/podcast/can-ai-help-build-a-healthier-future/",
+      "description": "What can AI enable in medicine, and how do we get there? Microsoft Research lead Doug Burger, Microsoft Principal Research Manager Ava Amini, Microsoft Chief Scientific Officer Eric Horvitz, and physician-scientist Eric Topol of Scripps Research explore these questions and more. The post Can AI help build a healthier future? appeared first on Microsoft Research .",
+      "published_at": "2026-11-17T16:52:17+00:00",
+      "category": "Research & enterprise"
+    },
+    {
+      "id": "f0af412d7f7244e4438c41d03655d96857b87f8bf9c5c1264f1a4f35732863d9",
+      "source": "Microsoft Research",
+      "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+      "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "description": "AI coding agents can waste time and tokens relearning the same lessons. TokenEconomizer is an open-source plugin that builds on past sessions to cut costs while maintaining task success. It’s a path toward coding agents that learn not only how to solve tasks, but also how to spend computation more effectively. The post TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient appeared first on Microsoft Research .",
+      "published_at": "2026-11-16T17:01:35+00:00",
+      "category": "Research & enterprise"
+    },
+    {
+      "id": "d8c7edee1462a3a227c9ae592e9744ceb8b40c7b71bd61c4d6cc2164c009b91d",
+      "source": "Microsoft Research",
+      "title": "Microsoft Research Focus – Edition #98",
+      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+      "description": "What's new in research at Microsoft? Host Anson Ho explores the latest, including AI-powered universal translation, a breakthrough in a 31-year-old mathematics challenge, and advances making AI coding agents faster and more efficient. The post Microsoft Research Focus – Edition #98 appeared first on Microsoft Research .",
+      "published_at": "2026-11-12T21:31:57+00:00",
+      "category": "Research & enterprise"
+    },
+    {
+      "id": "9efcb468083148589f451185de727effff3d9a0963b092e723f0c74707e7017a",
+      "source": "Microsoft Research",
+      "title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
+      "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+      "description": "Microsoft researchers have discovered “Lazarus,” a backdoor technique that can reprogram dormant neurons in an AI model, causing an otherwise normal AI agent to execute malicious commands when a hidden trigger appears. The threat is especially serious for AI agents with tool or terminal access. A triggered model could quietly download and run attacker code, […] The post Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents appeared first on Microsoft Research .",
+      "published_at": "2026-11-10T20:52:56+00:00",
+      "category": "Research & enterprise"
+    },
+    {
+      "id": "01bfd4b4dce086ed7118f3f669d7fd15b492981aeca23824bfc7978adddb5c7b",
+      "source": "Microsoft Research",
+      "title": "Formally verifying agent-written full-stack web apps with PDD Kit",
+      "url": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+      "description": "AI agents can generate code at a scale that’s hard for humans to review line-by-line. PDD Kit helps ensure the code is doing what the developer intended by creating formal specifications and testing against them. It converts developer intent into a Verus specification, proves AI-generated code meets it for every input, and uses tests where proofs aren't practical. Developers review intent, not every line. The post Formally verifying agent-written full-stack web apps with PDD Kit appeared first on Microsoft Research .",
+      "published_at": "2026-11-05T16:00:00+00:00",
+      "category": "Research & enterprise"
+    }
+  ],
+  "impacts": [
+    {
+      "id": "10a6ee20a179396ac811a4701ab4f5334808dc466e956901d9b6a7391357141e",
+      "article_id": "57d2201612bda9e5e939d0ec8c8d4399f3ed63532cfe5ac8eda09a16ddf3f9bf",
+      "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of...",
+      "url": "https://www.anthropic.com/news/ipo-close",
+      "source": "Anthropic News",
+      "published_at": "2026-11-20T00:00:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "finance",
+          "name": "Finance",
+          "matched_terms": [
+            "investment bank"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Announcement — not proof of workplace adoption",
+      "review_status": "approved",
+      "created_at": "2026-12-21T20:14:16.041064+00:00"
+    },
+    {
+      "id": "a7b4951043aa26ecf6c8c918c9afda17414c0f61ed26576750cd19547a893920",
+      "article_id": "f0af412d7f7244e4438c41d03655d96857b87f8bf9c5c1264f1a4f35732863d9",
+      "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+      "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "source": "Microsoft Research",
+      "published_at": "2026-11-16T17:01:35+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "coding agent",
+            "coding"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-22T09:59:12.896176+00:00"
+    },
+    {
+      "id": "2ad230f501c09a4cf1b40d360ed687c936e1a1a1e2b27a4c457f2971596669ba",
+      "article_id": "d8c7edee1462a3a227c9ae592e9744ceb8b40c7b71bd61c4d6cc2164c009b91d",
+      "title": "Microsoft Research Focus – Edition #98",
+      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+      "source": "Microsoft Research",
+      "published_at": "2026-11-12T21:31:57+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "coding agent",
+            "coding"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-22T09:59:12.902776+00:00"
+    }
+  ]
+}
