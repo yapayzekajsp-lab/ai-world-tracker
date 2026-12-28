@@ -22,16 +22,16 @@
 <meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
 <div class="wrap">
 <header>
   <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
   <nav aria-label="Primary navigation">
-    <a href="index.html">Dashboard</a>
-    <a href="job-profile.html">Job Profiles</a>
-    <a href="daily-brief.html">Daily Brief</a>
-    <a href="impact-explorer.html">Impact Explorer</a>
-    <a class="active" href="methodology.html" aria-current="page">Methodology</a>
+    <a href="index.html" data-i18n="common.dashboard">Dashboard</a>
+    <a href="job-profile.html" data-i18n="common.jobs">Job Profiles</a>
+    <a href="daily-brief.html" data-i18n="common.dailyBrief">Daily Brief</a>
+    <a href="impact-explorer.html" data-i18n="common.impactExplorer">Impact Explorer</a>
+    <a class="active" href="methodology.html" aria-current="page" data-i18n="common.methodology">Methodology</a>
     <a href="monthly-brief.html" data-i18n="nav.managerBrief">Manager Brief (PDF)</a>
   </nav>
   <div class="lang-switch" data-lang-switch data-i18n-aria="common.language" aria-label="Language / Dil"></div>
@@ -58,8 +58,8 @@
 <section class="section">
   <h2 data-i18n="method.pipelineTitle">Daily automated pipeline (08:15 TRT / 05:15 UTC)</h2>
   <div class="card">
-    <div class="step"><div class="num">1</div><div><h3 data-i18n="method.step1Title">RSS / Atom collection & cleanup</h3><p data-i18n="method.step1Desc">Every day at <strong>05:15 UTC (08:15 TRT)</strong>, GitHub Actions fetches 9 official and research feeds using Python standard libraries only. HTML tags, arXiv RSS boilerplate prefixes, and inline LaTeX markers are cleaned automatically without altering currency values.</p></div></div>
-    <div class="step"><div class="num">2</div><div><h3 data-i18n="method.step2Title">Balanced curation</h3><p data-i18n="method.step2Desc">Up to 8 most recent entries per source are selected for <em>Daily Brief</em> so high-volume academic feeds (arXiv) do not drown out publisher announcements.</p></div></div>
+    <div class="step"><div class="num">1</div><div><h3 data-i18n="method.step1Title">RSS / Atom collection & cleanup</h3><p data-i18n="method.step1Desc">Every day at <strong>05:15 UTC (08:15 TRT)</strong>, GitHub Actions fetches 12 official and research feeds using Python standard libraries only. HTML tags, arXiv RSS boilerplate prefixes, and inline LaTeX markers are cleaned automatically without altering currency values.</p></div></div>
+    <div class="step"><div class="num">2</div><div><h3 data-i18n="method.step2Title">Balanced curation</h3><p data-i18n="method.step2Desc">Up to 8 most recent entries per source are selected for <em>Daily Brief</em> so high-volume academic feeds (arXiv) do not drown out publisher announcements. Stories from general technology feeds (Ars Technica, MIT Technology Review) are kept only when they explicitly mention AI.</p></div></div>
     <div class="step"><div class="num">3</div><div><h3 data-i18n="method.step3Title">High-confidence impact mapping</h3><p data-i18n="method.step3Desc">Titles and summaries are matched with plural-aware, case-sensitive acronym checks (e.g., <em>US</em> vs. pronoun <em>us</em>) and context exclusion masks (e.g., excluding <em>machine learning</em> from Education and <em>AI factory</em> from Manufacturing). Only <strong>strong multi-word phrase matches</strong> or corroborated multi-term hits are published to <em>Impact Explorer</em>, with matched terms displayed transparently.</p></div></div>
     <div class="step"><div class="num">4</div><div><h3 data-i18n="method.step4Title">UTC daily snapshot & publish</h3><p data-i18n="method.step4Desc">Snapshot counters update by UTC date without duplicating re-runs, and GitHub Pages redeploys automatically within seconds.</p></div></div>
   </div>
@@ -67,7 +67,7 @@
 
 <section class="section grid-equal-2">
   <div class="card">
-    <h2 data-i18n="method.sourcesTitle">9 tracked RSS sources</h2>
+    <h2 data-i18n="method.sourcesTitle">12 tracked RSS sources</h2>
     <ul class="clean">
       <li><a class="src" href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">OpenAI News</a> — official feed</li>
       <li><a class="src" href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic News</a> — community RSS mirror (no official Anthropic RSS)</li>
@@ -118,7 +118,7 @@
 
 <section class="newsletter" aria-label="Weekly newsletter">
   <div>
-    <div class="eyebrow" style="margin:0 0 5px">FREE WEEKLY DIGEST</div>
+    <div class="eyebrow" style="margin:0 0 5px" data-i18n="common.weeklyDigest">FREE WEEKLY DIGEST</div>
     <h3>AI World Tracker Weekly</h3>
     <p data-i18n="common.newsletterText">Get a crisp 5-minute weekly summary of verified AI signals across 14 occupations, sectors, and countries — delivered free on Substack.</p>
   </div>

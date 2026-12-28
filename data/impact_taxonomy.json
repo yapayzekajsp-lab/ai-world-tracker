@@ -285,7 +285,10 @@
         "ai factory",
         "ai factories",
         "token factory",
-        "inference factory"
+        "inference factory",
+        "narrative supply chain",
+        "software supply chain",
+        "supply chain attack"
       ],
       "keywords": [
         "manufacturing",
@@ -323,6 +326,11 @@
         "freight logistics",
         "logistics",
         "shipping"
+      ],
+      "exclude_phrases": [
+        "narrative supply chain",
+        "software supply chain",
+        "supply chain attack"
       ]
     },
     {

@@ -130,3 +130,18 @@ def clean_text(raw: str, is_arxiv: bool = False) -> str:
         is_arxiv = True
     s = strip_latex(s, aggressive=is_arxiv)
     return re.sub(r"\s+", " ", s).strip()
+
+
+# "AI" is matched case-sensitively; ambiguous words (agent, Gemini, robot) are left out on purpose.
+_AI_CASED_RE = re.compile(r"\bAIs?\b|\bA\.I\.|\bLLMs?\b|\bGPT\b|\bAGI\b|\bxAI\b|\bClaude\b|\bGrok\b")
+_AI_PHRASE_RE = re.compile(
+    r"\b(?:artificial intelligence|superintelligence|machine learning|deep learning|neural networks?|"
+    r"(?:large )?language models?|generative|chatbots?|chatgpt|openai|anthropic|deepmind|copilot|"
+    r"deepfakes?|vibe cod(?:ers?|ing))\b",
+    re.IGNORECASE,
+)
+
+
+def is_ai_related(text: str) -> bool:
+    """True when the text explicitly mentions AI; used for general-interest feeds."""
+    return bool(_AI_CASED_RE.search(text or "") or _AI_PHRASE_RE.search(text or ""))

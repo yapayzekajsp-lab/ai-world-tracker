@@ -111,6 +111,33 @@ def filter_high_confidence(items):
     return out
 
 
+def revalidate_impact(record, tax):
+    """Re-check a stored record against the current taxonomy and confidence rule.
+
+    Only matched terms are stored, not the article body, so a term is dropped when it left the
+    taxonomy or when the title only uses it inside an excluded phrase. Returns None when no
+    occupation or sector link survives.
+    """
+    title = record.get("title") or ""
+    out = dict(record)
+    for group in ("occupations", "sectors"):
+        entries = {e["id"]: e for e in tax.get(group, [])}
+        kept = []
+        for item in record.get(group) or []:
+            entry = entries.get(item.get("id"))
+            if not entry:
+                continue
+            keywords = {k.lower() for k in entry.get("keywords", [])}
+            stored = [t for t in item.get("matched_terms") or [] if t.lower() in keywords]
+            excluded = set(hits(title, stored)) - set(hits(title, stored, entry.get("exclude_phrases")))
+            terms = [t for t in stored if t not in excluded]
+            if terms:
+                strong = any(len(tokens(t)) > 1 for t in terms)
+                kept.append({**item, "matched_terms": terms, "match_strength": "strong" if strong else "single-term"})
+        out[group] = filter_high_confidence(kept)
+    return out if out["occupations"] or out["sectors"] else None
+
+
 def classify(text):
     groups = [
         ("Task automation signal", ["automation", "automate", "automated", "fully automated", "replace manual"]),

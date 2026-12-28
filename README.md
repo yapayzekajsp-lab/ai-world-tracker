@@ -23,8 +23,15 @@ Open:
 - `http://localhost:8000/site/daily-brief.html` — approved news
 - `http://localhost:8000/site/impact-explorer.html` — approved impact mappings
 
+## Tests
+```bash
+python -m unittest discover tests
+```
+
 ## What the daily counter means
-- Approved stories today: number of editorially approved articles with a publication/collection date on the snapshot date.
+- Stories per day: curated articles published on that UTC date. Finished days are recounted on each run; the running day is marked `news_complete: false`, and the dashboard headline shows the last finished day.
+- General technology feeds flagged `ai_filter` in `data/sources.json` only contribute stories that explicitly mention AI.
+- Stored impact records are re-checked against the current taxonomy on every run, so retired keywords do not linger.
 - Approved impact records: number of reviewed mappings associated with that date.
 - Occupation/sector/country topics: distinct entities mentioned in those approved mappings.
 - These are editorial activity/topic counters, NOT the share of work automated, job displacement, or national AI adoption.

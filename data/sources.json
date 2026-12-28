@@ -55,6 +55,7 @@
   },
   {
     "id": "mit_technology_review",
+    "ai_filter": true,
     "name": "MIT Technology Review AI",
     "url": "https://www.technologyreview.com/feed/",
     "category": "Industry & policy"
@@ -67,6 +68,7 @@
   },
   {
     "id": "ars_technica",
+    "ai_filter": true,
     "name": "Ars Technica",
     "url": "https://arstechnica.com/feed/",
     "category": "General technology"

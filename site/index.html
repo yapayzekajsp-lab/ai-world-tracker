@@ -46,7 +46,7 @@
     <div class="muted" id="updated" style="font-size:12px" aria-live="polite">Loading latest snapshot…</div>
 
     <div class="hero-picker">
-      <label class="eyebrow" for="heroJobInput" style="color:var(--muted);display:block;margin:14px 0 5px">Select your occupation / Mesleğini seç</label>
+      <label class="eyebrow" for="heroJobInput" style="color:var(--muted);display:block;margin:14px 0 5px" data-i18n="index.pickerLabel">SELECT YOUR OCCUPATION</label>
       <div class="picker">
         <input id="heroJobInput" class="picker-input" type="text" role="combobox" aria-expanded="false" aria-controls="heroJobList" autocomplete="off" placeholder="Search occupation…" data-i18n-placeholder="index.heroPlaceholder" data-quick-search>
         <div id="heroJobList" class="picker-list" role="listbox" hidden></div>
@@ -58,7 +58,7 @@
     <div id="weekBadges" class="week-badges" aria-live="polite"></div>
   </div>
   <div class="counter">
-    <small>TRACKED OCCUPATION COVERAGE</small>
+    <small data-i18n="index.counterLabel">TRACKED OCCUPATION COVERAGE</small>
     <strong id="covCount">— / 14</strong>
     <div class="cov-meta" id="covPct">Calculating live coverage…</div>
     <div class="cov-bar" role="progressbar" aria-label="Occupation coverage progress" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="covBar"><div class="cov-fill" id="covFill"></div></div>
@@ -69,7 +69,7 @@
 <div class="notice" role="note" data-i18n="index.notice">Counters track curated news and high-confidence topic mentions, not actual automation rates or job losses. A country or job mention alone does not prove workplace adoption.</div>
 
 <section class="metrics" aria-label="Key metrics">
-  <div class="metric"><label data-i18n="index.storiesToday">STORIES TODAY</label><b id="mNews">—</b><small data-i18n="index.publishedToday">Published today (UTC)</small></div>
+  <div class="metric"><label data-i18n="index.storiesToday">STORIES, LAST FULL DAY</label><b id="mNews">—</b><small id="mNewsDate">—</small></div>
   <div class="metric"><label data-i18n="index.curatedStories">CURATED STORIES</label><b id="mTotalNews">—</b><small data-i18n="index.inDailyBrief">In Daily Brief</small></div>
   <div class="metric"><label data-i18n="index.impactRecords">IMPACT RECORDS</label><b id="mImpact">—</b><small data-i18n="index.linkedEvidence">Linked evidence cards</small></div>
   <div class="metric"><label data-i18n="index.jobTopics">JOB TOPICS</label><b id="mJobs">—</b><small data-i18n="index.ofTracked">Of 14 tracked</small></div>
@@ -100,7 +100,7 @@
   <div class="panel" data-reveal>
     <h2 data-i18n="index.occupationExplorer">Occupation explorer</h2>
     <p style="font-size:12px" data-i18n="index.occupationExplorerDesc">Search all 14 tracked occupations to inspect tasks, skills, and linked evidence.</p>
-    <label class="sr-only" for="jobSearch" data-i18n-aria="index.occupationExplorerDesc">Search tracked occupations</label>
+    <label class="sr-only" for="jobSearch" data-i18n="index.occupationExplorerDesc">Search tracked occupations</label>
     <input class="search" type="search" id="jobSearch" placeholder="Search a job… (e.g. HR specialist, Accountant)" data-i18n-placeholder="index.searchJobPlaceholder" data-quick-search>
     <div id="jobList" style="margin-top:8px" aria-live="polite"></div>
   </div>
@@ -118,7 +118,7 @@
     <div><h2 data-i18n="index.heatmapTitle">Occupation × Sector heatmap</h2><p data-i18n="index.heatmapDesc">Cell colour shows the number of approved impact records linking that occupation and sector. Click a cell to open its evidence in Impact Explorer.</p></div>
   </div>
   <div id="heatmap" class="heatmap-scroll"><div class="empty">Loading heatmap…</div></div>
-  <div class="heatmap-legend"><span data-i18n="index.heatmapLegend">More records → darker</span><span class="heatmap-scale" id="heatmapScale" aria-hidden="true"></span></div>
+  <div class="heatmap-legend"><span data-i18n="index.heatmapLegend">Fewer → more records</span><span class="heatmap-scale" id="heatmapScale" aria-hidden="true"></span></div>
 </section>
 
 <section class="section" data-reveal>
@@ -146,7 +146,7 @@
   <p class="scroll-hint" data-i18n="index.swipeHint">Swipe horizontally to view all columns →</p>
   <div class="panel table-wrap">
     <table class="history">
-      <thead><tr><th data-i18n="index.tableDate">DATE</th><th data-i18n="index.tableStories">STORIES TODAY</th><th data-i18n="index.tableImpacts">IMPACT RECORDS</th><th data-i18n="index.tableJobs">JOB TOPICS</th><th data-i18n="index.tableSectors">SECTOR TOPICS</th><th data-i18n="index.tableCountries">COUNTRY MENTIONS</th></tr></thead>
+      <thead><tr><th data-i18n="index.tableDate">DATE</th><th data-i18n="index.tableStories">STORIES</th><th data-i18n="index.tableImpacts">IMPACT RECORDS</th><th data-i18n="index.tableJobs">JOB TOPICS</th><th data-i18n="index.tableSectors">SECTOR TOPICS</th><th data-i18n="index.tableCountries">COUNTRY MENTIONS</th></tr></thead>
       <tbody id="history"></tbody>
     </table>
   </div>
@@ -278,7 +278,10 @@
   function renderMetrics() {
     var last = snapshots.length ? snapshots[snapshots.length - 1] : null;
     $("updated").textContent = last ? t("index.updated", { date: last.snapshot_date }) : t("index.updatedReady");
-    AWTUI.animateCount($("mNews"), last ? Number(last.approved_news_count) || 0 : 0, 500);
+    // The daily run happens early in the UTC day, so the headline uses the last finished day.
+    var fullDay = snapshots.filter(function (s) { return s.news_complete !== false; }).pop() || last;
+    AWTUI.animateCount($("mNews"), fullDay ? Number(fullDay.approved_news_count) || 0 : 0, 500);
+    $("mNewsDate").textContent = fullDay ? t("index.publishedToday", { date: fullDay.snapshot_date }) : "—";
     AWTUI.animateCount($("mTotalNews"), articles.length, 500);
     AWTUI.animateCount($("mImpact"), last ? Number(last.approved_impact_count) || 0 : impacts.length, 500);
     AWTUI.animateCount($("mJobs"), last ? Number(last.occupation_topics_count) || 0 : 0, 500);
@@ -300,8 +303,12 @@
     renderBars($("chartSrc"), countMap(srcLabels), "blue", false);
 
     $("history").innerHTML = snapshots.slice().reverse().map(function (s) {
-      return "<tr><td>" + esc(s.snapshot_date) + "</td><td>" + esc(s.approved_news_count) + "</td><td>" + esc(s.approved_impact_count) + "</td><td>" + esc(s.occupation_topics_count) + "</td><td>" + esc(s.sector_topics_count) + "</td><td>" + esc(s.country_mentions_count) + "</td></tr>";
+      return "<tr><td>" + esc(s.snapshot_date) + "</td><td>" + esc(s.approved_news_count) + runningNote(s) + "</td><td>" + esc(s.approved_impact_count) + "</td><td>" + esc(s.occupation_topics_count) + "</td><td>" + esc(s.sector_topics_count) + "</td><td>" + esc(s.country_mentions_count) + "</td></tr>";
     }).join("") || '<tr><td colspan="6">' + esc(t("index.noSnapshots")) + '</td></tr>';
+  }
+
+  function runningNote(s) {
+    return s.news_complete === false ? " (" + esc(t("index.dayRunning")) + ")" : "";
   }
 
   function renderBars(el, entries, colorClass, linkJobs) {
@@ -334,7 +341,7 @@
     input.setAttribute("aria-expanded", "true");
     Array.prototype.forEach.call(list.querySelectorAll(".picker-option"), function (btn) {
       btn.addEventListener("click", function () {
-        var occ = taxonomy.occupations[Number(btn.dataset.index)];
+        var occ = pickerItems[Number(btn.dataset.index)];
         if (occ) selectOccupation(occ);
       });
     });
@@ -343,8 +350,8 @@
   function renderPicker() {
     var input = $("heroJobInput");
     if (!input.value && heroOcc) input.value = heroOcc.name;
-    if (input.value === (heroOcc && heroOcc.name)) renderPickerList("", false);
-    else renderPickerList(input.value, false);
+    // Refresh the options only while the list is open; rendering the page must not open it.
+    if (!$("heroJobList").hidden) renderPickerList(heroOcc && input.value === heroOcc.name ? "" : input.value, false);
   }
 
   function selectOccupation(occ) {
@@ -431,9 +438,9 @@
     var matches = Array.from(matchSet);
 
     $("weekBadges").innerHTML =
-      '<div class="week-badge"><strong>' + totalNew + '</strong><span data-i18n="index.newStoriesSignals">New stories / signals this week</span><small>' + esc(t("index.weekNews", { n: weekNews.length })) + " · " + esc(t("index.weekSignals", { n: weekImpacts.length })) + "</small></div>" +
-      '<div class="week-badge"><strong>' + (topSource ? esc(topSource[0]) : "—") + '</strong><span data-i18n="index.mostActiveSource">Most active source</span><small>' + (topSource ? esc(t("index.weekNews", { n: topSource[1] })) : esc(t("index.noWeekNews"))) + "</small></div>" +
-      '<div class="week-badge"><strong>' + matches.length + '</strong><span data-i18n="index.newCountrySector">New country / sector matches</span><small>' + (matches.length ? esc(matches.slice(0, 3).join(" · ")) : esc(t("index.noNewCountrySector"))) + "</small></div>";
+      '<div class="week-badge"><strong>' + totalNew + '</strong><span>' + esc(t("index.newStoriesSignals")) + '</span><small>' + esc(t("index.weekNews", { n: weekNews.length })) + " · " + esc(t("index.weekSignals", { n: weekImpacts.length })) + "</small></div>" +
+      '<div class="week-badge"><strong>' + (topSource ? esc(topSource[0]) : "—") + '</strong><span>' + esc(t("index.mostActiveSource")) + '</span><small>' + (topSource ? esc(t("index.weekNews", { n: topSource[1] })) : esc(t("index.noWeekNews"))) + "</small></div>" +
+      '<div class="week-badge"><strong>' + matches.length + '</strong><span>' + esc(t("index.newCountrySector")) + '</span><small>' + (matches.length ? esc(matches.slice(0, 3).join(" · ")) : esc(t("index.noNewCountrySector"))) + "</small></div>";
   }
 
   function highlightCards() {
@@ -727,7 +734,7 @@
         var prev = i > 0 ? Number(data[i - 1].approved_impact_count) || 0 : null;
         var cur = Number(d.approved_impact_count) || 0;
         var delta = prev === null ? "—" : (cur >= prev ? "+" + (cur - prev) : String(cur - prev));
-        tooltip.innerHTML = "<strong>" + esc(d.snapshot_date) + "</strong><br>" + esc(t("index.tooltipNews")) + ": " + (Number(d.approved_news_count) || 0) + "<br>" + esc(t("index.tooltipImpacts")) + ": " + cur + " (" + esc(delta) + ")";
+        tooltip.innerHTML = "<strong>" + esc(d.snapshot_date) + "</strong><br>" + esc(t("index.tooltipNews")) + ": " + (Number(d.approved_news_count) || 0) + runningNote(d) + "<br>" + esc(t("index.tooltipImpacts")) + ": " + cur + " (" + esc(delta) + ")";
         tooltip.hidden = false;
         var wrapRect = wrap.getBoundingClientRect();
         var rectRect = rect.getBoundingClientRect();
