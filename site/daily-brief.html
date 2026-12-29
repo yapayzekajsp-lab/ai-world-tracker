@@ -25,7 +25,7 @@
 <a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
 <div class="wrap">
 <header>
-  <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
+  <a class="brand" href="index.html">AI World Tracker</a>
   <nav aria-label="Primary navigation">
     <a href="dashboard.html" data-i18n="common.dashboard">Dashboard</a>
     <a href="job-profile.html" data-i18n="common.jobs">Job Profiles</a>
@@ -38,9 +38,11 @@
 </header>
 
 <main id="main-content">
+<div class="band">
 <div class="eyebrow" data-i18n="brief.eyebrow">Balanced feed · 12 trusted publishers</div>
 <h1 data-i18n-html="brief.h1">Daily AI <em>Brief</em></h1>
 <p id="status" aria-live="polite">Loading curated stories…</p>
+</div>
 
 <section class="top-stats-3" aria-label="Brief summary">
   <div class="panel stat"><label data-i18n="brief.showing">SHOWING</label><b id="sCount">—</b></div>
@@ -176,7 +178,7 @@ function render(){
     const mono = AWTUI.sourceMonogram(x.source);
     const why = desc ? (desc.length > 240 ? desc.slice(0, 240) + "…" : desc) : t("brief.whyNoSummary");
     return `<article class="card card-flex"><div>
-      <div class="meta-row"><span class="monogram">${esc(mono)}</span><span class="badge">${esc(x.source || "Source")}</span><span class="muted" style="font-size:11.5px">${esc(AWTUI.formatDate(x.published_at))}</span></div>
+      <div class="meta-row"><span class="monogram">${esc(mono)}</span><span class="badge">${esc(x.source || "Source")}</span><span class="muted" style="font-size:14px">${esc(AWTUI.formatDate(x.published_at))}</span></div>
       <div style="margin:8px 0 6px"><span class="type-label ${kind === "research" ? "research" : kind === "product" ? "product" : ""}">${esc(label)}</span></div>
       <h3>${esc(x.title)}</h3>
       <p class="why-matters">${esc(why)}</p>

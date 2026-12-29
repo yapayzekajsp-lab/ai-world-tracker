@@ -19,27 +19,27 @@
   <meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .brief-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 18px 0 16px; }
+    .brief-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
     .brief-toolbar { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .brief-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px; }
     .brief-metrics .metric { padding: 14px; }
     .brief-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .bar-list { display: grid; gap: 10px; }
-    .bar-row { display: grid; grid-template-columns: minmax(120px, 180px) 1fr 48px; gap: 10px; align-items: center; font-size: 12px; }
-    a.bar-label { color: var(--mint); }
+    .bar-row { display: grid; grid-template-columns: minmax(120px, 180px) 1fr 48px; gap: 10px; align-items: center; font-size: 13.5px; }
+    a.bar-label { color: var(--accent); }
     .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bar-track { height: 12px; background: var(--panel2); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--mint); border-radius: 999px; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
     .bar-value { text-align: right; font-variant-numeric: tabular-nums; }
     .brief-signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .signal-card h3 { margin: 6px 0 8px; font-size: 18px; }
-    .signal-card p { font-size: 13px; color: var(--muted); }
+    .signal-card p { font-size: 14px; color: var(--muted); }
     .signal-card .source-link { margin-top: 10px; }
     .brief-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
     .source-list { display: grid; gap: 8px; }
-    .source-item { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
-    .source-item a { color: var(--mint); }
-    .brief-small { font-size: 12px; color: var(--muted); }
+    .source-item { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+    .source-item a { color: var(--accent); }
+    .brief-small { font-size: 13.5px; color: var(--muted); }
     @media (max-width: 920px) {
       .brief-hero { flex-direction: column; align-items: stretch; }
       .brief-toolbar { align-items: stretch; }
@@ -60,6 +60,17 @@
       body.monthly-brief .brief-signals { grid-template-columns: repeat(3, 1fr); }
       body.monthly-brief .panel { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
       body.monthly-brief .bar-row { font-size: 9pt; }
+      body.monthly-brief { font-size: 9.5pt; }
+      body.monthly-brief .band { background: none; box-shadow: none; clip-path: none; padding: 0; }
+      body.monthly-brief h1 { font-size: 24pt; margin: 2px 0 6px; }
+      body.monthly-brief h2 { font-size: 13pt; }
+      body.monthly-brief p, body.monthly-brief .lead { font-size: 9.5pt; margin-bottom: 4px; }
+      body.monthly-brief .signal-card h3 { font-size: 11pt; }
+      body.monthly-brief .signal-card p { -webkit-line-clamp: 6; }
+      body.monthly-brief .panel, body.monthly-brief .metric { padding: 9px; }
+      body.monthly-brief .metric b { font-size: 17pt; margin: 2px 0 0; }
+      body.monthly-brief .bar-list { gap: 3px; }
+      body.monthly-brief .brief-charts, body.monthly-brief .brief-signals, body.monthly-brief .brief-bottom { margin-block: 10px; }
       @page { size: A4; margin: 12mm; }
     }
   </style>
@@ -68,7 +79,7 @@
 <a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
 <div class="wrap">
   <header>
-    <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
+    <a class="brand" href="index.html">AI World Tracker</a>
     <nav aria-label="Primary navigation">
       <a href="dashboard.html" data-i18n="common.dashboard">Dashboard</a>
       <a href="job-profile.html" data-i18n="common.jobs">Job Profiles</a>
@@ -82,7 +93,7 @@
   </header>
 
   <main id="main-content">
-    <section class="brief-hero">
+    <section class="brief-hero band">
       <div>
         <div class="eyebrow" data-i18n="common.weeklyDigest">FREE WEEKLY DIGEST</div>
         <h1 id="briefTitle">AI Workplace Snapshot</h1>
