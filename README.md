@@ -19,7 +19,9 @@ python -m http.server 8000
 ```
 
 Open:
-- `http://localhost:8000/site/index.html` — daily counter and history
+- `http://localhost:8000/site/index.html` — interactive home page: split an occupation's tasks between AI and yourself
+- `http://localhost:8000/site/tr/` and `/site/jobs/` — Turkish home page and occupation pages; run `python scripts/build_pages.py` first (the deploy workflow does this itself)
+- `http://localhost:8000/site/dashboard.html` — daily counter and history
 - `http://localhost:8000/site/daily-brief.html` — approved news
 - `http://localhost:8000/site/impact-explorer.html` — approved impact mappings
 

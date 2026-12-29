@@ -5,11 +5,11 @@
   var DEFAULT_LANG = "en";
   var I18N = {
     en: {
-      "meta.titleIndex": "AI World Tracker — Dashboard",
-      "meta.titleJob": "AI World Tracker — Occupation Profile",
-      "meta.titleBrief": "AI World Tracker — Daily Brief",
-      "meta.titleExplorer": "AI World Tracker — Impact Explorer",
-      "meta.titleMethodology": "AI World Tracker — Methodology",
+      "meta.titleIndex": "AI News and Jobs Dashboard | AI World Tracker",
+      "meta.titleJob": "AI and Your Job: 14 Occupation Profiles | AI World Tracker",
+      "meta.titleBrief": "Daily AI News Brief | AI World Tracker",
+      "meta.titleExplorer": "AI Impact by Occupation, Sector and Country | AI World Tracker",
+      "meta.titleMethodology": "Methodology and Sources | AI World Tracker",
 
       "common.skip": "Skip to main content",
       "common.dashboard": "Dashboard",
@@ -267,8 +267,8 @@
       "method.what4": "Rule-based topic matches are discovery signals, not causal or economic estimates.",
       "method.what5": "<strong>Open code:</strong> Anyone can inspect the full pipeline, taxonomy, and update history in the public GitHub repository.",
       "method.occupationsDesc": "Select any role to inspect monitored tasks, skills, and linked evidence:",
-      "meta.titleMonthly": "AI World Tracker — Manager Brief (PDF)",
-      "meta.titleSelfCheck": "AI World Tracker — Role Self-Check",
+      "meta.titleMonthly": "Monthly AI Brief for Managers (PDF) | AI World Tracker",
+      "meta.titleSelfCheck": "30-Second AI Role Self-Check | AI World Tracker",
       "nav.managerBrief": "Manager Brief (PDF)",
       "nav.selfCheck": "Self-Check",
       "pro.eyebrow": "PRO / WEEKLY DEEP BRIEF",
@@ -358,11 +358,11 @@
       "selfcheck.eyebrow": "30-SECOND ROLE SELF-CHECK",
     },
     tr: {
-      "meta.titleIndex": "AI World Tracker — İş Paneli",
-      "meta.titleJob": "AI World Tracker — Meslek Profili",
-      "meta.titleBrief": "AI World Tracker — Günlük Brifing",
-      "meta.titleExplorer": "AI World Tracker — Etki Keşifçisi",
-      "meta.titleMethodology": "AI World Tracker — Yöntem",
+      "meta.titleIndex": "Yapay Zekâ Haberleri ve Meslekler Paneli | AI World Tracker",
+      "meta.titleJob": "Yapay Zekâ ve Meslekler: 14 Meslek Profili | AI World Tracker",
+      "meta.titleBrief": "Günlük Yapay Zekâ Haberleri | AI World Tracker",
+      "meta.titleExplorer": "Mesleğe, Sektöre ve Ülkeye Göre Yapay Zekâ Haberleri | AI World Tracker",
+      "meta.titleMethodology": "Yöntem ve Kaynaklar | AI World Tracker",
 
       "common.skip": "İçeriğa atla",
       "common.dashboard": "Gösterge Paneli",
@@ -619,8 +619,8 @@
       "method.what4": "Kural tabanlı konu eşleşmeleri keşif sinyalidir; nedensel veya ekonomik tahmin değildir.",
       "method.what5": "<strong>Açık kod:</strong> İşlem hattının tamamını, taksonomiyi ve güncelleme geçmişini herkese açık GitHub deposunda inceleyebilirsiniz.",
       "method.occupationsDesc": "İzlenen görevleri, becerileri ve bağlı kanıtları görmek için bir meslek seçin:",
-      "meta.titleMonthly": "AI World Tracker — Yönetici Özeti (PDF)",
-      "meta.titleSelfCheck": "AI World Tracker — Öz Değerlendirme",
+      "meta.titleMonthly": "Yöneticiler için Aylık Yapay Zekâ Özeti (PDF) | AI World Tracker",
+      "meta.titleSelfCheck": "30 Saniyede Mesleğin ve Yapay Zekâ | AI World Tracker",
       "nav.managerBrief": "Yönetici Özeti (PDF)",
       "nav.selfCheck": "Öz Değerlendirme",
       "pro.eyebrow": "PRO / HAFTALIK DERİN ANALİZ",
@@ -715,9 +715,20 @@
     return I18N[lang] ? lang : DEFAULT_LANG;
   }
 
+  function browserLang() {
+    return /^tr\b/i.test(navigator.language || "") ? "tr" : DEFAULT_LANG;
+  }
+
+  // Pages generated for one language say so in <html data-lang>; their
+  // counterpart in the other language is in data-alt.
+  function pageLang() {
+    return document.documentElement.getAttribute("data-lang");
+  }
+
   function getLang() {
+    if (pageLang()) return supported(pageLang());
     try {
-      return supported(localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG);
+      return supported(localStorage.getItem(STORAGE_KEY) || browserLang());
     } catch (e) {
       return DEFAULT_LANG;
     }
@@ -726,6 +737,10 @@
   function setLang(lang) {
     var next = supported(lang);
     try { localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignore */ }
+    if (pageLang() && pageLang() !== next) {
+      location.href = document.documentElement.getAttribute("data-alt") + location.search;
+      return;
+    }
     applyI18n();
   }
 
@@ -802,6 +817,9 @@
   }
 
   function init() {
+    try {
+      if (pageLang() && !localStorage.getItem(STORAGE_KEY)) localStorage.setItem(STORAGE_KEY, pageLang());
+    } catch (e) { /* ignore */ }
     buildLangSwitch();
     applyI18n();
   }
