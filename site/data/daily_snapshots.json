@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T06:13:39.318054+00:00",
+  "generated_at": "2026-12-29T06:38:57.485372+00:00",
   "definition": {
     "approved_news_count": "Merged curated news published on this date (UTC). Recounted after the day ends; news_complete is false while the day is running.",
     "approved_impact_count": "All merged high-confidence impact records as of this snapshot.",
@@ -18,7 +18,8 @@
       "country_mentions_count": 4,
       "category_breakdown": {},
       "created_at": "2026-12-19T21:17:52.411273+00:00",
-      "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc"
+      "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc",
+      "news_complete": true
     },
     {
       "snapshot_date": "2026-12-20",
@@ -29,20 +30,26 @@
       "country_mentions_count": 4,
       "category_breakdown": {},
       "created_at": "2026-12-20T05:49:42.158879+00:00",
-      "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc"
+      "definition_version": "v3-merged-daily-news-cumulative-approved-impacts-utc",
+      "news_complete": true
     },
     {
       "snapshot_date": "2026-12-21",
-      "approved_news_count": 16,
+      "approved_news_count": 21,
       "approved_impact_count": 14,
       "occupation_topics_count": 3,
       "sector_topics_count": 7,
       "country_mentions_count": 4,
       "category_breakdown": {
-        "Research papers": 16
+        "General technology": 3,
+        "Business & startups": 8,
+        "Industry & policy": 1,
+        "Open source & tools": 2,
+        "Models & research": 7
       },
       "created_at": "2026-12-21T20:14:16.041064+00:00",
-      "definition_version": "v4-clean-text-case-aware-high-confidence-utc"
+      "definition_version": "v4-clean-text-case-aware-high-confidence-utc",
+      "news_complete": true
     },
     {
       "snapshot_date": "2026-12-22",
@@ -141,13 +148,29 @@
     },
     {
       "snapshot_date": "2026-12-28",
+      "approved_news_count": 5,
+      "approved_impact_count": 24,
+      "occupation_topics_count": 4,
+      "sector_topics_count": 8,
+      "country_mentions_count": 6,
+      "category_breakdown": {
+        "Business & startups": 3,
+        "Models & research": 1,
+        "General technology": 1
+      },
+      "created_at": "2026-12-28T06:13:39.318054+00:00",
+      "definition_version": "v5-ai-filter-revalidated-recounted-days-utc",
+      "news_complete": true
+    },
+    {
+      "snapshot_date": "2026-12-29",
       "approved_news_count": 0,
       "approved_impact_count": 24,
       "occupation_topics_count": 4,
       "sector_topics_count": 8,
       "country_mentions_count": 6,
       "category_breakdown": {},
-      "created_at": "2026-12-28T06:13:39.318054+00:00",
+      "created_at": "2026-12-29T06:38:57.485372+00:00",
       "definition_version": "v5-ai-filter-revalidated-recounted-days-utc",
       "news_complete": false
     }

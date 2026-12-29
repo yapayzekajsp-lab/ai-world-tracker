@@ -2,6 +2,51 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "be8018a984d1dce76ae1b2eaf974bb2473548fab654b3a6277ccbd5de4cc5d46",
+      "source": "TechCrunch AI",
+      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "description": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+      "published_at": "2026-12-28T22:30:28+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "cdf6ead6f372b71df704fa9bd282b0e0efd8c16cbde09363b172d9a0b9fb587e",
+      "source": "TechCrunch AI",
+      "title": "Can a word-guessing game keep AI under control?",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "description": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "published_at": "2026-12-28T21:27:00+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "0bcc466ada936e401c46405cdcf34906fb31db91f2e422498a0777a30ea57273",
+      "source": "TechCrunch AI",
+      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "description": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+      "published_at": "2026-12-28T20:33:01+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "2f673b7b2e0ce0c0ba835898f8eb5f16385f6ec32a4d115eff88670e248517d8",
+      "source": "Google AI Blog",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "description": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
+      "published_at": "2026-12-28T16:00:00+00:00",
+      "category": "Models & research"
+    },
+    {
+      "id": "6b581eff2a3fbc395ab95bbad4ce9fd05f3f7a5a65ee2496a665611707386b9a",
+      "source": "Ars Technica",
+      "title": "2026 was the year that AI changed security forever",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "description": "The good, the bad, and the hype of AI's role in today's security regimens.",
+      "published_at": "2026-12-28T13:00:38+00:00",
+      "category": "General technology"
+    },
+    {
       "id": "b4a4a4c4f96a2456a504b3a1f4f0d8b4771f0716d23675a90a864ad891db0dda",
       "source": "TechCrunch AI",
       "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
@@ -42,7 +87,7 @@
       "source": "TechCrunch AI",
       "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
       "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-      "description": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
+      "description": "Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
       "published_at": "2026-12-26T21:30:32+00:00",
       "category": "Business & startups"
     },
