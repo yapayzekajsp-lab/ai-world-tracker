@@ -220,8 +220,8 @@
   function barRow(label, value, max, href) {
     const width = max ? Math.max(4, Math.round((value / max) * 100)) : 0;
     const labelNode = href
-      ? '<a class="bar-label" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>'
-      : '<span class="bar-label">' + esc(label) + '</span>';
+      ? '<a class="bar-label" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(window.AWT.label(label)) + '</a>'
+      : '<span class="bar-label">' + esc(window.AWT.label(label)) + '</span>';
     return '<div class="bar-row">' + labelNode +
       '<div class="bar-track"><div class="bar-fill" style="width:' + width + '%"></div></div>' +
       '<span class="bar-value">' + value + '</span></div>';

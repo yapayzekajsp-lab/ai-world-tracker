@@ -172,7 +172,7 @@ function populateSelect(){
   Object.entries(profiles).forEach(([key,p])=>{
     const o=document.createElement("option");
     o.value=key;
-    o.textContent=p.name;
+    o.textContent=window.AWT.label(p.name);
     select.appendChild(o);
   });
 }
@@ -180,19 +180,18 @@ function populateSelect(){
 function renderTaskImpact(p){
   const list=document.getElementById("taskImpactList");
   if(!list) return;
-  list.innerHTML=(p.tasks||[]).map(([name])=>{
-    const code=(p.taskImpact&&p.taskImpact[name])||"human";
+  list.innerHTML=p.tasks.map(({name,impact:code})=>{
     const label=code==="human"?t("job.human"):t("job.accelerated");
     return `<div class="task-impact-row"><span class="task-impact-name">${esc(name)}</span><span class="badge ${code==="human"?"human":"accelerated"}">${esc(label)}</span></div>`;
   }).join("");
 }
 
-function renderPlan(p){
+function renderPlan(p,name){
   const host=document.getElementById("actionPlan");
   if(!host) return;
-  const firstTask=p.tasks&&p.tasks[0]?p.tasks[0][0]:"";
-  const firstSkill=p.skills&&p.skills[0]?p.skills[0][0]:"";
-  const jobUrl="self-check.html?job="+encodeURIComponent(p.name);
+  const firstTask=p.tasks[0]?p.tasks[0].name:"";
+  const firstSkill=p.skills[0]?p.skills[0][0]:"";
+  const jobUrl="self-check.html?job="+encodeURIComponent(name);
   host.innerHTML=
     '<div class="plan-grid">' +
       '<div class="plan-week"><h3>'+esc(t("job.planWeek1Title"))+'</h3><p>'+esc(t("job.planWeek1Text",{task:firstTask,skill:firstSkill}))+'</p></div>' +
@@ -212,19 +211,21 @@ function renderTaskList(container, items){
 function render(updateUrl=false){
   if(!Object.keys(profiles).length) return;
   const key=select.value,
-        p=profiles[key]||profiles.research_scientist;
+        p=profiles[key]||profiles.research_scientist,
+        v=window.AWT.profileView(p);
   if(updateUrl){
     const url=new URL(location.href);
     url.searchParams.set("job",p.name);
     history.replaceState(null,"",url.toString());
   }
-  document.title=`AI World Tracker — ${p.name}`;
-  title.textContent=p.name;
-  summary.textContent=p.summary;
-  renderTaskList(tasksList,p.tasks);
-  renderTaskList(skillsList,p.skills);
-  renderTaskImpact(p);
-  renderPlan(p);
+  Array.from(select.options).forEach(o=>{o.textContent=window.AWT.label(profiles[o.value].name);});
+  document.title=`${v.name} | AI World Tracker`;
+  title.textContent=v.name;
+  summary.textContent=v.summary;
+  renderTaskList(tasksList,v.tasks.map(x=>[x.name,x.text]));
+  renderTaskList(skillsList,v.skills);
+  renderTaskImpact(v);
+  renderPlan(v,p.name);
 
   const found=records.filter(r=>{
     let a=r.occupations;
@@ -246,7 +247,7 @@ function render(updateUrl=false){
   const url = "https://yapayzekajsp-lab.github.io/ai-world-tracker/job-profile.html?job=" + encodeURIComponent(p.name);
   const sourceCount = new Set(found.map(x=>x.source||"").filter(Boolean)).size;
   const summaryText = window.AWT.getLang() === "tr"
-    ? p.name + " için AI World Tracker özeti: " + found.length + " kayıt, " + sourceCount + " kaynak — " + url
+    ? v.name + " için AI World Tracker özeti: " + found.length + " kayıt, " + sourceCount + " kaynak — " + url
     : "AI World Tracker summary for " + p.name + ": " + found.length + " records, " + sourceCount + " sources — " + url;
   const shares = AWTUI.shareUrls(url, summaryText);
   const actions = document.getElementById("profileActions");
@@ -272,8 +273,8 @@ function render(updateUrl=false){
 
   const subTitle = document.getElementById("substackTitle");
   const subText = document.getElementById("substackText");
-  if (subTitle) subTitle.textContent = t("job.substackTitle", {occupation: p.name});
-  if (subText) subText.textContent = t("job.substackText", {occupation: p.name});
+  if (subTitle) subTitle.textContent = t("job.substackTitle", {occupation: v.name});
+  if (subText) subText.textContent = t("job.substackText", {occupation: v.name});
 
   if(!found.length){
     evidence.innerHTML='<div class="empty">' + esc(t("job.noEvidence")) + '</div>';
@@ -283,7 +284,7 @@ function render(updateUrl=false){
     const occMatch=(Array.isArray(r.occupations)?r.occupations:[]).find(x=>norm(x.id)===norm(key)||norm(x.name)===norm(p.name));
     const terms=(occMatch&&Array.isArray(occMatch.matched_terms))?occMatch.matched_terms:[];
     const matchNote=terms.length?`<div class="match-note" style="margin:0 0 8px">${esc(t("job.matchTerms"))}: ${esc(terms.join(", "))}</div>`:"";
-    return `<article class="story"><div class="eyebrow">${esc(r.impact_type||t("job.genericImpact"))} · ${esc(r.evidence_level||t("job.genericEvidence"))}</div><h3>${esc(r.title||t("job.untitled"))}</h3><p>${esc(r.source||t("job.noSource"))} · ${esc((r.published_at||"").slice(0,10)||t("job.noDate"))}</p>${matchNote}${r.url?`<a class="source-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t("common.readSource"))} ↗</a>`:""}</article>`;
+    return `<article class="story"><div class="eyebrow">${esc(window.AWT.label(r.impact_type)||t("job.genericImpact"))} · ${esc(window.AWT.label(r.evidence_level)||t("job.genericEvidence"))}</div><h3>${esc(r.title||t("job.untitled"))}</h3><p>${esc(r.source||t("job.noSource"))} · ${esc((r.published_at||"").slice(0,10)||t("job.noDate"))}</p>${matchNote}${r.url?`<a class="source-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(t("common.readSource"))} ↗</a>`:""}</article>`;
   }).join("");
 }
 

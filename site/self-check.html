@@ -163,7 +163,7 @@
     Object.entries(profiles).forEach(([key, p]) => {
       const option = document.createElement("option");
       option.value = key;
-      option.textContent = p.name;
+      option.textContent = window.AWT.label(p.name);
       select.appendChild(option);
     });
   }
@@ -185,9 +185,9 @@
       host.innerHTML = "";
       return;
     }
-    host.innerHTML = p.tasks.map(([name, description], index) =>
+    host.innerHTML = window.AWT.profileView(p).tasks.map(({ name, text }, index) =>
       '<label class="task-option"><input type="checkbox" name="task" value="' + index + '">' +
-      '<span><strong>' + esc(name) + '</strong><span class="task-desc">' + esc(description) + '</span></span></label>'
+      '<span><strong>' + esc(name) + '</strong><span class="task-desc">' + esc(text) + '</span></span></label>'
     ).join("");
   }
 
@@ -217,7 +217,6 @@
     if (result) result.hidden = false;
 
     const p = profiles[currentKey];
-    const marked = checked.map(cb => p.tasks[Number(cb.value)][0]);
     const roleRecords = impacts.filter(r => (r.occupations || []).some(o =>
       norm(o.id) === currentKey || norm(o.name) === norm(p.name)
     ));
@@ -237,17 +236,18 @@
         (general.length ? general.map(evidenceItem).join("") : '<div class="empty">' + esc(t("selfcheck.evidenceEmpty")) + '</div>');
     }
 
-    const skills = [p.topSkill, ...(p.skills || []).map(s => s[0]).filter(s => s && s !== p.topSkill)].slice(0, 2);
+    const view = window.AWT.profileView(p);
+    const skills = [view.topSkill, ...view.skills.map(s => s[0]).filter(s => s !== view.topSkill)].slice(0, 2);
     $("resultSkills").innerHTML = skills.map(s => '<li>' + esc(s) + '</li>').join("");
 
     const url = location.href;
-    const shareText = p.name + "\n" + summary + "\n" + t("selfcheck.taskLevelNote") + "\n" + url;
+    const shareText = view.name + "\n" + summary + "\n" + t("selfcheck.taskLevelNote") + "\n" + url;
     const shares = AWTUI.shareUrls(url, shareText);
     $("shareX").href = shares.x;
     $("shareLinkedIn").href = shares.linkedin;
 
     $("copyResult").onclick = function () {
-      const text = p.name + "\n" + summary + "\n" +
+      const text = view.name + "\n" + summary + "\n" +
         evidence.map(r => r.title || "").join("\n") + "\n" +
         skills.join(", ") + "\n" + url;
       AWTUI.copyText(text).then(function () {
@@ -263,7 +263,13 @@
 
   function refresh() {
     if (!Object.keys(profiles).length) return;
-    if (currentKey && $("taskOptions").children.length) updateResult();
+    // Redraw in the new language without losing what is ticked.
+    const ticked = [...document.querySelectorAll('input[name="task"]:checked')].map(cb => cb.value);
+    populateRoles();
+    $("roleSelect").value = currentKey;
+    renderTasks();
+    document.querySelectorAll('input[name="task"]').forEach(cb => { cb.checked = ticked.includes(cb.value); });
+    updateResult();
   }
 
   window.AWT_RENDER = refresh;
