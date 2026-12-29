@@ -65,6 +65,7 @@ button,select,input{font:inherit;color:inherit}
 .verdicts{list-style:none;padding:0;margin:22px 0 0}
 .verdicts li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
 .verdicts .headrow{border:0;font-size:15px;padding:0 0 4px}
+.vs .verdicts li{grid-template-columns:1fr repeat(3,auto)}
 .tag{width:74px;text-align:center;border-radius:4px;padding:5px 2px;font-weight:700;font-size:15px}
 .tag.a{background:var(--cobalt);color:var(--white)}
 .tag.m{background:var(--pink)}
@@ -143,6 +144,10 @@ footer li a{display:block;padding-block:10px;font-weight:600}
   .card{padding:24px}
   .card.task{min-height:370px}
   .verdicts .tag,.headrow span:not(:first-child){width:60px}
+  .vs .verdicts li{grid-template-columns:repeat(3,1fr)}
+  .vs .verdicts li>:first-child{grid-column:1/-1}
+  .vs .headrow>:first-child{display:none}
+  .vs .verdicts li>:not(:first-child){width:auto}
   .jobs,.days{padding-block:60px}
   .row{grid-template-columns:1fr;gap:5px;padding-block:7px}
   .segs{height:30px}

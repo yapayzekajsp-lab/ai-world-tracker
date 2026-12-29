@@ -13,8 +13,12 @@
       agree: "We agree on {n} of {total} tasks. Our labels are editorial judgement, not a measurement of automation.",
       task: "Task", yours: "You", ours: "Us", tagAi: "AI", tagMe: "Human",
       skills: "Skills worth strengthening", proof: "Recent AI news linked to this job", noProof: "No recent story passes our matching rules for this job yet. That does not mean AI has no effect on it.",
-      save: "Save my card", share: "Share", copied: "Link copied", again: "Try another job", profile: "Open the full profile",
-      shareText: "{job}: I gave AI {a} of my {total} tasks and kept {m}. Whose job is yours?",
+      save: "Save my card", share: "Challenge a friend", copied: "Link copied", again: "Try another job", profile: "Open the full profile",
+      shareText: "{job}: I split this job between AI and a human. How would you split it?",
+      vsTitle: "Your friend split this job", vsIntro: "Job: {job}. Sort the same {total} tasks yourself. You see your friend's choices at the end.",
+      vsStart: "Take the challenge", vsOther: "Pick another job", friend: "Friend",
+      vsAgree: "Your choices match our labels on {n} of {total} tasks. Those labels are editorial judgement, not a measurement of automation.",
+      vsAll: "You and your friend agree on every task.", vsSome: "You and your friend agree on {n} of {total} tasks.", vsNone: "You and your friend disagree on every task.",
       jobsTitle: "14 occupations, task by task",
       jobsText: "Blue tasks can be sped up or supported by AI. Pink ones depend on human judgement. These are our editorial labels, not measurements. Pick a row to split that job yourself.",
       rowLabel: "Split this job: {job}. {a} of {total} tasks labelled AI.",
@@ -35,8 +39,12 @@
       agree: "{total} görevin {n} tanesinde aynı fikirdeyiz. Bizim etiketlerimiz editoryal değerlendirmedir, otomasyon ölçümü değildir.",
       task: "Görev", yours: "Sen", ours: "Biz", tagAi: "AI", tagMe: "İnsan",
       skills: "Güçlendirmeye değer beceriler", proof: "Bu meslekle ilgili son AI haberleri", noProof: "Bu meslek için eşleşme kurallarımızdan geçen yeni haber henüz yok. Bu, AI'nin etkisi olmadığı anlamına gelmez.",
-      save: "Kartımı kaydet", share: "Paylaş", copied: "Bağlantı kopyalandı", again: "Başka meslek dene", profile: "Tüm profili aç",
-      shareText: "{job}: {total} görevimin {a} tanesini AI'ye verdim, {m} tanesi bende kaldı. Senin işin kimin?",
+      save: "Kartımı kaydet", share: "Arkadaşına meydan oku", copied: "Bağlantı kopyalandı", again: "Başka meslek dene", profile: "Tüm profili aç",
+      shareText: "{job}: Bu işi AI ile insan arasında paylaştırdım. Sen nasıl paylaştırırdın?",
+      vsTitle: "Arkadaşın bu işi paylaştırdı", vsIntro: "Meslek: {job}. Aynı {total} görevi sen de paylaştır. Arkadaşının seçimlerini sonunda göreceksin.",
+      vsStart: "Meydan okumayı kabul et", vsOther: "Başka meslek seç", friend: "Arkadaşın",
+      vsAgree: "Seçimlerin {total} görevin {n} tanesinde bizim etiketlerimizle aynı. Etiketler editoryal değerlendirmedir, otomasyon ölçümü değildir.",
+      vsAll: "Arkadaşınla bütün görevlerde aynı seçimi yaptınız.", vsSome: "Arkadaşınla {total} görevin {n} tanesinde aynı seçimi yaptınız.", vsNone: "Arkadaşınla hiçbir görevde aynı seçimi yapmadınız.",
       jobsTitle: "14 meslek, görev görev",
       jobsText: "Mavi görevleri AI hızlandırabilir veya destekleyebilir. Pembe görevler insan muhakemesine dayanır. Bunlar editoryal etiketlerimizdir, ölçüm değildir. Bir satıra dokun, o işi kendin paylaştır.",
       rowLabel: "Bu işi paylaştır: {job}. {total} görevin {a} tanesi AI etiketli.",
@@ -53,6 +61,7 @@
   var calm = U.prefersReducedMotion();
   var jobs = [], impacts = [], days = [], failed = false, daysFailed = false;
   var state = { phase: "start", job: null, picks: [] };
+  var friend = null; // { job, picks } when the page was opened from a challenge link
 
   function lang() { return window.AWT.getLang(); }
   function s(key, vars) {
@@ -90,7 +99,23 @@
     card.innerHTML = html;
   }
 
+  // A challenge link carries one digit per task: ?job=lawyer&vs=1011 (1 = AI).
+  function readChallenge(params) {
+    var job = byId(params.get("job")), vs = params.get("vs") || "";
+    if (!job || !/^[01]+$/.test(vs) || vs.length !== job.tasks.length) return null;
+    return { job: job, picks: vs.split("").map(function (c) { return c === "1"; }) };
+  }
+
+  function renderChallenge() {
+    var v = view(friend.job);
+    show("start-card", "<h1>" + esc(s("vsTitle")) + "</h1><p>" + esc(s("vsIntro", { job: v.name, total: v.tasks.length })) + "</p>" +
+      '<button type="button" class="btn main start" id="go">' + esc(s("vsStart")) + '</button><button type="button" class="btn start" id="other">' + esc(s("vsOther")) + "</button>");
+    $("go").addEventListener("click", function () { begin(friend.job); });
+    $("other").addEventListener("click", function () { friend = null; render(); $("pick").focus(); });
+  }
+
   function renderStart() {
+    if (friend) { renderChallenge(); return; }
     var options = jobs.map(function (j) { return '<option value="' + esc(j.id) + '">' + esc(view(j).name) + "</option>"; }).join("");
     show("start-card", "<h1>" + esc(s("h1")) + "</h1><p>" + esc(s("intro")) + "</p>" + (jobs.length
       ? '<label for="pick">' + esc(s("pick")) + '</label><select id="pick">' + options + '</select><button type="button" class="btn main start" id="go">' + esc(s("start")) + "</button>"
@@ -104,6 +129,7 @@
   function byId(id) { return jobs.find(function (j) { return j.id === id; }); }
 
   function begin(job) {
+    if (friend && friend.job !== job) friend = null;
     state = { phase: "task", job: job, picks: [] };
     render();
     card.focus({ preventScroll: true });
@@ -141,7 +167,7 @@
   function tally() {
     var v = view(state.job), a = state.picks.filter(Boolean).length;
     return {
-      v: v, a: a, total: v.tasks.length, m: v.tasks.length - a,
+      v: v, a: a, total: v.tasks.length,
       same: v.tasks.filter(function (t, i) { return t.ai === state.picks[i]; }).length
     };
   }
@@ -149,14 +175,20 @@
   function renderResult() {
     var r = tally(), stories = related(state.job);
     var tag = function (ai) { return '<span class="tag ' + (ai ? "a" : "m") + '">' + esc(s(ai ? "tagAi" : "tagMe")) + "</span>"; };
-    show("result", "<h2>" + esc(s("split")[r.a]) + "</h2><p>" + esc(s("agree", { n: r.same, total: r.total })) + "</p>" +
-      '<ul class="verdicts"><li class="headrow"><span>' + esc(s("task")) + "</span><span>" + esc(s("yours")) + "</span><span>" + esc(s("ours")) + "</span></li>" +
-      r.v.tasks.map(function (t, i) { return "<li><span>" + esc(t.name) + "</span>" + tag(state.picks[i]) + tag(t.ai) + "</li>"; }).join("") + "</ul>" +
-      '<div class="acts"><button type="button" class="btn main" id="save">' + esc(s("save")) + '</button><button type="button" class="btn" id="share">' + esc(s("share")) + '</button><button type="button" class="btn" id="again">' + esc(s("again")) + "</button></div>" +
+    var head = s("split")[r.a], lead = "";
+    if (friend) {
+      var both = friend.picks.filter(function (p, i) { return p === state.picks[i]; }).length;
+      lead = head + " ";
+      head = s(both === r.total ? "vsAll" : both ? "vsSome" : "vsNone", { n: both, total: r.total });
+    }
+    show(friend ? "result vs" : "result", "<h2>" + esc(head) + "</h2><p>" + esc(lead + s(friend ? "vsAgree" : "agree", { n: r.same, total: r.total })) + "</p>" +
+      '<ul class="verdicts"><li class="headrow"><span>' + esc(s("task")) + "</span><span>" + esc(s("yours")) + "</span>" + (friend ? "<span>" + esc(s("friend")) + "</span>" : "") + "<span>" + esc(s("ours")) + "</span></li>" +
+      r.v.tasks.map(function (t, i) { return "<li><span>" + esc(t.name) + "</span>" + tag(state.picks[i]) + (friend ? tag(friend.picks[i]) : "") + tag(t.ai) + "</li>"; }).join("") + "</ul>" +
+      '<div class="acts"><button type="button" class="btn main" id="share">' + esc(s("share")) + '</button><button type="button" class="btn" id="save">' + esc(s("save")) + '</button><button type="button" class="btn" id="again">' + esc(s("again")) + "</button></div>" +
       "<h3>" + esc(s("skills")) + "</h3><p style=\"margin-top:4px\">" + esc(r.v.skills.join(", ")) + ".</p>" +
       "<h3>" + esc(s("proof")) + "</h3>" + (stories.length ? '<ul class="proof">' + stories.map(storyItem).join("") + "</ul>" : '<p style="margin-top:4px">' + esc(s("noProof")) + "</p>") +
       '<p><a href="' + esc(pageUrl(state.job)) + '">' + esc(s("profile")) + "</a></p>");
-    $("again").addEventListener("click", function () { state = { phase: "start", job: state.job, picks: [] }; render(); $("pick").focus(); });
+    $("again").addEventListener("click", function () { friend = null; state = { phase: "start", job: state.job, picks: [] }; render(); $("pick").focus(); });
     $("save").addEventListener("click", saveCard);
     $("share").addEventListener("click", share);
   }
@@ -166,10 +198,10 @@
     return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.title) + "</a><small>" + esc(a.source) + ", " + esc(dateText((a.published_at || "").slice(0, 10))) + "</small></li>";
   }
 
-  function shareUrl() { return "https://yapayzekajsp-lab.github.io/ai-world-tracker/" + (lang() === "tr" ? "tr/" : "") + "?job=" + state.job.id; }
+  function shareUrl() { return "https://yapayzekajsp-lab.github.io/ai-world-tracker/" + (lang() === "tr" ? "tr/" : "") + "?job=" + state.job.id + "&vs=" + state.picks.map(Number).join(""); }
 
   function share() {
-    var r = tally(), text = s("shareText", { job: r.v.name, a: r.a, m: r.m, total: r.total });
+    var text = s("shareText", { job: view(state.job).name });
     if (navigator.share) { navigator.share({ text: text, url: shareUrl() }).catch(function () {}); return; }
     U.copyText(text + " " + shareUrl()).then(function () { $("share").textContent = s("copied"); }).catch(function () {});
   }
@@ -315,7 +347,9 @@
   window.AWT_RENDER = renderAll;
   U.getJson("data/job-profiles.json").then(function (d) {
     jobs = d.jobs;
-    state.job = byId(new URLSearchParams(location.search).get("job")) || jobs[0];
+    var params = new URLSearchParams(location.search);
+    state.job = byId(params.get("job")) || jobs[0];
+    friend = readChallenge(params);
   }).catch(function () { failed = true; }).then(renderAll);
   U.getJson("data/approved_impacts.json").then(function (d) {
     impacts = d.impacts || [];
