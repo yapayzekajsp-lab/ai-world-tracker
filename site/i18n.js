@@ -715,9 +715,13 @@
     return I18N[lang] ? lang : DEFAULT_LANG;
   }
 
+  function browserLang() {
+    return /^tr\b/i.test(navigator.language || "") ? "tr" : DEFAULT_LANG;
+  }
+
   function getLang() {
     try {
-      return supported(localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG);
+      return supported(localStorage.getItem(STORAGE_KEY) || browserLang());
     } catch (e) {
       return DEFAULT_LANG;
     }

@@ -118,6 +118,15 @@ class Archive(unittest.TestCase):
         self.assertEqual((self.dir / "2026-01.json").read_text(encoding="utf-8"), "{broken")
 
 
+class JobProfiles(unittest.TestCase):
+    def test_turkish_text_covers_every_task_and_skill(self):
+        jobs = json.loads((ROOT / "site" / "data" / "job-profiles.json").read_text(encoding="utf-8"))["jobs"]
+        for job in jobs:
+            self.assertEqual(len(job["tr"]["tasks"]), len(job["tasks"]), job["id"])
+            self.assertEqual(len(job["tr"]["skills"]), len(job["skills"]), job["id"])
+            self.assertEqual(set(job["taskImpact"]), {t[0] for t in job["tasks"]}, job["id"])
+
+
 class SourceConfig(unittest.TestCase):
     def test_general_feeds_are_filtered(self):
         sources = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf-8"))

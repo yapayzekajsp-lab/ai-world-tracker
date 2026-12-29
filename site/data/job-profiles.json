@@ -47,6 +47,33 @@
         "Data and analysis": "accelerated",
         "Experiment workflow": "accelerated",
         "Scientific communication": "accelerated"
+      },
+      "tr": {
+        "name": "Araştırmacı",
+        "tasks": [
+          [
+            "Kaynak taraması",
+            "Literatür araması, özetleme ve önceki çalışmaları bulma."
+          ],
+          [
+            "Veri ve analiz",
+            "Veri temizleme, kod desteği, istatistiksel inceleme ve görselleştirme."
+          ],
+          [
+            "Deney süreci",
+            "Protokol taslağı, simülasyon desteği ve belgeleme."
+          ],
+          [
+            "Bilimsel yazım",
+            "Yazma, düzeltme, çeviri ve rapor hazırlama."
+          ]
+        ],
+        "skills": [
+          "AI çıktısını doğrulama",
+          "Araştırma verisi okuryazarlığı",
+          "Alan bilgisiyle karar verme",
+          "Sorumlu araştırma"
+        ]
       }
     },
     {
@@ -95,6 +122,33 @@
         "Testing & QA support": "accelerated",
         "Debugging & triage": "accelerated",
         "Documentation": "accelerated"
+      },
+      "tr": {
+        "name": "Yazılım geliştirici",
+        "tasks": [
+          [
+            "Kod yazma ve yenileme",
+            "Şablon kod, otomatik tamamlama ve eski kodun güncellenmesi."
+          ],
+          [
+            "Test ve kalite",
+            "Birim testi taslağı, uç durumlar ve regresyon kontrolleri."
+          ],
+          [
+            "Hata ayıklama",
+            "Log özetleme, kök neden ipuçları ve sorunları sınıflandırma."
+          ],
+          [
+            "Dokümantasyon",
+            "API tanımları, kod yorumları ve işletim kılavuzları."
+          ]
+        ],
+        "skills": [
+          "Kod inceleme ve doğrulama",
+          "Sistem mimarisi",
+          "Güvenlik farkındalığı",
+          "AI araçlarına hâkimiyet"
+        ]
       }
     },
     {
@@ -143,6 +197,33 @@
         "Ticket routing & triage": "accelerated",
         "Self-service deflection": "accelerated",
         "Case summarisation": "accelerated"
+      },
+      "tr": {
+        "name": "Müşteri destek uzmanı",
+        "tasks": [
+          [
+            "Yanıt hazırlama",
+            "Yanıt önerisi, üslup ayarı ve bilgi bankası araması."
+          ],
+          [
+            "Talep yönlendirme",
+            "Konuyu anlama, aciliyet puanı ve doğru ekibe atama."
+          ],
+          [
+            "Self servis yanıtlar",
+            "Sık sorulan soruların sohbet botuyla yanıtlanması."
+          ],
+          [
+            "Görüşme özetleme",
+            "Uzun yazışmaları devir ve CRM kaydı için özetleme."
+          ]
+        ],
+        "skills": [
+          "Empati ve gerilimi düşürme",
+          "Üst birime aktarma kararı",
+          "Bilgi doğrulama",
+          "Ürün uzmanlığı"
+        ]
       }
     },
     {
@@ -191,6 +272,33 @@
         "Asset production": "accelerated",
         "Layout prototyping": "accelerated",
         "Copy-visual pairing": "human"
+      },
+      "tr": {
+        "name": "Grafik tasarımcı",
+        "tasks": [
+          [
+            "Fikir arama",
+            "İlham panoları, hızlı taslaklar ve stil denemeleri."
+          ],
+          [
+            "Görsel üretimi",
+            "Boyutlandırma, arka plan silme ve sosyal medya uyarlaması."
+          ],
+          [
+            "Sayfa düzeni taslağı",
+            "Tel kafes önerileri ve kampanya kompozisyonları."
+          ],
+          [
+            "Metin ve görsel uyumu",
+            "Başlıkları görsellerle birlikte deneyip netliği sınama."
+          ]
+        ],
+        "skills": [
+          "Yaratıcı yönetim",
+          "Marka tutarlılığı",
+          "Telif ve lisans",
+          "Sanatsal ince işçilik"
+        ]
       }
     },
     {
@@ -239,6 +347,33 @@
         "Reconciliation support": "accelerated",
         "Reporting drafts": "accelerated",
         "Compliance checklists": "human"
+      },
+      "tr": {
+        "name": "Muhasebeci",
+        "tasks": [
+          [
+            "Fatura ve belge girişi",
+            "Fiş, fatura ve PDF'lerden kalemleri çıkarma."
+          ],
+          [
+            "Mutabakat",
+            "Uyuşmayan işlemleri ve mükerrer kayıtları işaretleme."
+          ],
+          [
+            "Rapor taslakları",
+            "Sapma nedenlerini ve dönemsel tabloları özetleme."
+          ],
+          [
+            "Mevzuat kontrolü",
+            "Belgeleri standart kurallarla karşılaştırma."
+          ]
+        ],
+        "skills": [
+          "Mali denetim muhakemesi",
+          "Mevzuat bilgisi",
+          "Veri bütünlüğü ve kontroller",
+          "Danışmanlık iletişimi"
+        ]
       }
     },
     {
@@ -287,6 +422,33 @@
         "Audience segmentation": "accelerated",
         "Performance analysis": "accelerated",
         "SEO & research": "accelerated"
+      },
+      "tr": {
+        "name": "Pazarlama uzmanı",
+        "tasks": [
+          [
+            "İçerik yazma",
+            "Kampanya metni, e-posta ve sosyal medya uyarlamaları."
+          ],
+          [
+            "Hedef kitle ayrımı",
+            "Potansiyel müşterileri gruplama ve mesajı kişiselleştirme."
+          ],
+          [
+            "Performans analizi",
+            "Tıklama, dönüşüm ve kanal katkısı eğilimlerini özetleme."
+          ],
+          [
+            "SEO ve araştırma",
+            "Konu kümeleme, anahtar kelime ve rakip taraması."
+          ]
+        ],
+        "skills": [
+          "Marka sesi ve etik",
+          "Stratejik konumlandırma",
+          "Deney tasarımı",
+          "Gizlilik kurallarına uyum"
+        ]
       }
     },
     {
@@ -335,6 +497,33 @@
         "Practice & tutoring support": "accelerated",
         "Assessment prep": "human",
         "Administrative drafting": "accelerated"
+      },
+      "tr": {
+        "name": "Öğretmen",
+        "tasks": [
+          [
+            "Ders planlama",
+            "Taslak, örnek ve farklı seviyelere uygun etkinlik hazırlama."
+          ],
+          [
+            "Alıştırma ve birebir destek",
+            "Test, ipucu ve çalışma notu üretme."
+          ],
+          [
+            "Değerlendirme hazırlığı",
+            "Puanlama ölçütü ve gelişim geri bildirimi yazma."
+          ],
+          [
+            "İdari yazışmalar",
+            "Veli iletişimi ve gelişim özetleri."
+          ]
+        ],
+        "skills": [
+          "Pedagojik muhakeme",
+          "Akademik dürüstlük",
+          "Öğrenci desteği ve empati",
+          "AI okuryazarlığı eğitimi"
+        ]
       }
     },
     {
@@ -383,6 +572,33 @@
         "Contract review": "human",
         "Document drafting": "accelerated",
         "Discovery organisation": "accelerated"
+      },
+      "tr": {
+        "name": "Avukat",
+        "tasks": [
+          [
+            "Hukuki araştırma",
+            "İçtihat, kanun ve mevzuat değişikliği tarama."
+          ],
+          [
+            "Sözleşme inceleme",
+            "Standart maddeleri, eksikleri ve sapmaları işaretleme."
+          ],
+          [
+            "Belge hazırlama",
+            "İlk görüş yazısı, özet ve düzeltme taslakları."
+          ],
+          [
+            "Delil düzenleme",
+            "Büyük belge yığınlarını gruplama ve arama."
+          ]
+        ],
+        "skills": [
+          "Hukuki doğrulama",
+          "Gizlilik ve meslek sırrı",
+          "Risk ve strateji muhakemesi",
+          "Meslek etiği"
+        ]
       }
     },
     {
@@ -431,6 +647,33 @@
         "Scheduling & triage admin": "accelerated",
         "Patient education drafts": "human",
         "Alert monitoring": "human"
+      },
+      "tr": {
+        "name": "Hemşire",
+        "tasks": [
+          [
+            "Klinik kayıt",
+            "Vizit notu, nöbet devri ve taburcu özeti taslağı."
+          ],
+          [
+            "Randevu ve triyaj işleri",
+            "Takip randevuları ve kontrol listeleri."
+          ],
+          [
+            "Hasta bilgilendirme",
+            "Bakım talimatlarını sade dile çevirme."
+          ],
+          [
+            "Uyarı takibi",
+            "Otomatik risk ve ilaç uyarılarını inceleme."
+          ]
+        ],
+        "skills": [
+          "Klinik muhakeme",
+          "Hasta güvenliği kontrolü",
+          "Empati ve yatak başı bakım",
+          "Sağlık verisi gizliliği"
+        ]
       }
     },
     {
@@ -479,6 +722,33 @@
         "Data cleaning": "accelerated",
         "Dashboard commentary": "accelerated",
         "Exploratory analysis": "human"
+      },
+      "tr": {
+        "name": "Veri analisti",
+        "tasks": [
+          [
+            "Sorgu ve kod yazma",
+            "SQL, Python veya tablo formüllerini hızlı yazma."
+          ],
+          [
+            "Veri temizleme",
+            "Eksik değer, aykırı değer ve şema kaymasını bulma."
+          ],
+          [
+            "Panel yorumlama",
+            "Gösterge hareketlerini ve anormallikleri özetleme."
+          ],
+          [
+            "Keşif analizi",
+            "Hipotez ve kırılım önerme."
+          ]
+        ],
+        "skills": [
+          "İstatistiksel titizlik",
+          "Veri kalitesi kontrolü",
+          "İş bağlamı",
+          "Net hikâye anlatımı"
+        ]
       }
     },
     {
@@ -527,6 +797,33 @@
         "CRM hygiene": "accelerated",
         "Outreach drafting": "accelerated",
         "Proposal prep": "human"
+      },
+      "tr": {
+        "name": "Satış temsilcisi",
+        "tasks": [
+          [
+            "Müşteri araştırması",
+            "Haberleri, öncelikleri ve kişileri özetleme."
+          ],
+          [
+            "CRM kayıtları",
+            "Görüşme notu, sonraki adım ve fırsat güncellemesi."
+          ],
+          [
+            "İletişim taslakları",
+            "Takip e-postası ve toplantı özeti hazırlama."
+          ],
+          [
+            "Teklif hazırlama",
+            "Onaylı fiyat ve başarı öykülerini bir araya getirme."
+          ]
+        ],
+        "skills": [
+          "İlişki kurma",
+          "İhtiyaç analizi ve pazarlık",
+          "Doğruluk ve dürüstlük",
+          "Etik iletişim"
+        ]
       }
     },
     {
@@ -575,6 +872,33 @@
         "Terminology management": "accelerated",
         "Localization adaptation": "human",
         "Quality assurance": "human"
+      },
+      "tr": {
+        "name": "Çevirmen",
+        "tasks": [
+          [
+            "İlk çeviri",
+            "Makine çevirisini inceleme ve düzeltme."
+          ],
+          [
+            "Terim yönetimi",
+            "Sözlük ve alan terimlerini tutarlı tutma."
+          ],
+          [
+            "Yerelleştirme",
+            "Deyim, birim, üslup ve kültürel göndermeleri uyarlama."
+          ],
+          [
+            "Kalite kontrol",
+            "Yanlış çeviri, eksik ve üslup kaymasını yakalama."
+          ]
+        ],
+        "skills": [
+          "Kültürel incelik",
+          "Son düzelti uzmanlığı",
+          "Alan doğruluğu",
+          "Gizlilik"
+        ]
       }
     },
     {
@@ -623,6 +947,33 @@
         "Predictive maintenance": "human",
         "Line monitoring": "human",
         "Safety & SOP logging": "human"
+      },
+      "tr": {
+        "name": "Üretim işçisi",
+        "tasks": [
+          [
+            "Görsel kalite kontrol",
+            "Kameralı hata tespitiyle birlikte çalışma."
+          ],
+          [
+            "Kestirimci bakım",
+            "Sensör ve anormallik uyarılarına müdahale."
+          ],
+          [
+            "Hat takibi",
+            "Üretim hızını ve robot hücresi geçişlerini izleme."
+          ],
+          [
+            "Güvenlik kayıtları",
+            "Olay, kontrol ve vardiya devrini belgeleme."
+          ]
+        ],
+        "skills": [
+          "Ekipman ve güvenlik muhakemesi",
+          "İnsan-makine uyumu",
+          "Arıza giderme",
+          "Kalite sorumluluğu"
+        ]
       }
     },
     {
@@ -671,6 +1022,33 @@
         "Resume screening support": "human",
         "Interview coordination": "accelerated",
         "HR administration": "human"
+      },
+      "tr": {
+        "name": "İK uzmanı",
+        "tasks": [
+          [
+            "Aday bulma",
+            "İlan metni yazma ve adaylara ulaşma."
+          ],
+          [
+            "Özgeçmiş eleme",
+            "Başvuruları düzenleme ve ilgili ölçütleri öne çıkarma."
+          ],
+          [
+            "Mülakat düzenleme",
+            "Takvim, hatırlatma ve geri bildirim özeti."
+          ],
+          [
+            "İK işlemleri",
+            "Politika soruları, işe başlama listesi ve kayıt güncelleme."
+          ]
+        ],
+        "skills": [
+          "Adalet ve önyargı kontrolü",
+          "İnsan muhakemesi",
+          "İş hukuku bilgisi",
+          "Gizlilik"
+        ]
       }
     }
   ]

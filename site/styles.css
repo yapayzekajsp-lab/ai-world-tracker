@@ -8,8 +8,8 @@
   --text: #edf5ff;
   --muted: #a7bdd4;
   --muted-strong: #c2d4e6;
-  --mint: #5ce2b9;
-  --mint-soft: rgba(92, 226, 185, 0.13);
+  --mint: #ffb0c4;
+  --mint-soft: rgba(255, 176, 196, 0.13);
   --blue: #96c2ff;
   --gold: #f6d9a2;
   --gold-bg: #2c2416;
@@ -285,7 +285,7 @@ select.job-select {
 .sort-select:focus,
 select.job-select:focus {
   border-color: var(--mint);
-  box-shadow: 0 0 0 2px rgba(92, 226, 185, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 176, 196, 0.16);
 }
 
 .chip {
@@ -472,7 +472,7 @@ select.job-select:focus {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #3ec29d, #5ce2b9);
+  background: linear-gradient(90deg, #ff86a6, #ffb0c4);
   transition: width 0.6s ease;
 }
 
@@ -546,7 +546,7 @@ select.job-select:focus {
 .bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #3ec29d, #5ce2b9);
+  background: linear-gradient(90deg, #ff86a6, #ffb0c4);
 }
 
 .bar-fill.blue {
@@ -868,7 +868,7 @@ a.src:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(90deg, #3ec29d, #5ce2b9);
+  background: linear-gradient(90deg, #ff86a6, #ffb0c4);
   color: #06131f;
   font-weight: 800;
   font-size: 13px;
@@ -915,7 +915,7 @@ a.src:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(90deg, #3ec29d, #5ce2b9);
+  background: linear-gradient(90deg, #ff86a6, #ffb0c4);
   color: #06131f;
   font-weight: 800;
   font-size: 13px;
@@ -1111,7 +1111,7 @@ footer a:hover {
 
 .picker-input:focus {
   border-color: var(--mint);
-  box-shadow: 0 0 0 2px rgba(92, 226, 185, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 176, 196, 0.16);
 }
 
 .picker-list {
@@ -1694,7 +1694,7 @@ footer a:hover {
 .task-impact-name { font-weight: 600; }
 .badge.accelerated {
   background: var(--mint-soft);
-  border-color: rgba(92, 226, 185, 0.55);
+  border-color: rgba(255, 176, 196, 0.55);
   color: var(--mint);
 }
 .badge.human {
@@ -1717,14 +1717,14 @@ footer a:hover {
 .plan-week h3 { margin: 0 0 6px; font-size: 15px; }
 .plan-week p { margin: 0; font-size: 13px; color: var(--muted); }
 .plan-week.pro-week {
-  border-color: rgba(92, 226, 185, 0.45);
-  background: linear-gradient(180deg, rgba(92, 226, 185, 0.10), var(--panel));
+  border-color: rgba(255, 176, 196, 0.45);
+  background: linear-gradient(180deg, rgba(255, 176, 196, 0.10), var(--panel));
 }
 .pro-tag {
   display: inline-block;
   margin-top: 10px;
   padding: 4px 8px;
-  border: 1px solid rgba(92, 226, 185, 0.45);
+  border: 1px solid rgba(255, 176, 196, 0.45);
   border-radius: 999px;
   color: var(--mint);
   background: var(--mint-soft);

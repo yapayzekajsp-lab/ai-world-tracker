@@ -19,7 +19,8 @@ python -m http.server 8000
 ```
 
 Open:
-- `http://localhost:8000/site/index.html` — daily counter and history
+- `http://localhost:8000/site/index.html` — interactive home page: split an occupation's tasks between AI and yourself
+- `http://localhost:8000/site/dashboard.html` — daily counter and history
 - `http://localhost:8000/site/daily-brief.html` — approved news
 - `http://localhost:8000/site/impact-explorer.html` — approved impact mappings
 
