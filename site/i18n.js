@@ -12,6 +12,7 @@
       "meta.titleMethodology": "Methodology and Sources | AI World Tracker",
 
       "common.skip": "Skip to main content",
+      "common.sort": "Sort by",
       "common.dashboard": "Dashboard",
       "common.jobs": "Job Profiles",
       "common.dailyBrief": "Daily Brief",
@@ -365,6 +366,7 @@
       "meta.titleMethodology": "Yöntem ve Kaynaklar | AI World Tracker",
 
       "common.skip": "İçeriğa atla",
+      "common.sort": "Sıralama",
       "common.dashboard": "Gösterge Paneli",
       "common.jobs": "Meslek Profilleri",
       "common.dailyBrief": "Günlük Brifing",
@@ -744,6 +746,99 @@
     applyI18n();
   }
 
+  // Names that arrive as English data. The data keeps the English name as its key.
+  var LABELS_TR = {
+    "Research scientist": "Araştırmacı",
+    "Software developer": "Yazılım geliştirici",
+    "Customer support agent": "Müşteri destek uzmanı",
+    "Graphic designer": "Grafik tasarımcı",
+    "Accountant": "Muhasebeci",
+    "Marketing specialist": "Pazarlama uzmanı",
+    "Teacher": "Öğretmen",
+    "Lawyer": "Avukat",
+    "Nurse": "Hemşire",
+    "Data analyst": "Veri analisti",
+    "Sales representative": "Satış temsilcisi",
+    "Translator": "Çevirmen",
+    "Industrial production worker": "Üretim işçisi",
+    "HR specialist": "İK uzmanı",
+    "Technology": "Teknoloji",
+    "Finance": "Finans",
+    "Healthcare": "Sağlık",
+    "Education": "Eğitim",
+    "Manufacturing": "İmalat",
+    "Retail & commerce": "Perakende ve ticaret",
+    "Transport & logistics": "Ulaşım ve lojistik",
+    "Media & marketing": "Medya ve pazarlama",
+    "Legal services": "Hukuk hizmetleri",
+    "Public sector": "Kamu sektörü",
+    "Energy": "Enerji",
+    "Agriculture": "Tarım",
+    "United States": "ABD",
+    "United Kingdom": "Birleşik Krallık",
+    "Canada": "Kanada",
+    "Germany": "Almanya",
+    "France": "Fransa",
+    "Japan": "Japonya",
+    "South Korea": "Güney Kore",
+    "China": "Çin",
+    "India": "Hindistan",
+    "Türkiye": "Türkiye",
+    "Brazil": "Brezilya",
+    "Australia": "Avustralya",
+    "Singapore": "Singapur",
+    "United Arab Emirates": "Birleşik Arap Emirlikleri",
+    "European Union": "Avrupa Birliği",
+    "General AI development": "Genel AI gelişmesi",
+    "Task automation signal": "Görev otomasyonu sinyali",
+    "AI assistance signal": "AI desteği sinyali",
+    "Workforce transformation signal": "İş gücü dönüşümü sinyali",
+    "AI adoption signal": "AI benimseme sinyali",
+    "General news signal — evidence not established": "Genel haber, kanıt ortaya konmamış",
+    "Research/report mentioned — inspect method and population": "Araştırma veya rapor geçiyor, yöntemi ve örneklemi inceleyin",
+    "Pilot/experiment mentioned — scale and outcome unverified": "Pilot veya deney geçiyor, ölçeği ve sonucu doğrulanmamış",
+    "Measured study mentioned — inspect methodology and population": "Ölçüm içeren çalışma geçiyor, yöntemi ve örneklemi inceleyin",
+    "Announcement — not proof of workplace adoption": "Duyuru, iş yerinde kullanıldığının kanıtı değil",
+    "official feed": "resmî akış",
+    "official RSS": "resmî RSS",
+    "verified RSS feed": "doğrulanmış RSS akışı",
+    "community RSS mirror (no official Anthropic RSS)": "topluluk RSS yansısı (Anthropic'in resmî RSS'i yok)",
+    "Business services": "Kurumsal hizmetler",
+    "Commerce": "Ticaret",
+    "Creative": "Yaratıcı işler",
+    "Legal": "Hukuk",
+    "Marketing": "Pazarlama",
+    "Media": "Medya",
+    "Research": "Araştırma",
+    "Services": "Hizmetler"
+  };
+
+  function label(name) {
+    return (getLang() === "tr" && LABELS_TR[name]) || name || "";
+  }
+
+  // An occupation profile in the current language; tasks carry their AI/human label.
+  function profileView(p) {
+    var tr = getLang() === "tr" && p.tr;
+    var skills = tr ? tr.skills : p.skills || [];
+    var top = (p.skills || []).findIndex(function (s) { return s[0] === p.topSkill; });
+    return {
+      name: label(p.name),
+      summary: tr ? tr.summary : p.summary,
+      tasks: (p.tasks || []).map(function (task, i) {
+        var shown = tr ? tr.tasks[i] : task;
+        return { name: shown[0], text: shown[1], impact: (p.taskImpact && p.taskImpact[task[0]]) || "human" };
+      }),
+      skills: skills,
+      topSkill: skills[top] ? skills[top][0] : p.topSkill || ""
+    };
+  }
+
+  // For searching: ignores case, accents and the Turkish dotted/dotless i.
+  function fold(text) {
+    return String(text || "").toLowerCase().replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
   function t(key, vars) {
     var dict = I18N[getLang()] || I18N.en;
     var value = dict[key];
@@ -783,6 +878,15 @@
       var key = el.getAttribute("data-i18n-aria");
       var value = (I18N[lang] || I18N.en)[key];
       if (value != null) el.setAttribute("aria-label", value);
+    });
+
+    document.querySelectorAll("[data-label]").forEach(function (el) {
+      el.textContent = label(el.getAttribute("data-label"));
+    });
+
+    document.querySelectorAll("[data-href-tr]").forEach(function (el) {
+      if (!el.hasAttribute("data-href-en")) el.setAttribute("data-href-en", el.getAttribute("href"));
+      el.setAttribute("href", el.getAttribute(lang === "tr" ? "data-href-tr" : "data-href-en"));
     });
 
     document.querySelectorAll("title[data-i18n-title]").forEach(function (el) {
@@ -840,6 +944,9 @@
   window.AWT = {
     t: t,
     getLang: getLang,
+    label: label,
+    profileView: profileView,
+    fold: fold,
     setLang: setLang,
     applyI18n: applyI18n,
     I18N: I18N

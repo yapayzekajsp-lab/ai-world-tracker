@@ -130,6 +130,28 @@ class JobProfiles(unittest.TestCase):
             self.assertEqual(set(job["taskImpact"]), {t[0] for t in job["tasks"]}, job["id"])
 
 
+class TurkishLabels(unittest.TestCase):
+    def test_every_name_the_pages_show_has_a_turkish_label(self):
+        source = (ROOT / "site" / "i18n.js").read_text(encoding="utf-8")
+        block = source[source.index("LABELS_TR = {"):]
+        labels = json.loads(block[block.index("{"):block.index("};") + 1])
+        for job in json.loads((ROOT / "site" / "data" / "job-profiles.json").read_text(encoding="utf-8"))["jobs"]:
+            self.assertEqual(labels[job["name"]], job["tr"]["name"])
+            self.assertTrue(job["tr"]["summary"])
+        wanted = {item["name"] for key in ("occupations", "sectors", "countries") for item in TAX[key]}
+        wanted |= {item["sector"] for item in TAX["occupations"]}
+        code = (ROOT / "scripts" / "analyze_impact.py").read_text(encoding="utf-8")
+        body = code[code.index("def classify("):code.index("def analyze_article(")]
+        wanted |= set(re.findall(r'return "([^"]+)"', body)) | set(re.findall(r'"([^"]* signal)"', body))
+        self.assertEqual(wanted - set(labels), set())
+
+    def test_every_country_has_a_place_on_the_map(self):
+        page = (ROOT / "site" / "dashboard.html").read_text(encoding="utf-8")
+        points = page[page.index("COUNTRY_POINTS = {"):]
+        points = set(re.findall(r'"([^"]+)": \[', points[:points.index("};")]))
+        self.assertEqual({c["name"] for c in TAX["countries"]} - points, set())
+
+
 class BuildPages(unittest.TestCase):
     def test_every_page_exists_links_resolve_and_languages_pair_up(self):
         with tempfile.TemporaryDirectory() as tmp:

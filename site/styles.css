@@ -289,16 +289,6 @@ select.job-select:focus {
   font-weight: 600;
 }
 
-.chip.sec {
-  border-color: var(--line);
-  color: var(--muted-strong);
-}
-
-.chip.cty {
-  border-color: var(--line);
-  color: var(--muted-strong);
-}
-
 .chip.more-toggle {
   border-style: dashed;
   color: var(--muted-strong);

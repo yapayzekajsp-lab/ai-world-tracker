@@ -86,7 +86,8 @@
             "Gizlilik, fikri mülkiyet, atıf ve AI kullanımını açıklama."
           ]
         ],
-        "object": "Araştırmacıları"
+        "object": "Araştırmacıları",
+        "summary": "Araştırma · Literatür taraması, deney tasarımı, veri analizi ve bilimsel yazım."
       }
     },
     {
@@ -174,7 +175,8 @@
             "Kod yazan AI araçlarını yönlendirme, sınama ve güvenle kullanma."
           ]
         ],
-        "object": "Yazılım geliştiricileri"
+        "object": "Yazılım geliştiricileri",
+        "summary": "Teknoloji · Kod desteği, test, hata ayıklama ve inceleme."
       }
     },
     {
@@ -262,7 +264,8 @@
             "Standart belgelerde olmayan durumları çözme."
           ]
         ],
-        "object": "Müşteri destek uzmanlarını"
+        "object": "Müşteri destek uzmanlarını",
+        "summary": "Hizmetler · AI destekli yanıtlar, yönlendirme ve üst birime aktarma."
       }
     },
     {
@@ -350,7 +353,8 @@
             "Son düzeltme, renk doğruluğu ve baskı ya da ekran için son rötuş."
           ]
         ],
-        "object": "Grafik tasarımcıları"
+        "object": "Grafik tasarımcıları",
+        "summary": "Yaratıcı işler · Görsel üretimi, sayfa düzeni taslakları ve yaratıcı denemeler."
       }
     },
     {
@@ -438,7 +442,8 @@
             "Riskleri ve seçenekleri iş ortaklarına açıklama."
           ]
         ],
-        "object": "Muhasebecileri"
+        "object": "Muhasebecileri",
+        "summary": "Finans · Belge işleme, mutabakat ve raporlama."
       }
     },
     {
@@ -526,7 +531,8 @@
             "Kişiselleştirmede izin kurallarına uyma."
           ]
         ],
-        "object": "Pazarlama uzmanlarını"
+        "object": "Pazarlama uzmanlarını",
+        "summary": "Pazarlama · Kampanya analizi, kişiselleştirme ve içerik süreçleri."
       }
     },
     {
@@ -614,7 +620,8 @@
             "Öğrencilere kaynak doğrulamayı ve eleştirel düşünmeyi öğretme."
           ]
         ],
-        "object": "Öğretmenleri"
+        "object": "Öğretmenleri",
+        "summary": "Eğitim · Ders hazırlığı, birebir destek ve değerlendirme."
       }
     },
     {
@@ -702,7 +709,8 @@
             "Nihai hukuki görüşün sorumluluğunu taşıma."
           ]
         ],
-        "object": "Avukatları"
+        "object": "Avukatları",
+        "summary": "Hukuk · Araştırma, sözleşme inceleme ve belge süreçleri."
       }
     },
     {
@@ -790,7 +798,8 @@
             "Hassas sağlık kayıtlarını sorumlulukla kullanma."
           ]
         ],
-        "object": "Hemşireleri"
+        "object": "Hemşireleri",
+        "summary": "Sağlık · Klinik kayıt ve idari destek."
       }
     },
     {
@@ -878,7 +887,8 @@
             "Belirsizliği yöneticilere dürüstçe anlatma."
           ]
         ],
-        "object": "Veri analistlerini"
+        "object": "Veri analistlerini",
+        "summary": "Teknoloji · Sorgu yazma, raporlama ve içgörü bulma."
       }
     },
     {
@@ -966,7 +976,8 @@
             "Gizliliğe saygı gösterme, istenmeyen toplu mesajdan kaçınma."
           ]
         ],
-        "object": "Satış temsilcilerini"
+        "object": "Satış temsilcilerini",
+        "summary": "Ticaret · Müşteri araştırması, CRM güncellemesi ve müşteri iletişimi."
       }
     },
     {
@@ -1054,7 +1065,8 @@
             "Yayımlanmamış veya hassas metinleri koruma."
           ]
         ],
-        "object": "Çevirmenleri"
+        "object": "Çevirmenleri",
+        "summary": "Medya · Çeviri taslakları, yerelleştirme ve kalite incelemesi."
       }
     },
     {
@@ -1142,7 +1154,8 @@
             "Toleransları ve bitmiş ürün standartlarını doğrulama."
           ]
         ],
-        "object": "Üretim işçilerini"
+        "object": "Üretim işçilerini",
+        "summary": "Üretim · Kalite kontrol, kestirimci bakım ve robotik."
       }
     },
     {
@@ -1230,7 +1243,8 @@
             "Çalışan ve adayların hassas kişisel verisini koruma."
           ]
         ],
-        "object": "İK uzmanlarını"
+        "object": "İK uzmanlarını",
+        "summary": "İnsan kaynakları · Aday bulma, özgeçmiş ön incelemesi, mülakat düzenleme ve İK işlemleri."
       }
     }
   ]

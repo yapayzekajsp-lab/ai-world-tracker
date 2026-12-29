@@ -210,6 +210,8 @@
   var t = function (key, vars) { return window.AWT.t(key, vars); };
   var $ = function (id) { return document.getElementById(id); };
   var esc = AWTUI.esc;
+  var label = window.AWT.label;
+  var fold = window.AWT.fold;
   var DAY = 86400000;
 
   var taxonomy = { occupations: [], sectors: [], countries: [] };
@@ -267,7 +269,7 @@
       renderAll();
     }).catch(function (err) {
       console.error(err);
-      $("updated").textContent = "Could not load data.";
+      $("updated").textContent = t("job.dataLoadError");
       $("highlights").innerHTML = '<div class="empty">' + esc(t("common.noData")) + '</div>';
       $("heatmap").innerHTML = '<div class="empty">' + esc(t("index.heatmapNoData")) + '</div>';
       $("worldMap").innerHTML = '<div class="empty">' + esc(t("index.mapNoData")) + '</div>';
@@ -317,7 +319,7 @@
     var max = Math.max.apply(null, entries.map(function (x) { return x[1]; }).concat([1]));
     el.innerHTML = entries.slice(0, 6).map(function (entry) {
       var pct = Math.max(6, Math.round((entry[1] / max) * 100));
-      var titleHtml = linkJobs ? '<a href="job-profile.html?job=' + encodeURIComponent(entry[0]) + '">' + esc(entry[0]) + '</a>' : '<span>' + esc(entry[0]) + '</span>';
+      var titleHtml = linkJobs ? '<a href="job-profile.html?job=' + encodeURIComponent(entry[0]) + '">' + esc(label(entry[0])) + '</a>' : '<span>' + esc(label(entry[0])) + '</span>';
       return '<div class="bar-row"><div class="bar-top">' + titleHtml + '<span>' + entry[1] + '</span></div><div class="bar-track"><div class="bar-fill ' + (colorClass || "") + '" style="width:' + pct + '%"></div></div></div>';
     }).join("");
   }
@@ -325,16 +327,16 @@
   function renderPickerList(query, keepActive) {
     var input = $("heroJobInput");
     var list = $("heroJobList");
-    var q = String(query || "").trim().toLowerCase();
+    var q = fold(String(query || "").trim());
     pickerItems = taxonomy.occupations.filter(function (o) {
-      return (o.name + " " + o.sector).toLowerCase().indexOf(q) !== -1;
+      return fold([o.name, o.sector, label(o.name), label(o.sector)].join(" ")).indexOf(q) !== -1;
     });
     if (!keepActive) pickerActive = pickerItems.length ? 0 : -1;
     if (!pickerItems.length) {
       list.innerHTML = '<div class="picker-empty">' + esc(t("index.heroNoResults")) + '</div>';
     } else {
       list.innerHTML = pickerItems.map(function (o, i) {
-        return '<button type="button" role="option" aria-selected="' + (i === pickerActive) + '" data-index="' + i + '" class="picker-option' + (i === pickerActive ? " active" : "") + '"><b>' + esc(o.name) + '</b><small>' + esc(o.sector) + '</small></button>';
+        return '<button type="button" role="option" aria-selected="' + (i === pickerActive) + '" data-index="' + i + '" class="picker-option' + (i === pickerActive ? " active" : "") + '"><b>' + esc(label(o.name)) + '</b><small>' + esc(label(o.sector)) + '</small></button>';
       }).join("");
     }
     list.hidden = false;
@@ -349,14 +351,15 @@
 
   function renderPicker() {
     var input = $("heroJobInput");
-    if (!input.value && heroOcc) input.value = heroOcc.name;
+    // Show the chosen occupation in the current language unless the visitor is typing.
+    if (heroOcc && document.activeElement !== input) input.value = label(heroOcc.name);
     // Refresh the options only while the list is open; rendering the page must not open it.
-    if (!$("heroJobList").hidden) renderPickerList(heroOcc && input.value === heroOcc.name ? "" : input.value, false);
+    if (!$("heroJobList").hidden) renderPickerList(heroOcc && input.value === label(heroOcc.name) ? "" : input.value, false);
   }
 
   function selectOccupation(occ) {
     heroOcc = occ;
-    $("heroJobInput").value = occ.name;
+    $("heroJobInput").value = label(occ.name);
     $("heroJobList").hidden = true;
     $("heroJobInput").setAttribute("aria-expanded", "false");
     renderHeroSummary();
@@ -371,7 +374,7 @@
       .sort(byDateDesc);
     var thisWeek = matching.filter(function (r) { return inLastDays(r.published_at, 7); });
     var latest = matching.slice(0, 2);
-    var topSkill = profile && profile.topSkill ? profile.topSkill : "—";
+    var topSkill = (profile && window.AWT.profileView(profile).topSkill) || "—";
     var sourceCount = new Set(matching.map(function (r) { return r.source; }).filter(Boolean)).size;
 
     var latestHtml = latest.length
@@ -382,14 +385,14 @@
 
     var url = "https://yapayzekajsp-lab.github.io/ai-world-tracker/job-profile.html?job=" + encodeURIComponent(heroOcc.name);
     var summaryText = window.AWT.getLang() === "tr"
-      ? heroOcc.name + " için AI World Tracker özeti: " + matching.length + " sinyal, " + sourceCount + " kaynak — " + url
+      ? label(heroOcc.name) + " için AI World Tracker özeti: " + matching.length + " sinyal, " + sourceCount + " kaynak — " + url
       : "AI World Tracker summary for " + heroOcc.name + ": " + matching.length + " signals, " + sourceCount + " sources — " + url;
     var shares = AWTUI.shareUrls(url, summaryText);
 
     box.innerHTML =
       '<div class="summary-card">' +
         '<div class="summary-head">' +
-          '<div><h3 class="summary-title">' + esc(heroOcc.name) + '</h3><p class="summary-sub">' + esc(heroOcc.sector) + " · " + esc(t("index.summaryTitle")) + "</p></div>" +
+          '<div><h3 class="summary-title">' + esc(label(heroOcc.name)) + '</h3><p class="summary-sub">' + esc(label(heroOcc.sector)) + " · " + esc(t("index.summaryTitle")) + "</p></div>" +
           '<a class="btn-link" href="job-profile.html?job=' + encodeURIComponent(heroOcc.name) + '">' + esc(t("common.openProfile")) + " ↗</a>" +
         "</div>" +
         '<div class="summary-grid">' +
@@ -440,7 +443,7 @@
     $("weekBadges").innerHTML =
       '<div class="week-badge"><strong>' + totalNew + '</strong><span>' + esc(t("index.newStoriesSignals")) + '</span><small>' + esc(t("index.weekNews", { n: weekNews.length })) + " · " + esc(t("index.weekSignals", { n: weekImpacts.length })) + "</small></div>" +
       '<div class="week-badge"><strong>' + (topSource ? esc(topSource[0]) : "—") + '</strong><span>' + esc(t("index.mostActiveSource")) + '</span><small>' + (topSource ? esc(t("index.weekNews", { n: topSource[1] })) : esc(t("index.noWeekNews"))) + "</small></div>" +
-      '<div class="week-badge"><strong>' + matches.length + '</strong><span>' + esc(t("index.newCountrySector")) + '</span><small>' + (matches.length ? esc(matches.slice(0, 3).join(" · ")) : esc(t("index.noNewCountrySector"))) + "</small></div>";
+      '<div class="week-badge"><strong>' + matches.length + '</strong><span>' + esc(t("index.newCountrySector")) + '</span><small>' + (matches.length ? esc(matches.slice(0, 3).map(label).join(" · ")) : esc(t("index.noNewCountrySector"))) + "</small></div>";
   }
 
   function highlightCards() {
@@ -483,24 +486,24 @@
     box.innerHTML = cards.map(function (card) {
       var item = card.item;
       var kind = card.kind;
-      var label = t(kind === "research" ? "index.highlightTypeResearch" : kind === "product" ? "index.highlightTypeProduct" : "index.highlightTypeSignal");
+      var typeLabel = t(kind === "research" ? "index.highlightTypeResearch" : kind === "product" ? "index.highlightTypeProduct" : "index.highlightTypeSignal");
       var mono = AWTUI.sourceMonogram(item.source);
       var desc = String(item.description || "").trim();
       var isImpact = !desc && Array.isArray(item.occupations);
       var why = "";
       if (isImpact) {
-        var jobs = (item.occupations || []).map(function (o) { return o.name; }).filter(Boolean).slice(0, 3);
-        var secs = (item.sectors || []).map(function (s) { return s.name; }).filter(Boolean).slice(0, 3);
+        var jobs = (item.occupations || []).map(function (o) { return label(o.name); }).filter(Boolean).slice(0, 3);
+        var secs = (item.sectors || []).map(function (s) { return label(s.name); }).filter(Boolean).slice(0, 3);
         why = t("index.whyMatched", { jobs: jobs.join(", ") || "—", sectors: secs.join(", ") || "—" });
       } else if (desc) {
         why = desc.length > 240 ? desc.slice(0, 240) + "…" : desc;
       } else {
         why = t("common.whyNoSummary");
       }
-      var evidence = isImpact && item.evidence_level ? '<div class="match-note">' + esc(item.evidence_level) + "</div>" : "";
+      var evidence = isImpact && item.evidence_level ? '<div class="match-note">' + esc(label(item.evidence_level)) + "</div>" : "";
       return '<article class="card hl-card"><div>' +
         '<div class="meta-row"><span class="monogram">' + esc(mono) + '</span><span class="badge">' + esc(item.source || "Source") + '</span><span class="muted" style="font-size:14px">' + esc(AWTUI.formatDate(item.published_at)) + "</span></div>" +
-        '<div style="margin:8px 0 6px"><span class="type-label ' + (kind === "research" ? "research" : kind === "product" ? "product" : "") + '">' + esc(label) + "</span></div>" +
+        '<div style="margin:8px 0 6px"><span class="type-label ' + (kind === "research" ? "research" : kind === "product" ? "product" : "") + '">' + esc(typeLabel) + "</span></div>" +
         "<h3>" + esc(item.title) + "</h3>" +
         '<p class="why-matters">' + esc(why) + "</p>" + evidence +
         "</div>" +
@@ -510,15 +513,15 @@
   }
 
   function renderJobList() {
-    var q = String($("jobSearch").value || "").trim().toLowerCase();
+    var q = fold(String($("jobSearch").value || "").trim());
     var items = taxonomy.occupations.filter(function (o) {
-      return (o.name + " " + o.sector).toLowerCase().indexOf(q) !== -1;
+      return fold([o.name, o.sector, label(o.name), label(o.sector)].join(" ")).indexOf(q) !== -1;
     });
     $("jobList").innerHTML = items.map(function (o) {
       var p = findProfile(o);
-      var desc = p && p.summary ? p.summary : o.sector;
-      return '<a class="job-link" href="job-profile.html?job=' + encodeURIComponent(o.name) + '"><b>' + esc(o.name) + ' <span class="job-arrow" aria-hidden="true">↗</span></b><small>' + esc(o.sector) + " · " + esc(desc) + "</small></a>";
-    }).join("") || '<div class="empty">No matching jobs.</div>';
+      var desc = (p && window.AWT.profileView(p).summary) || label(o.sector);
+      return '<a class="job-link" href="job-profile.html?job=' + encodeURIComponent(o.name) + '"><b>' + esc(label(o.name)) + ' <span class="job-arrow" aria-hidden="true">↗</span></b><small>' + esc(desc) + "</small></a>";
+    }).join("") || '<div class="empty">' + esc(t("index.heroNoResults")) + "</div>";
   }
 
   function renderHeatmap() {
@@ -553,13 +556,13 @@
     var html = '<div class="heatmap">' +
       '<div class="heatmap-corner">' + esc(t("index.heatmapAxis")) + '</div>';
     taxonomy.sectors.forEach(function (s) {
-      html += '<div class="heatmap-head" title="' + esc(s.name) + '">' + esc(s.name) + "</div>";
+      html += '<div class="heatmap-head" title="' + esc(label(s.name)) + '">' + esc(label(s.name)) + "</div>";
     });
     taxonomy.occupations.forEach(function (o) {
-      html += '<div class="heatmap-row-label" title="' + esc(o.name) + '">' + esc(o.name) + "</div>";
+      html += '<div class="heatmap-row-label" title="' + esc(label(o.name)) + '">' + esc(label(o.name)) + "</div>";
       taxonomy.sectors.forEach(function (s) {
         var n = counts.get(o.id + "|" + s.id) || 0;
-        html += '<button type="button" class="heatmap-cell' + (n ? " has-data" : "") + '" data-occ="' + esc(o.name) + '" data-sec="' + esc(s.name) + '" style="' + heatStyle(n) + '" title="' + esc(o.name) + " × " + esc(s.name) + ": " + n + (n === 1 ? " record" : " records") + '">' + (n || "·") + "</button>";
+        html += '<button type="button" class="heatmap-cell' + (n ? " has-data" : "") + '" data-occ="' + esc(o.name) + '" data-sec="' + esc(s.name) + '" style="' + heatStyle(n) + '" title="' + esc(label(o.name)) + " × " + esc(label(s.name)) + ": " + n + '">' + (n || "·") + "</button>";
       });
     });
         html += '</div>';
@@ -579,23 +582,27 @@
     }
   }
 
-  var COUNTRY_COORDS = {
-    "United States": [-98, 39],
-    "United Kingdom": [-1.5, 54],
-    "Canada": [-106, 56],
-    "Germany": [10, 51],
-    "France": [2, 46],
-    "Japan": [138, 36],
-    "South Korea": [127.5, 36],
-    "China": [104, 35],
-    "India": [79, 22],
-    "Türkiye": [35, 39],
-    "Brazil": [-52, -10],
-    "Australia": [134, -25],
-    "Singapore": [103.8, 1.35],
-    "United Arab Emirates": [54, 24],
-    "European Union": [15, 50]
+  // Places on the map drawing itself (viewBox units), because the drawing is not a
+  // plain longitude/latitude projection. "left" puts the name before the dot.
+  var COUNTRY_POINTS = {
+    "United States": [110, 145],
+    "United Kingdom": [440, 92, "left"],
+    "Canada": [130, 95],
+    "Germany": [478, 98],
+    "France": [452, 118, "left"],
+    "Japan": [882, 146],
+    "South Korea": [847, 151, "left"],
+    "China": [745, 165],
+    "India": [705, 208],
+    "Türkiye": [555, 144],
+    "Brazil": [285, 325],
+    "Australia": [890, 378],
+    "Singapore": [793, 282],
+    "United Arab Emirates": [624, 194],
+    "European Union": [494, 118]
   };
+  // The world outline has no Australia, so it is drawn separately.
+  var AUSTRALIA = "M880 338 898 332 905 350 915 354 921 329 929 352 944 372 956 385 955 400 946 420 930 424 918 414 908 404 890 402 868 410 858 407 853 380 862 370 872 352z";
 
   function renderMap() {
     var box = $("worldMap");
@@ -626,21 +633,25 @@
       svg += '<line x1="0" y1="' + y(lat) + '" x2="' + W + '" y2="' + y(lat) + '" stroke="#ffe0e8" stroke-width="1"></line>';
     }
     svg += '<g transform="translate(' + WORLD_TX + ' ' + WORLD_TY + ') scale(' + WORLD_SCALE + ')"><path class="continent" d="' + worldPath + '"></path></g>';
+    svg += '<path class="continent" d="' + AUSTRALIA + '"></path>';
     taxonomy.countries.forEach(function (c) {
-      var coord = COUNTRY_COORDS[c.name] || [0, 0];
+      var point = COUNTRY_POINTS[c.name];
+      if (!point) return; // the list beside the map still shows it
       var n = counts.get(c.name) || 0;
       var r = 4 + Math.min(14, Math.sqrt(n) * 3.2);
-      var cx = x(coord[0]);
-      var cy = y(coord[1]);
+      var cx = point[0];
+      var cy = point[1];
+      var left = point[2] === "left";
       var short = c.name === "United Arab Emirates" ? "UAE" : c.name === "United Kingdom" ? "UK" : c.name === "South Korea" ? "Korea" : c.name === "United States" ? "US" : c.name === "European Union" ? "EU" : c.name;
-      svg += '<g><title>' + esc(c.name) + ": " + n + (n === 1 ? " record" : " records") + "</title>" +
+      if (window.AWT.getLang() === "tr") short = { "United Arab Emirates": "BAE", "United Kingdom": "B. Krallık", "South Korea": "G. Kore", "European Union": "AB" }[c.name] || label(c.name);
+      svg += '<g><title>' + esc(label(c.name)) + ": " + n + "</title>" +
         '<circle class="country-dot" cx="' + cx + '" cy="' + cy + '" r="' + r + '" data-country="' + esc(c.name) + '"></circle>' +
-        '<text class="country-label" x="' + (cx + r + 4) + '" y="' + (cy + 3) + '">' + esc(short) + "</text></g>";
+        '<text class="country-label" x="' + (left ? cx - r - 4 : cx + r + 4) + '" text-anchor="' + (left ? "end" : "start") + '" y="' + (cy + 3) + '">' + esc(short) + "</text></g>";
     });
     svg += "</svg>";
     var side = taxonomy.countries.map(function (c) {
       var n = counts.get(c.name) || 0;
-      return '<button type="button" class="map-country" data-country="' + esc(c.name) + '"><span>' + esc(c.name) + '</span><span>' + n + "</span></button>";
+      return '<button type="button" class="map-country" data-country="' + esc(c.name) + '"><span>' + esc(label(c.name)) + '</span><span>' + n + "</span></button>";
     }).join("");
     var note = impacts.some(function (r) { return (r.countries || []).length; })
       ? ""
@@ -768,7 +779,7 @@
   var input = $("heroJobInput");
   var list = $("heroJobList");
   input.addEventListener("input", function () { renderPickerList(input.value, false); });
-  input.addEventListener("focus", function () { renderPickerList(heroOcc && input.value === heroOcc.name ? "" : input.value, false); });
+  input.addEventListener("focus", function () { renderPickerList(heroOcc && input.value === label(heroOcc.name) ? "" : input.value, false); });
   input.addEventListener("keydown", function (e) {
     if (e.key === "ArrowDown") {
       e.preventDefault();

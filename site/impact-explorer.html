@@ -56,8 +56,8 @@
   <div class="search-row">
     <label class="sr-only" for="q" data-i18n="explorer.searchPlaceholder">Search story, occupation, sector, or country</label>
     <input id="q" class="search" type="search" placeholder="Search story, occupation, sector, or country…" data-i18n-placeholder="explorer.searchPlaceholder" data-quick-search>
-    <label class="sr-only" for="sortBy">Sort impact records</label>
-    <select id="sortBy" class="sort-select" aria-label="Sort impact records">
+    <label class="sr-only" for="sortBy" data-i18n="common.sort">Sort impact records</label>
+    <select id="sortBy" class="sort-select">
       <option value="newest" data-i18n="explorer.sortNewest">Newest first</option>
       <option value="source" data-i18n="explorer.sortSource">Source (A–Z)</option>
     </select>
@@ -101,6 +101,8 @@ const AWTUI = window.AWTUI;
 const t = (key, vars) => window.AWT.t(key, vars);
 const $ = id => document.getElementById(id);
 const esc = window.AWTUI.esc;
+const label = window.AWT.label;
+const fold = window.AWT.fold;
 
 const MAX_CHIPS = 6;
 let items = [];
@@ -125,7 +127,7 @@ function applyQueryParams() {
 function renderFilters() {
   const sigs = ["All", ...new Set(items.map(x => x.impact_type || "General AI development"))];
   document.getElementById("sigFilters").innerHTML = sigs.map(sig =>
-    `<button type="button" class="chip ${activeSig === sig ? "active" : ""}" aria-pressed="${activeSig === sig}" data-sig="${esc(sig)}">${esc(sig === "All" ? t("common.all") : sig)}</button>`
+    `<button type="button" class="chip ${activeSig === sig ? "active" : ""}" aria-pressed="${activeSig === sig}" data-sig="${esc(sig)}">${esc(sig === "All" ? t("common.all") : label(sig))}</button>`
   ).join("");
   document.querySelectorAll("#sigFilters button").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -161,7 +163,8 @@ function formatMatchedTerms(x) {
 }
 
 function render() {
-  const q = document.getElementById("q").value.trim().toLowerCase();
+  const q = document.getElementById("q").value.trim();
+  const wanted = fold(q);
   const sort = document.getElementById("sortBy").value;
   const list = items.filter(x => {
     if (activeSig !== "All" && (x.impact_type || "General AI development") !== activeSig) return false;
@@ -178,7 +181,8 @@ function render() {
       if (!okCty) return false;
     }
     if (!q) return true;
-    return `${x.title || ""} ${x.source || ""} ${JSON.stringify(x.occupations || [])} ${JSON.stringify(x.sectors || [])} ${JSON.stringify(x.countries || [])}`.toLowerCase().includes(q);
+    const names = [...(x.occupations || []), ...(x.sectors || []), ...(x.countries || [])].map(y => label(y.name)).join(" ");
+    return fold(`${x.title || ""} ${x.source || ""} ${names} ${JSON.stringify([x.occupations || [], x.sectors || [], x.countries || []])}`).includes(wanted);
   }).slice().sort((a, b) => {
     if (sort === "source") return (a.source || "").localeCompare(b.source || "") || (b.published_at || "").localeCompare(a.published_at || "");
     return (b.published_at || "").localeCompare(a.published_at || "") || (a.title || "").localeCompare(b.title || "");
@@ -201,10 +205,10 @@ function render() {
   const hasFilter = activeSig !== "All" || Boolean(activeTag) || Boolean(activeOcc) || Boolean(activeCountry) || Boolean(q);
   if (hasFilter) {
     const parts = [];
-    if (activeSig !== "All") parts.push(`${t("common.filterSignal")}: ${esc(activeSig)}`);
-    if (activeOcc) parts.push(`${t("common.filterOccupation")}: ${esc(activeOcc)}`);
-    if (activeTag) parts.push(`${t("common.filterTag")}: ${esc(activeTag)}`);
-    if (activeCountry) parts.push(`${t("common.filterCountry")}: ${esc(activeCountry)}`);
+    if (activeSig !== "All") parts.push(`${t("common.filterSignal")}: ${esc(label(activeSig))}`);
+    if (activeOcc) parts.push(`${t("common.filterOccupation")}: ${esc(label(activeOcc))}`);
+    if (activeTag) parts.push(`${t("common.filterTag")}: ${esc(label(activeTag))}`);
+    if (activeCountry) parts.push(`${t("common.filterCountry")}: ${esc(label(activeCountry))}`);
     if (q) parts.push(`${t("common.filterSearch")}: “${esc(q)}”`);
     bar.innerHTML = `<span>${t("explorer.activeFilters", { parts: parts.join(" · "), n: list.length, es: list.length === 1 ? "" : "es" })}</span><button type="button" class="clear-btn" id="clearFiltersBtn">${esc(t("common.clearFilters"))}</button>`;
     document.getElementById("clearFiltersBtn").addEventListener("click", clearFilters);
@@ -216,17 +220,17 @@ function render() {
     const cardId = String(x.id || x.url || x.title);
     const occChips = (x.occupations || []).map(y => {
       const terms = (y.matched_terms || []).join(", ");
-      return `<a class="chip" href="job-profile.html?job=${encodeURIComponent(y.name || y.id || "")}" title="Open ${esc(y.name)} profile (matched: ${esc(terms)})">${esc(y.name)} ↗</a>`;
+      return `<a class="chip" href="job-profile.html?job=${encodeURIComponent(y.name || y.id || "")}" title="${esc(t("explorer.matchTerms"))}: ${esc(terms)}">${esc(label(y.name))} ↗</a>`;
     });
     const secChips = (x.sectors || []).map(y => {
       const isAct = activeTag.toLowerCase() === String(y.name || "").toLowerCase();
       const terms = (y.matched_terms || []).join(", ");
-      return `<button type="button" class="chip sec ${isAct ? "active" : ""}" aria-pressed="${isAct}" data-tag="${esc(y.name)}" title="Filter by sector: ${esc(y.name)} (matched: ${esc(terms)})">${esc(y.name)}</button>`;
+      return `<button type="button" class="chip sec ${isAct ? "active" : ""}" aria-pressed="${isAct}" data-tag="${esc(y.name)}" title="${esc(t("explorer.matchTerms"))}: ${esc(terms)}">${esc(label(y.name))}</button>`;
     });
     const ctyChips = (x.countries || []).map(y => {
       const isAct = activeCountry.toLowerCase() === String(y.name || "").toLowerCase() || activeTag.toLowerCase() === String(y.name || "").toLowerCase();
       const terms = (y.matched_terms || []).join(", ");
-      return `<button type="button" class="chip cty ${isAct ? "active" : ""}" aria-pressed="${isAct}" data-tag="${esc(y.name)}" title="Filter by country: ${esc(y.name)} (matched: ${esc(terms)})">${esc(y.name)}</button>`;
+      return `<button type="button" class="chip cty ${isAct ? "active" : ""}" aria-pressed="${isAct}" data-tag="${esc(y.name)}" title="${esc(t("explorer.matchTerms"))}: ${esc(terms)}">${esc(label(y.name))}</button>`;
     });
 
     const allChips = [...occChips, ...secChips, ...ctyChips];
@@ -241,7 +245,7 @@ function render() {
     const matchHtml = matched.length ? `<div class="match-note">${esc(t("explorer.matchTerms"))}: ${matched.map(v => `<span>${esc(v)}</span>`).join(" · ")}</div>` : "";
     const mono = AWTUI.sourceMonogram(x.source);
 
-    return `<article class="card card-flex"><div><div class="meta-row"><span class="monogram">${esc(mono)}</span><div class="meta">${esc(x.impact_type || "AI development")} · ${esc(x.evidence_level || "")}</div></div><h3>${esc(x.title)}</h3><div class="chips">${visibleChips.join("")}${toggleBtn}</div>${matchHtml}</div><div class="card-foot"><span>${esc(x.source || "Source")} · ${esc(AWTUI.formatDate(x.published_at))}</span><a class="source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(t("common.readSource"))} ↗</a></div></article>`;
+    return `<article class="card card-flex"><div><div class="meta-row"><span class="monogram">${esc(mono)}</span><div class="meta">${esc(label(x.impact_type || "General AI development"))} · ${esc(label(x.evidence_level))}</div></div><h3>${esc(x.title)}</h3><div class="chips">${visibleChips.join("")}${toggleBtn}</div>${matchHtml}</div><div class="card-foot"><span>${esc(x.source || "Source")} · ${esc(AWTUI.formatDate(x.published_at))}</span><a class="source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(t("common.readSource"))} ↗</a></div></article>`;
   }).join("") || `<div class="empty">${esc(items.length ? t("explorer.noMatching") : t("explorer.noData"))}</div>`;
 
   document.querySelectorAll("[data-tag]").forEach(btn => {
