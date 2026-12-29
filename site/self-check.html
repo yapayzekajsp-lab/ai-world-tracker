@@ -19,8 +19,7 @@
   <meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .selfcheck-hero { margin: 18px 0 16px; max-width: 900px; }
-    .selfcheck-panel { max-width: 900px; }
+        .selfcheck-panel { max-width: 900px; }
     .selfcheck-select { width: 100%; margin: 8px 0 4px; }
     .task-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .task-option {
@@ -29,28 +28,28 @@
       align-items: flex-start;
       border: 1px solid var(--line);
       background: var(--panel);
-      border-radius: 12px;
+      border-radius: 6px;
       padding: 12px;
     }
     .task-option input { margin-top: 4px; }
     .task-option strong { display: block; font-size: 14px; }
-    .task-desc { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .task-desc { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; }
     .selfcheck-result {
       margin-top: 16px;
       border: 1px solid var(--line);
       background: var(--panel);
-      border-radius: 16px;
+      border-radius: 6px;
       padding: 18px;
     }
     .selfcheck-result[hidden] { display: none; }
     .selfcheck-prompt, .selfcheck-status, .selfcheck-error { color: var(--muted); font-size: 14px; }
-    .selfcheck-error { color: #fbbf24; }
+    .selfcheck-error { color: #b00020; }
     .evidence-list { display: grid; gap: 10px; margin: 10px 0 0; }
     .evidence-item { border-top: 1px solid var(--line); padding-top: 10px; font-size: 14px; }
     .evidence-item:first-child { border-top: 0; padding-top: 0; }
-    .evidence-item a { color: var(--mint); }
-    .evidence-item div { color: var(--muted); font-size: 12px; margin-top: 3px; }
-    .evidence-note { color: var(--muted); font-size: 13px; }
+    .evidence-item a { color: var(--accent); }
+    .evidence-item div { color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+    .evidence-note { color: var(--muted); font-size: 14px; }
     .skill-list { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
     .selfcheck-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn-ghost {
@@ -60,7 +59,7 @@
       min-height: 40px;
       padding: 9px 14px;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 6px;
       background: var(--panel2);
       color: var(--text);
       font: inherit;
@@ -68,7 +67,7 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .btn-ghost:hover { border-color: var(--mint); color: var(--mint); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
     @media (max-width: 740px) {
       .task-options { grid-template-columns: 1fr; }
       .selfcheck-actions { flex-direction: column; align-items: stretch; }
@@ -80,7 +79,7 @@
 <a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
 <div class="wrap">
   <header>
-    <a class="brand" href="index.html"><span>◉</span> AI WORLD TRACKER<small>DAILY AI SIGNAL TRACKER</small></a>
+    <a class="brand" href="index.html">AI World Tracker</a>
     <nav aria-label="Primary navigation">
       <a href="dashboard.html" data-i18n="common.dashboard">Dashboard</a>
       <a href="job-profile.html" data-i18n="common.jobs">Job Profiles</a>
@@ -94,7 +93,7 @@
   </header>
 
   <main id="main-content">
-    <section class="selfcheck-hero">
+    <section class="selfcheck-hero band">
       <div class="eyebrow" data-i18n="selfcheck.eyebrow">30-SECOND ROLE SELF-CHECK</div>
       <h1 data-i18n="selfcheck.title">How much signal is in my role?</h1>
       <p data-i18n="selfcheck.lead">A 30-second, honest look at curated evidence for your role. This is not a risk score, automation rate or job-loss forecast.</p>
@@ -103,7 +102,7 @@
     <section class="panel selfcheck-panel" aria-labelledby="selfcheckFormTitle">
       <h2 id="selfcheckFormTitle" data-i18n="selfcheck.roleLabel">1. Choose your role</h2>
       <label class="sr-only" for="roleSelect" data-i18n="selfcheck.roleLabel">Choose your role</label>
-      <select id="roleSelect" class="selfcheck-select">
+      <select id="roleSelect" class="sort-select selfcheck-select">
         <option value="" data-i18n="selfcheck.rolePlaceholder">Select a role…</option>
       </select>
 
@@ -160,7 +159,7 @@
 
   function populateRoles() {
     const select = $("roleSelect");
-    select.innerHTML = '<option value="" data-i18n="selfcheck.rolePlaceholder">Select a role…</option>';
+    select.innerHTML = '<option value="" data-i18n="selfcheck.rolePlaceholder">' + window.AWTUI.esc(window.AWT.t("selfcheck.rolePlaceholder")) + '</option>';
     Object.entries(profiles).forEach(([key, p]) => {
       const option = document.createElement("option");
       option.value = key;
