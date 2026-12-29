@@ -69,11 +69,24 @@
           ]
         ],
         "skills": [
-          "AI çıktısını doğrulama",
-          "Araştırma verisi okuryazarlığı",
-          "Alan bilgisiyle karar verme",
-          "Sorumlu araştırma"
-        ]
+          [
+            "AI çıktısını doğrulama",
+            "İddiaları, kaynakları, hesapları ve tekrarlanabilirliği kontrol etme."
+          ],
+          [
+            "Araştırma verisi okuryazarlığı",
+            "Veri kalitesini, yöntemi, yanlılığı ve belirsizliği anlama."
+          ],
+          [
+            "Alan bilgisiyle karar verme",
+            "Doğru soruyu kurma ve sonuçları yorumlama."
+          ],
+          [
+            "Sorumlu araştırma",
+            "Gizlilik, fikri mülkiyet, atıf ve AI kullanımını açıklama."
+          ]
+        ],
+        "object": "Araştırmacıları"
       }
     },
     {
@@ -144,11 +157,24 @@
           ]
         ],
         "skills": [
-          "Kod inceleme ve doğrulama",
-          "Sistem mimarisi",
-          "Güvenlik farkındalığı",
-          "AI araçlarına hâkimiyet"
-        ]
+          [
+            "Kod inceleme ve doğrulama",
+            "AI'nin yazdığı kodu doğruluk ve güvenlik açısından inceleme."
+          ],
+          [
+            "Sistem mimarisi",
+            "Tek tek kod parçalarının ötesinde güvenilir, bakımı kolay sistemler tasarlama."
+          ],
+          [
+            "Güvenlik farkındalığı",
+            "Açıkları, sızan parolaları ve güvensiz bağımlılıkları yakalama."
+          ],
+          [
+            "AI araçlarına hâkimiyet",
+            "Kod yazan AI araçlarını yönlendirme, sınama ve güvenle kullanma."
+          ]
+        ],
+        "object": "Yazılım geliştiricileri"
       }
     },
     {
@@ -219,11 +245,24 @@
           ]
         ],
         "skills": [
-          "Empati ve gerilimi düşürme",
-          "Üst birime aktarma kararı",
-          "Bilgi doğrulama",
-          "Ürün uzmanlığı"
-        ]
+          [
+            "Empati ve gerilimi düşürme",
+            "Gergin veya hassas müşteri görüşmelerini yönetme."
+          ],
+          [
+            "Üst birime aktarma kararı",
+            "Otomasyonun işi ne zaman insana devretmesi gerektiğini bilme."
+          ],
+          [
+            "Bilgi doğrulama",
+            "AI'nin önerdiği kural, iade ve süre bilgisini doğrulama."
+          ],
+          [
+            "Ürün uzmanlığı",
+            "Standart belgelerde olmayan durumları çözme."
+          ]
+        ],
+        "object": "Müşteri destek uzmanlarını"
       }
     },
     {
@@ -294,11 +333,24 @@
           ]
         ],
         "skills": [
-          "Yaratıcı yönetim",
-          "Marka tutarlılığı",
-          "Telif ve lisans",
-          "Sanatsal ince işçilik"
-        ]
+          [
+            "Yaratıcı yönetim",
+            "Özgünlüğü, zevki ve görsel kimlik bütünlüğünü koruma."
+          ],
+          [
+            "Marka tutarlılığı",
+            "Yazı tipi, renk ve üslubun kurallara uymasını sağlama."
+          ],
+          [
+            "Telif ve lisans",
+            "Atıf, eğitim verisi etiği ve ticari hakları yönetme."
+          ],
+          [
+            "Sanatsal ince işçilik",
+            "Son düzeltme, renk doğruluğu ve baskı ya da ekran için son rötuş."
+          ]
+        ],
+        "object": "Grafik tasarımcıları"
       }
     },
     {
@@ -369,11 +421,24 @@
           ]
         ],
         "skills": [
-          "Mali denetim muhakemesi",
-          "Mevzuat bilgisi",
-          "Veri bütünlüğü ve kontroller",
-          "Danışmanlık iletişimi"
-        ]
+          [
+            "Mali denetim muhakemesi",
+            "Tahminleri, tahakkukları ve önemli sapmaları doğrulama."
+          ],
+          [
+            "Mevzuat bilgisi",
+            "Vergi, muhasebe standartları ve yasal bildirimlerde güncel kalma."
+          ],
+          [
+            "Veri bütünlüğü ve kontroller",
+            "Otomatik süreçlerde fark edilmeyen hataları önleme."
+          ],
+          [
+            "Danışmanlık iletişimi",
+            "Riskleri ve seçenekleri iş ortaklarına açıklama."
+          ]
+        ],
+        "object": "Muhasebecileri"
       }
     },
     {
@@ -444,11 +509,24 @@
           ]
         ],
         "skills": [
-          "Marka sesi ve etik",
-          "Stratejik konumlandırma",
-          "Deney tasarımı",
-          "Gizlilik kurallarına uyum"
-        ]
+          [
+            "Marka sesi ve etik",
+            "Sıradan içerikten ve yanıltıcı iddialardan kaçınma."
+          ],
+          [
+            "Stratejik konumlandırma",
+            "Ürünü yüzeysel mesajların ötesinde farklılaştırma."
+          ],
+          [
+            "Deney tasarımı",
+            "Temiz A/B testleri kurma ve sonucu dürüstçe yorumlama."
+          ],
+          [
+            "Gizlilik kurallarına uyum",
+            "Kişiselleştirmede izin kurallarına uyma."
+          ]
+        ],
+        "object": "Pazarlama uzmanlarını"
       }
     },
     {
@@ -519,11 +597,24 @@
           ]
         ],
         "skills": [
-          "Pedagojik muhakeme",
-          "Akademik dürüstlük",
-          "Öğrenci desteği ve empati",
-          "AI okuryazarlığı eğitimi"
-        ]
+          [
+            "Pedagojik muhakeme",
+            "Hızı ve anlatımı öğrenciye göre ayarlama."
+          ],
+          [
+            "Akademik dürüstlük",
+            "AI kullanılan bir sınıfta adil değerlendirme tasarlama."
+          ],
+          [
+            "Öğrenci desteği ve empati",
+            "Motivasyon, özgüven ve iyi oluş için rehberlik etme."
+          ],
+          [
+            "AI okuryazarlığı eğitimi",
+            "Öğrencilere kaynak doğrulamayı ve eleştirel düşünmeyi öğretme."
+          ]
+        ],
+        "object": "Öğretmenleri"
       }
     },
     {
@@ -594,11 +685,24 @@
           ]
         ],
         "skills": [
-          "Hukuki doğrulama",
-          "Gizlilik ve meslek sırrı",
-          "Risk ve strateji muhakemesi",
-          "Meslek etiği"
-        ]
+          [
+            "Hukuki doğrulama",
+            "Her atfın gerçekten var olduğunu ve güncel hukuka uyduğunu doğrulama."
+          ],
+          [
+            "Gizlilik ve meslek sırrı",
+            "Müvekkil verisini onaylı ortamlarda koruma."
+          ],
+          [
+            "Risk ve strateji muhakemesi",
+            "Pazarlık gücünü ve gerçek riski tartma."
+          ],
+          [
+            "Meslek etiği",
+            "Nihai hukuki görüşün sorumluluğunu taşıma."
+          ]
+        ],
+        "object": "Avukatları"
       }
     },
     {
@@ -669,11 +773,24 @@
           ]
         ],
         "skills": [
-          "Klinik muhakeme",
-          "Hasta güvenliği kontrolü",
-          "Empati ve yatak başı bakım",
-          "Sağlık verisi gizliliği"
-        ]
+          [
+            "Klinik muhakeme",
+            "Verilere yansımayan ince hasta belirtilerini değerlendirme."
+          ],
+          [
+            "Hasta güvenliği kontrolü",
+            "AI notlarını ve uyarılarını harekete geçmeden önce kontrol etme."
+          ],
+          [
+            "Empati ve yatak başı bakım",
+            "Güven kurma ve hastaya duygusal destek verme."
+          ],
+          [
+            "Sağlık verisi gizliliği",
+            "Hassas sağlık kayıtlarını sorumlulukla kullanma."
+          ]
+        ],
+        "object": "Hemşireleri"
       }
     },
     {
@@ -744,11 +861,24 @@
           ]
         ],
         "skills": [
-          "İstatistiksel titizlik",
-          "Veri kalitesi kontrolü",
-          "İş bağlamı",
-          "Net hikâye anlatımı"
-        ]
+          [
+            "İstatistiksel titizlik",
+            "Yanıltıcı ilişkilerden ve örneklem yanlılığından kaçınma."
+          ],
+          [
+            "Veri kalitesi kontrolü",
+            "Tanımları, veri birleştirmelerini ve oranların paydasını kontrol etme."
+          ],
+          [
+            "İş bağlamı",
+            "Göstergeleri gerçek iş kararlarına bağlama."
+          ],
+          [
+            "Net hikâye anlatımı",
+            "Belirsizliği yöneticilere dürüstçe anlatma."
+          ]
+        ],
+        "object": "Veri analistlerini"
       }
     },
     {
@@ -819,11 +949,24 @@
           ]
         ],
         "skills": [
-          "İlişki kurma",
-          "İhtiyaç analizi ve pazarlık",
-          "Doğruluk ve dürüstlük",
-          "Etik iletişim"
-        ]
+          [
+            "İlişki kurma",
+            "Dikkatle dinleme ve uzun vadeli güven kazanma."
+          ],
+          [
+            "İhtiyaç analizi ve pazarlık",
+            "Karmaşık alıcı önceliklerini ve itirazlarını yönetme."
+          ],
+          [
+            "Doğruluk ve dürüstlük",
+            "Verilen sözler doğru kalsın diye AI taslaklarını gözden geçirme."
+          ],
+          [
+            "Etik iletişim",
+            "Gizliliğe saygı gösterme, istenmeyen toplu mesajdan kaçınma."
+          ]
+        ],
+        "object": "Satış temsilcilerini"
       }
     },
     {
@@ -894,11 +1037,24 @@
           ]
         ],
         "skills": [
-          "Kültürel incelik",
-          "Son düzelti uzmanlığı",
-          "Alan doğruluğu",
-          "Gizlilik"
-        ]
+          [
+            "Kültürel incelik",
+            "Niyeti, mizahı ve bağlamı diller arasında koruma."
+          ],
+          [
+            "Son düzelti uzmanlığı",
+            "Akıcı görünen ama yanlış olan AI çevirilerini yakalama."
+          ],
+          [
+            "Alan doğruluğu",
+            "Hukuk, tıp ve teknik terimleri güvenle kullanma."
+          ],
+          [
+            "Gizlilik",
+            "Yayımlanmamış veya hassas metinleri koruma."
+          ]
+        ],
+        "object": "Çevirmenleri"
       }
     },
     {
@@ -969,11 +1125,24 @@
           ]
         ],
         "skills": [
-          "Ekipman ve güvenlik muhakemesi",
-          "İnsan-makine uyumu",
-          "Arıza giderme",
-          "Kalite sorumluluğu"
-        ]
+          [
+            "Ekipman ve güvenlik muhakemesi",
+            "Hattı ne zaman durdurup elle müdahale edeceğini bilme."
+          ],
+          [
+            "İnsan-makine uyumu",
+            "Otomatik sistemlerin yanında güvenle çalışma."
+          ],
+          [
+            "Arıza giderme",
+            "Sensörlerin kaçırdığı fiziksel arızaları bulma."
+          ],
+          [
+            "Kalite sorumluluğu",
+            "Toleransları ve bitmiş ürün standartlarını doğrulama."
+          ]
+        ],
+        "object": "Üretim işçilerini"
       }
     },
     {
@@ -1044,11 +1213,24 @@
           ]
         ],
         "skills": [
-          "Adalet ve önyargı kontrolü",
-          "İnsan muhakemesi",
-          "İş hukuku bilgisi",
-          "Gizlilik"
-        ]
+          [
+            "Adalet ve önyargı kontrolü",
+            "Otomatik eleme sonuçlarını haksız dışlama ve önyargı açısından kontrol etme."
+          ],
+          [
+            "İnsan muhakemesi",
+            "Adayın koşullarını, potansiyelini ve ekibin ihtiyacını anahtar kelimelerin ötesinde değerlendirme."
+          ],
+          [
+            "İş hukuku bilgisi",
+            "İş mevzuatına ve işe alım kurallarına uyma."
+          ],
+          [
+            "Gizlilik",
+            "Çalışan ve adayların hassas kişisel verisini koruma."
+          ]
+        ],
+        "object": "İK uzmanlarını"
       }
     }
   ]

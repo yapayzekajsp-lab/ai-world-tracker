@@ -108,6 +108,31 @@ footer{background:var(--white);padding-block:64px 48px}
 footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 28px}
 footer li a{display:block;padding-block:10px;font-weight:600}
 
+.links{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:0 26px}
+.links a{display:block;padding-block:10px}
+.jobs h3{font-size:26px;font-stretch:85%;margin-top:44px}
+
+/* Occupation pages */
+.lead{padding-block:64px 56px}
+.lead h1{font-size:clamp(40px,7.4vw,92px);font-stretch:88%;max-width:13em}
+.lead p{max-width:62ch;margin:18px 0 0}
+.lead .answer{font-size:clamp(20px,2.4vw,26px);line-height:1.4;font-weight:600;margin-top:28px}
+.lead .btn{margin-top:28px;font-size:19px}
+.sides{display:flex}
+.side{flex:var(--n) 1 320px;padding:48px max(20px,calc((100vw - 1140px)/2)) 56px;background:var(--pink)}
+.side.ai{background:var(--cobalt);color:var(--white)}
+.side+.side{padding-left:36px}
+.side:not(:last-child){padding-right:36px}
+.side h2{font-size:clamp(26px,3vw,38px);font-stretch:85%}
+.side ul,.skills{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:26px 36px}
+.side h3,.skills h3{font:700 20px/1.25 Hanken,sans-serif}
+.side p,.skills p{margin:5px 0 0}
+.block{padding-block:64px 0}
+.block:last-child{padding-bottom:72px}
+.block h2{font-size:clamp(30px,4vw,48px);font-stretch:88%}
+.block>p{max-width:62ch}
+.block .stories{min-height:0}
+
 @media(max-width:760px){
   .top{flex-wrap:wrap;padding-bottom:4px}
   .top nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none}
@@ -122,6 +147,9 @@ footer li a{display:block;padding-block:10px;font-weight:600}
   .row{grid-template-columns:1fr;gap:5px;padding-block:7px}
   .segs{height:30px}
   .segs i{font-size:0}
+  .lead{padding-block:40px}
+  .sides{display:block}
+  .side,.side+.side,.side:not(:last-child){padding:36px 20px 40px}
   .stories{columns:1}
   .bars{height:110px;gap:3px}
 }

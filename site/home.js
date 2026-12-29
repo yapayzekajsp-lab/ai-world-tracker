@@ -18,6 +18,7 @@
       jobsTitle: "14 occupations, task by task",
       jobsText: "Blue tasks can be sped up or supported by AI. Pink ones depend on human judgement. These are our editorial labels, not measurements. Pick a row to split that job yourself.",
       rowLabel: "Split this job: {job}. {a} of {total} tasks labelled AI.",
+      linksTitle: "Read about each occupation",
       daysTitle: "Drag back through the news", daysText: "Each bar is one day of selected AI stories. Headlines stay in their original language.",
       stories: "{date}: {n} stories", story: "{date}: 1 story", none: "{date}: no stories", more: "Read all stories from {month}",
       daysFailed: "The news archive could not be loaded. Open the Daily Brief instead.",
@@ -39,6 +40,7 @@
       jobsTitle: "14 meslek, görev görev",
       jobsText: "Mavi görevleri AI hızlandırabilir veya destekleyebilir. Pembe görevler insan muhakemesine dayanır. Bunlar editoryal etiketlerimizdir, ölçüm değildir. Bir satıra dokun, o işi kendin paylaştır.",
       rowLabel: "Bu işi paylaştır: {job}. {total} görevin {a} tanesi AI etiketli.",
+      linksTitle: "Her mesleğin sayfası",
       daysTitle: "Haberlerde geriye git", daysText: "Her çubuk, seçilmiş AI haberlerinin bir günü. Başlıklar özgün dilinde.",
       stories: "{date}: {n} haber", story: "{date}: 1 haber", none: "{date}: haber yok", more: "{month} haberlerinin tamamını oku",
       daysFailed: "Haber arşivi yüklenemedi. Bunun yerine Günlük Brifing'i açabilirsin.",
@@ -66,8 +68,14 @@
         var shown = tr ? tr.tasks[i] : t;
         return { name: shown[0], text: shown[1], ai: job.taskImpact[t[0]] !== "human" };
       }),
-      skills: tr ? tr.skills : job.skills.map(function (k) { return k[0]; })
+      skills: (tr ? tr.skills : job.skills).map(function (k) { return k[0]; })
     };
+  }
+  // Must match the file names scripts/build_pages.py writes.
+  function pageUrl(job) {
+    if (lang() !== "tr") return "jobs/" + job.id.replace(/_/g, "-") + ".html";
+    var plain = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u" };
+    return "tr/meslek/" + job.tr.name.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, function (c) { return plain[c]; }).replace(/[^a-z0-9]+/g, "-") + ".html";
   }
   function setShare(value) { stage.style.setProperty("--share", Math.max(18, Math.min(82, value))); }
   function settledShare() {
@@ -147,7 +155,7 @@
       '<div class="acts"><button type="button" class="btn main" id="save">' + esc(s("save")) + '</button><button type="button" class="btn" id="share">' + esc(s("share")) + '</button><button type="button" class="btn" id="again">' + esc(s("again")) + "</button></div>" +
       "<h3>" + esc(s("skills")) + "</h3><p style=\"margin-top:4px\">" + esc(r.v.skills.join(", ")) + ".</p>" +
       "<h3>" + esc(s("proof")) + "</h3>" + (stories.length ? '<ul class="proof">' + stories.map(storyItem).join("") + "</ul>" : '<p style="margin-top:4px">' + esc(s("noProof")) + "</p>") +
-      '<p><a href="job-profile.html?job=' + encodeURIComponent(state.job.name) + '">' + esc(s("profile")) + "</a></p>");
+      '<p><a href="' + esc(pageUrl(state.job)) + '">' + esc(s("profile")) + "</a></p>");
     $("again").addEventListener("click", function () { state = { phase: "start", job: state.job, picks: [] }; render(); $("pick").focus(); });
     $("save").addEventListener("click", saveCard);
     $("share").addEventListener("click", share);
@@ -158,7 +166,7 @@
     return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.title) + "</a><small>" + esc(a.source) + ", " + esc(dateText((a.published_at || "").slice(0, 10))) + "</small></li>";
   }
 
-  function shareUrl() { return "https://yapayzekajsp-lab.github.io/ai-world-tracker/?job=" + state.job.id; }
+  function shareUrl() { return "https://yapayzekajsp-lab.github.io/ai-world-tracker/" + (lang() === "tr" ? "tr/" : "") + "?job=" + state.job.id; }
 
   function share() {
     var r = tally(), text = s("shareText", { job: r.v.name, a: r.a, m: r.m, total: r.total });
@@ -263,7 +271,10 @@
     setShare(settledShare());
     renderPiles();
   }
-  function renderAll() { render(); renderRows(); renderDay(); }
+  function renderLinks() {
+    $("jobLinks").innerHTML = jobs.map(function (j) { return '<li><a href="' + esc(pageUrl(j)) + '">' + esc(view(j).name) + "</a></li>"; }).join("");
+  }
+  function renderAll() { render(); renderRows(); if (jobs.length) renderLinks(); renderDay(); }
 
   // Dragging: the seam follows the card.
   var drag = null;

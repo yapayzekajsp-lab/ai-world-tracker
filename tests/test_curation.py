@@ -1,5 +1,7 @@
 """Run with: python -m unittest discover tests"""
 import json
+import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -10,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from analyze_impact import revalidate_impact  # noqa: E402
 from auto_curate import filter_news, refresh_snapshot_counts, update_archive  # noqa: E402
+from build_pages import build  # noqa: E402
 from text_utils import is_ai_related  # noqa: E402
 
 TAX = json.loads((ROOT / "data" / "impact_taxonomy.json").read_text(encoding="utf-8"))
@@ -125,6 +128,30 @@ class JobProfiles(unittest.TestCase):
             self.assertEqual(len(job["tr"]["tasks"]), len(job["tasks"]), job["id"])
             self.assertEqual(len(job["tr"]["skills"]), len(job["skills"]), job["id"])
             self.assertEqual(set(job["taskImpact"]), {t[0] for t in job["tasks"]}, job["id"])
+
+
+class BuildPages(unittest.TestCase):
+    def test_every_page_exists_links_resolve_and_languages_pair_up(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            shutil.copytree(ROOT / "site", out)
+            build(out)
+            pages = [*out.glob("jobs/*.html"), *out.glob("tr/meslek/*.html"), out / "index.html", out / "tr" / "index.html"]
+            self.assertEqual(len(pages), 30)
+            sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+            titles = set()
+            for page in pages:
+                html = page.read_text(encoding="utf-8")
+                titles.add(re.search(r"<title[^>]*>(.*?)</title>", html)[1])
+                canonical = re.search(r'rel="canonical" href="([^"]+)"', html)[1]
+                self.assertIn(f"<loc>{canonical}</loc>", sitemap)
+                self.assertEqual(html.count('rel="alternate"'), 3, page)
+                base = page.parent.parent if page.parent.name == "tr" else page.parent
+                for link in re.findall(r'(?:href|src)="([^"#]+)"', html.replace('<base href="../">', "")):
+                    if not link.startswith("http"):
+                        self.assertTrue((base / link.split("?")[0]).exists(), f"{page}: {link}")
+            self.assertEqual(len(titles), 30)
+            self.assertIn("Bu iş kimin?", (out / "tr" / "index.html").read_text(encoding="utf-8"))
 
 
 class SourceConfig(unittest.TestCase):

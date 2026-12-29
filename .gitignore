@@ -6,3 +6,8 @@ venv/
 *.sqlite
 *.sqlite3
 *.db
+
+# Written by scripts/build_pages.py
+site/jobs/
+site/tr/
+site/sitemap.xml
