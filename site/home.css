@@ -168,7 +168,8 @@ footer li a{display:block;padding-block:10px;font-weight:600}
 .trend h3{font:700 18px/1.3 Hanken,sans-serif}
 .signalline{display:flex;flex-wrap:wrap;gap:4px 18px;margin:20px 0 0}
 .ask{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:26px}
-.friend{font-weight:700}
+.friend,.note{font-weight:700}
+.note{margin:22px 0 0}
 .reason{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin-top:38px}
 .reason p{margin:6px 0 24px;max-width:58ch}
 .reason .links{margin-top:0}

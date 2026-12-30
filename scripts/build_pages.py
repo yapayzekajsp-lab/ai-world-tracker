@@ -55,9 +55,9 @@ TEXT = {
 
 TREND_TEXT = {
     "en": {
-        "title": "What's next for AI? Six trends to watch by the end of 2027", "h1": "What's next?",
-        "description": "Six possible AI trends until the end of 2027, with the headlines behind them, the occupations they may touch and what would prove us wrong.",
-        "lead": "Six things that could happen with AI by the end of 2027. Read the stories behind each one, then make your own guess.",
+        "title": "What's next for AI? Trends to watch by the end of 2027", "h1": "What's next?",
+        "description": "Possible AI trends until the end of 2027, with the headlines behind them, the occupations they may touch and what would prove us wrong.",
+        "lead": "Things that could happen with AI by the end of 2027. Read the stories behind each one, then make your own guess.",
         "honest": "These are our reading of the news, not facts and not measurements. Each one says what would prove us wrong.",
         "strong": "Strong signal", "growing": "Growing signal", "early": "Early signal",
         "count": "In {n} of the last 30 days' {total} headlines, from {s} publishers", "ask": "Will it happen by the end of 2027?",
@@ -68,9 +68,9 @@ TREND_TEXT = {
         "how": "Every morning we count the headlines that mention each topic among the stories we selected in the last 30 days. A signal is strong at 8% or more from at least 5 publishers, growing at 2% or more from at least 3, and early below that. The count shows how much is written about a topic, not how likely the trend is. We write the predictions ourselves.",
     },
     "tr": {
-        "title": "Yapay zekâda sırada ne var? 2027 sonuna kadar 6 trend", "h1": "Sırada ne var?",
-        "description": "2027'nin sonuna kadar yapay zekâda görebileceğimiz altı trend: arkasındaki haberler, etkileyebileceği meslekler ve neyin bizi yanıltacağı.",
-        "lead": "2027'nin sonuna kadar yapay zekâda olabilecek altı şey. Arkasındaki haberlere bak, sonra kendi tahminini yap.",
+        "title": "Yapay zekâda sırada ne var? 2027 sonuna kadar izlenecek trendler", "h1": "Sırada ne var?",
+        "description": "2027'nin sonuna kadar yapay zekâda görebileceğimiz trendler: arkasındaki haberler, etkileyebileceği meslekler ve neyin bizi yanıltacağı.",
+        "lead": "2027'nin sonuna kadar yapay zekâda olabilecekler. Arkasındaki haberlere bak, sonra kendi tahminini yap.",
         "honest": "Bunlar haberlerden çıkardığımız yorumlar; kesin bilgi veya ölçüm değil. Her birinde neyin bizi haksız çıkaracağını da yazdık.",
         "strong": "Güçlü sinyal", "growing": "Gelişen sinyal", "early": "Erken sinyal",
         "count": "Son 30 günün {total} başlığından {n} tanesi, {s} farklı yayıncı", "ask": "2027'nin sonuna kadar olur mu?",
@@ -161,12 +161,13 @@ def trends_page(signals, jobs, lang, nav):
             f'<li><a href="{e(a["url"])}" target="_blank" rel="noopener noreferrer">{e(a["title"])}</a>'
             f'<small>{e(a.get("source") or "")}, {day_text(a.get("published_at"), lang)}</small></li>' for a in t["stories"])
         stories = f'<ul class="stories">{stories}</ul>' if stories else f'<p>{e(x["none"])}</p>'
+        note = f'  <p class="note">{e(own["note"])}</p>\n' if own.get("note") else ""
         count = x["count"].format(n=t["count"], total=t["total"], s=t["sources"])
         return f"""<article class="trend" id="{t['id']}" data-trend="{t['id']}"><div class="wrap">
   <h2>{e(own["title"])}</h2>
   <p class="signalline"><span class="signal {t['level']}">{e(x[t["level"]])}</span> {e(count)}</p>
   <div class="ask"><b>{e(x["ask"])}</b><div class="guess" role="group" aria-label="{e(x["ask"])}"><button type="button" class="btn" data-guess="1">{e(x["yes"])}</button><button type="button" class="btn" data-guess="0">{e(x["no"])}</button></div><span class="friend" role="status"></span></div>
-  <div class="reason"><div><h3>{e(x["why"])}</h3><p>{e(own["why"])}</p><h3>{e(x["wrong"])}</h3><p>{e(own["wrong"])}</p><h3>{e(x["jobs"])}</h3><ul class="links">{links}</ul></div>
+{note}  <div class="reason"><div><h3>{e(x["why"])}</h3><p>{e(own["why"])}</p><h3>{e(x["wrong"])}</h3><p>{e(own["wrong"])}</p><h3>{e(x["jobs"])}</h3><ul class="links">{links}</ul></div>
   <div><h3>{e(x["stories"])}</h3>{stories}</div></div>
 </div></article>"""
 

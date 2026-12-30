@@ -32,6 +32,27 @@
       }
     },
     {
+      "id": "money",
+      "match": "\\bshares\\b(?! (its|their|how|new|tips|more|what))|\\bstocks?\\b|\\bselloff\\b|\\binvestors?\\b|\\binvest(s|ed|ing|ments?)?\\b|\\bfund(ed|ing)\\b|\\braises? \\$|\\bvaluations?\\b|\\bipo\\b|\\binitial public offering\\b|\\brevenues?\\b|\\bprofits?\\b|\\bearnings\\b|\\bstartup bets\\b|\\bwall street\\b|\\bsales record\\b|\\bspending\\b|\\bpricier\\b|\\b(ai|market|stock) bubble\\b",
+      "jobs": [
+        "accountant",
+        "sales_representative",
+        "data_analyst"
+      ],
+      "en": {
+        "title": "The money put into AI will be tested, and projects that do not pay will close",
+        "why": "At the end of 2026, finance pages report heavy demand for AI chips and falling shares over AI doubts in the same week. Building AI is expensive, so the people paying for it will ask which projects earn their cost.",
+        "wrong": "We are wrong if, by the end of 2027, large companies keep raising their AI spending and none of them has closed or cut a big AI project because it did not pay.",
+        "note": "This is not investment advice. Do not buy or sell anything because of this page."
+      },
+      "tr": {
+        "title": "AI'ye yatırılan para sınavdan geçecek, kazandırmayan projeler kapanacak",
+        "why": "2026'nın sonunda ekonomi sayfaları aynı hafta içinde hem AI çiplerine büyük talebi hem de AI şüphesiyle düşen hisseleri yazıyor. AI kurmak pahalı. Parayı verenler hangi projenin masrafını çıkardığını soracak.",
+        "wrong": "2027'nin sonuna kadar büyük şirketler AI harcamasını artırmayı sürdürür ve hiçbiri kazandırmadığı için büyük bir AI projesini kapatmaz ya da küçültmezse yanıldık demektir.",
+        "note": "Bu bir yatırım tavsiyesi değildir. Bu sayfaya bakarak bir şey alma ya da satma."
+      }
+    },
+    {
       "id": "rules",
       "match": "\\bregulat(ion|ions|or|ors|ory)\\b|\\blawsuits?\\b|\\bsue[sd]?\\b|\\bcourts?\\b|\\bcopyright|\\bbill\\b|\\blegislat|\\bguardrails?\\b|\\bsafeguards?\\b|\\boversight\\b|\\bpolicy\\b|\\bgovernance\\b|\\bexecutive order\\b|\\bai act\\b",
       "jobs": ["lawyer", "accountant", "hr_specialist"],
