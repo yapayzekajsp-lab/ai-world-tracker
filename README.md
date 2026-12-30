@@ -20,6 +20,7 @@ python -m http.server 8000
 
 Open:
 - `http://localhost:8000/site/index.html` — interactive home page: split an occupation's tasks between AI and yourself
+- `http://localhost:8000/site/trends.html` and `/site/tr/trendler.html` — "What's next?": possible trends with the headlines behind them. The sentences live in `site/data/trends.json`; counts and signal levels are recalculated at every deploy.
 - `http://localhost:8000/site/tr/` and `/site/jobs/` — Turkish home page and occupation pages; run `python scripts/build_pages.py` first (the deploy workflow does this itself)
 - `http://localhost:8000/site/dashboard.html` — daily counter and history
 - `http://localhost:8000/site/daily-brief.html` — approved news
@@ -32,7 +33,7 @@ python -m unittest discover tests
 
 ## What the daily counter means
 - Stories per day: curated articles published on that UTC date. Finished days are recounted on each run; the running day is marked `news_complete: false`, and the dashboard headline shows the last finished day.
-- General technology feeds flagged `ai_filter` in `data/sources.json` only contribute stories that explicitly mention AI.
+- General technology feeds flagged `ai_filter` in `data/sources.json` only contribute stories that explicitly mention AI. Finance feeds use `"ai_filter": "title"`: the headline itself must mention AI.
 - `site/data/archive/YYYY-MM.json` keeps every curated story and impact record by publication month, with `index.json` listing the months. The live lists are capped; the archive is not. Daily Brief and Manager Brief read it through their month selector.
 - Stored impact records are re-checked against the current taxonomy on every run, so retired keywords do not linger.
 - Approved impact records: number of reviewed mappings associated with that date.

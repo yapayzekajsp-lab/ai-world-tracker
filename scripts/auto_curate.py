@@ -88,12 +88,20 @@ def dedupe_news(items):
 
 
 def filter_news(items, sources):
-    """Drop stories without an explicit AI mention from feeds flagged with "ai_filter"."""
-    flagged = {s["name"] for s in sources if s.get("ai_filter")}
-    return [
-        x for x in items
-        if x.get("source") not in flagged or is_ai_related(f"{x.get('title') or ''} {x.get('description') or ''}")
-    ]
+    """Drop stories without an explicit AI mention from feeds flagged with "ai_filter".
+
+    With "ai_filter": "title" the headline itself must mention AI, because finance
+    summaries often mention it in passing. Opinion columns of those feeds are left out.
+    """
+    modes = {s["name"]: s["ai_filter"] for s in sources if s.get("ai_filter")}
+
+    def wanted(item):
+        mode, title = modes.get(item.get("source")), item.get("title") or ""
+        if mode == "title":
+            return is_ai_related(title) and not title.startswith("Opinion |")
+        return not mode or is_ai_related(f"{title} {item.get('description') or ''}")
+
+    return [x for x in items if wanted(x)]
 
 
 def by_newest(items):

@@ -23,7 +23,9 @@
     "arXiv cs.LG": "AX",
     "MIT Technology Review AI": "MT",
     "TechCrunch AI": "TC",
-    "Ars Technica": "AT"
+    "Ars Technica": "AT",
+    "WSJ Technology": "WJ",
+    "WSJ Markets": "WJ"
   };
 
   function sourceMonogram(source) {

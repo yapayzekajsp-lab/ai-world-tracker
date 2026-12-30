@@ -1,14 +1,14 @@
 """Write the pages search engines need as plain HTML.
 
-One page per occupation in English and Turkish, a Turkish home page and the
-sitemap. Runs before every deploy; the output is not committed.
+One page per occupation in English and Turkish, the "What's next?" page in both
+languages, a Turkish home page and the sitemap. Runs before every deploy; the output is not committed.
 
 Usage: python scripts/build_pages.py [site directory]
 """
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
@@ -16,6 +16,11 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 ORIGIN = "https://yapayzekajsp-lab.github.io/ai-world-tracker/"
 STATIC = ["dashboard", "job-profile", "daily-brief", "impact-explorer", "methodology", "monthly-brief", "self-check"]
 MAX_STORIES = 8
+TREND_PAGES = {"en": "trends.html", "tr": "tr/trendler.html"}
+TREND_DAYS = 30
+TREND_STORIES = 4
+# Share of the last 30 days' headlines and number of publishers a level needs.
+TREND_LEVELS = (("strong", 0.08, 5), ("growing", 0.02, 3))
 MONTHS_TR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 
 TEXT = {
@@ -44,6 +49,36 @@ TEXT = {
         "news_note": "Bir mesleğin haberde geçmesi, AI'nin o işi değiştirdiğini kanıtlamaz. Kaynağı açıp kontrol edebilirsin. Başlıklar özgün dilinde.",
         "no_news": "Bu meslek için eşleşme kurallarımızdan geçen haber henüz yok. Bu, AI'nin etkisi olmadığı anlamına gelmez.",
         "others": "Diğer meslekler", "skip": "Ana içeriğe geç", "method": "Görevleri nasıl etiketliyoruz",
+    },
+}
+
+
+TREND_TEXT = {
+    "en": {
+        "title": "What's next for AI? Six trends to watch by the end of 2027", "h1": "What's next?",
+        "description": "Six possible AI trends until the end of 2027, with the headlines behind them, the occupations they may touch and what would prove us wrong.",
+        "lead": "Six things that could happen with AI by the end of 2027. Read the stories behind each one, then make your own guess.",
+        "honest": "These are our reading of the news, not facts and not measurements. Each one says what would prove us wrong.",
+        "strong": "Strong signal", "growing": "Growing signal", "early": "Early signal",
+        "count": "In {n} of the last 30 days' {total} headlines, from {s} publishers", "ask": "Will it happen by the end of 2027?",
+        "yes": "It will", "no": "It won't", "why": "Why we think so", "wrong": "What would prove us wrong", "jobs": "Occupations it may touch",
+        "stories": "Headlines behind it", "none": "No headline matches this trend yet.",
+        "device": "Your guesses are stored only on this device. We do not collect them.",
+        "howTitle": "How we set the signal",
+        "how": "Every morning we count the headlines that mention each topic among the stories we selected in the last 30 days. A signal is strong at 8% or more from at least 5 publishers, growing at 2% or more from at least 3, and early below that. The count shows how much is written about a topic, not how likely the trend is. We write the predictions ourselves.",
+    },
+    "tr": {
+        "title": "Yapay zekâda sırada ne var? 2027 sonuna kadar 6 trend", "h1": "Sırada ne var?",
+        "description": "2027'nin sonuna kadar yapay zekâda görebileceğimiz altı trend: arkasındaki haberler, etkileyebileceği meslekler ve neyin bizi yanıltacağı.",
+        "lead": "2027'nin sonuna kadar yapay zekâda olabilecek altı şey. Arkasındaki haberlere bak, sonra kendi tahminini yap.",
+        "honest": "Bunlar haberlerden çıkardığımız yorumlar; kesin bilgi veya ölçüm değil. Her birinde neyin bizi haksız çıkaracağını da yazdık.",
+        "strong": "Güçlü sinyal", "growing": "Gelişen sinyal", "early": "Erken sinyal",
+        "count": "Son 30 günün {total} başlığından {n} tanesi, {s} farklı yayıncı", "ask": "2027'nin sonuna kadar olur mu?",
+        "yes": "Olur", "no": "Olmaz", "why": "Neden böyle düşünüyoruz?", "wrong": "Ne olursa yanılırız?", "jobs": "Etkileyebileceği meslekler",
+        "stories": "Arkasındaki haberler", "none": "Bu trendle eşleşen haber başlığı henüz yok.",
+        "device": "Tahminlerin yalnızca bu cihazda saklanır, biz toplamayız.",
+        "howTitle": "Sinyali nasıl belirliyoruz?",
+        "how": "Her sabah, son 30 günde seçtiğimiz haberlerin kaçının başlığında bu konu geçiyor diye sayıyoruz. Başlıkların en az %8'i ve en az 5 yayıncı varsa sinyal güçlü, en az %2'si ve en az 3 yayıncı varsa gelişen, altındaysa erken. Bu sayı konunun ne kadar yazıldığını gösterir, gerçekleşme ihtimalini değil. Tahmin cümlelerini kendimiz yazıyoruz.",
     },
 }
 
@@ -78,6 +113,110 @@ def alternates(en, tr):
         f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN}{path}">\n'
         for lang, path in (("en", en), ("tr", tr), ("x-default", en))
     )
+
+
+def publisher(story):
+    """Several feeds of one publisher count once."""
+    source = story.get("source") or ""
+    return next((name for name in ("arXiv", "Bloomberg", "WSJ", "Federal Reserve") if source.startswith(name)), source)
+
+
+def trend_signals(trends, articles):
+    """Count each trend's headlines. Only titles count: passing mentions in the text mislead."""
+    articles = sorted(articles, key=lambda a: a.get("published_at") or "", reverse=True)
+    last = date.fromisoformat(articles[0]["published_at"][:10]) if articles else date.today()
+    since = (last - timedelta(days=TREND_DAYS - 1)).isoformat()
+    recent_total = sum((a.get("published_at") or "") >= since for a in articles)
+    result = []
+    for trend in trends:
+        pattern = re.compile(trend["match"], re.IGNORECASE)
+        found = [a for a in articles if pattern.search(a.get("title") or "")]
+        recent = [a for a in found if (a.get("published_at") or "") >= since]
+        sources = {publisher(a) for a in recent}
+        share = len(recent) / recent_total if recent_total else 0
+        level = next((name for name, part, count in TREND_LEVELS if share >= part and len(sources) >= count), "early")
+        # Each publisher's newest headline first, papers after news, two per publisher at most.
+        ranked, used = [], {}
+        for story in found:
+            nth = used[publisher(story)] = used.get(publisher(story), 0) + 1
+            if nth <= 2 and re.match(r"https?://", story.get("url") or ""):
+                ranked.append((nth, publisher(story) == "arXiv", len(ranked), story))
+        shown = [r[3] for r in sorted(ranked, key=lambda r: r[:3])]
+        result.append({**trend, "count": len(recent), "total": recent_total, "sources": len(sources),
+                       "level": level, "stories": shown[:TREND_STORIES]})
+    return result
+
+
+def trends_page(signals, jobs, lang, nav):
+    x, e = TREND_TEXT[lang], escape
+    root, path = "../" if lang == "tr" else "", TREND_PAGES[lang]
+    home = root + ("tr/index.html" if lang == "tr" else "index.html")
+    names = {j["id"]: (j["tr"] if lang == "tr" else j)["name"] for j in jobs}
+    by_id = {j["id"]: j for j in jobs}
+
+    def block(t):
+        own = t[lang]
+        links = "".join(f'<li><a href="{root}{page_path(by_id[j], lang)}">{e(names[j])}</a></li>' for j in t["jobs"])
+        stories = "".join(
+            f'<li><a href="{e(a["url"])}" target="_blank" rel="noopener noreferrer">{e(a["title"])}</a>'
+            f'<small>{e(a.get("source") or "")}, {day_text(a.get("published_at"), lang)}</small></li>' for a in t["stories"])
+        stories = f'<ul class="stories">{stories}</ul>' if stories else f'<p>{e(x["none"])}</p>'
+        count = x["count"].format(n=t["count"], total=t["total"], s=t["sources"])
+        return f"""<article class="trend" id="{t['id']}" data-trend="{t['id']}"><div class="wrap">
+  <h2>{e(own["title"])}</h2>
+  <p class="signalline"><span class="signal {t['level']}">{e(x[t["level"]])}</span> {e(count)}</p>
+  <div class="ask"><b>{e(x["ask"])}</b><div class="guess" role="group" aria-label="{e(x["ask"])}"><button type="button" class="btn" data-guess="1">{e(x["yes"])}</button><button type="button" class="btn" data-guess="0">{e(x["no"])}</button></div><span class="friend" role="status"></span></div>
+  <div class="reason"><div><h3>{e(x["why"])}</h3><p>{e(own["why"])}</p><h3>{e(x["wrong"])}</h3><p>{e(own["wrong"])}</p><h3>{e(x["jobs"])}</h3><ul class="links">{links}</ul></div>
+  <div><h3>{e(x["stories"])}</h3>{stories}</div></div>
+</div></article>"""
+
+    menu = "".join(f'<a href="{root}{page}"{current}>{e(nav[key])}</a>' for page, key, current in (
+        (path, "nav.trends", ' aria-current="page"'), ("daily-brief.html", "common.dailyBrief", ""),
+        ("job-profile.html", "common.jobs", ""), ("dashboard.html", "common.dashboard", ""), ("methodology.html", "common.methodology", "")))
+    image = "og-card-tr.png" if lang == "tr" else "og-card.png"
+    other = root + TREND_PAGES["en" if lang == "tr" else "tr"]
+    return f"""<!doctype html>
+<html lang="{lang}" data-lang="{lang}" data-alt="{other}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(x["title"])} | AI World Tracker</title>
+<meta name="description" content="{e(x["description"])}">
+<link rel="icon" type="image/svg+xml" href="{root}favicon.svg">
+<link rel="canonical" href="{ORIGIN}{path}">
+{alternates(TREND_PAGES["en"], TREND_PAGES["tr"])}<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI World Tracker">
+<meta property="og:title" content="{e(x["title"])}">
+<meta property="og:description" content="{e(x["description"])}">
+<meta property="og:url" content="{ORIGIN}{path}">
+<meta property="og:image" content="{ORIGIN}{image}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{root}home.css">
+</head>
+<body class="trendpage">
+<a class="skip" href="#main">{e(TEXT[lang]["skip"])}</a>
+<header class="top">
+  <a class="brand" href="{home}">AI World Tracker</a>
+  <nav aria-label="{'Ana menü' if lang == 'tr' else 'Primary navigation'}">{menu}</nav>
+  <div class="lang" data-lang-switch role="group" aria-label="Language / Dil"></div>
+</header>
+<main id="main">
+<div class="wrap lead">
+  <h1>{e(x["h1"])}</h1>
+  <p class="answer">{e(x["lead"])}</p>
+  <p>{e(x["honest"])}</p>
+</div>
+<section class="friendintro" id="friendIntro" hidden></section>
+{"".join(block(t) for t in signals)}
+<section class="sharebar"><div class="wrap"><p id="guessStatus" role="status"></p><button type="button" class="btn main" id="guessShare" hidden></button><p>{e(x["device"])}</p></div></section>
+<section class="wrap block"><h2>{e(x["howTitle"])}</h2><p>{e(x["how"])}</p></section>
+</main>
+<script src="{root}i18n.js"></script>
+<script src="{root}ui-utils.js"></script>
+<script src="{root}trends.js"></script>
+</body>
+</html>
+"""
 
 
 def day_text(value, lang):
@@ -127,7 +266,7 @@ def job_page(job, jobs, impacts, lang, nav):
         for j in jobs if j is not job
     )
     menu = "".join(f'<a href="{root}{page}.html">{e(nav[key])}</a>' for page, key in (
-        ("daily-brief", "common.dailyBrief"), ("job-profile", "common.jobs"),
+        (TREND_PAGES[lang][:-5], "nav.trends"), ("daily-brief", "common.dailyBrief"), ("job-profile", "common.jobs"),
         ("dashboard", "common.dashboard"), ("methodology", "common.methodology")))
     image = "og-card-tr.png" if lang == "tr" else "og-card.png"
     return f"""<!doctype html>
@@ -198,15 +337,18 @@ def turkish_home(site, jobs, nav):
     html = swap(r"og-card\.png", "og-card-tr.png", html)
     html = swap(r'(data-l="(\w+)"[^>]*>)[^<]*', lambda m: m[1] + escape(words[m[2]], quote=False), html, 8)
     html = swap(r'(data-i18n="([\w.]+)"[^>]*>)[^<]*', lambda m: m[1] + escape(nav[m[2]], quote=False), html, 4)
+    html = swap(r'href="trends\.html" data-href-tr="tr/trendler\.html"', 'href="tr/trendler.html"', html, 2)
     links = "".join(f'<li><a href="{page_path(j, "tr")}">{escape(j["tr"]["name"])}</a></li>' for j in jobs)
     return swap(r'(<ul id="jobLinks"[^>]*>).*?(</ul>)', lambda m: m[1] + links + m[2], html)
 
 
 def build(site=SITE):
     jobs = read_json(site / "data" / "job-profiles.json")["jobs"]
-    impacts = []
+    impacts, articles = [], []
     for month in read_json(site / "data" / "archive" / "index.json")["months"]:
-        impacts += read_json(site / "data" / "archive" / f"{month['month']}.json").get("impacts") or []
+        archived = read_json(site / "data" / "archive" / f"{month['month']}.json")
+        impacts += archived.get("impacts") or []
+        articles += archived.get("articles") or []
     impacts.sort(key=lambda r: r.get("published_at") or "", reverse=True)
     i18n = (site / "i18n.js").read_text(encoding="utf-8")
     # The first block ends where the second starts, so read English from its own part.
@@ -217,6 +359,13 @@ def build(site=SITE):
     for lang in ("en", "tr"):
         for job in jobs:
             pages[page_path(job, lang)] = job_page(job, jobs, impacts, lang, nav[lang])
+    signals = trend_signals(read_json(site / "data" / "trends.json")["trends"], articles)
+    for lang, path in TREND_PAGES.items():
+        pages[path] = trends_page(signals, jobs, lang, nav[lang])
+    # The home page needs only the sentences and the level.
+    (site / "data" / "trend-signals.json").write_text(json.dumps({"trends": [
+        {"id": t["id"], "level": t["level"], "en": {"title": t["en"]["title"]}, "tr": {"title": t["tr"]["title"]}} for t in signals
+    ]}, ensure_ascii=False), encoding="utf-8")
     for path, html in pages.items():
         target = site / path
         target.parent.mkdir(parents=True, exist_ok=True)

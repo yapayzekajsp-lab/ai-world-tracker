@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Collect publisher RSS/Atom feeds into SQLite. Python standard library only."""
+import gzip
 import hashlib
 import json
 import sqlite3
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -41,6 +43,32 @@ def get(node, tags):
         if e is not None and e.text:
             return e.text.strip()
     return ""
+
+
+def unpack(raw):
+    """Some servers send gzip without being asked, which the XML parser cannot read."""
+    return gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+
+
+def read_feed(source, tries=3, wait=5):
+    """Fetch and parse one feed, trying again when it fails or is not a feed."""
+    is_arxiv = "arxiv" in source["id"].lower() or "arxiv" in source["name"].lower()
+    for attempt in range(1, tries + 1):
+        raw = b""
+        try:
+            req = urllib.request.Request(
+                source["url"],
+                headers={"User-Agent": "AIWorldTracker/0.6 (+https://github.com/yapayzekajsp-lab/ai-world-tracker)"},
+            )
+            with urllib.request.urlopen(req, timeout=25) as r:
+                raw = r.read()
+            return parse(unpack(raw), is_arxiv=is_arxiv)
+        except Exception as e:
+            # The first bytes show whether the server sent an error page or packed data.
+            print(f"Attempt {attempt} of {tries} for {source['name']} failed: {e}; starts with {raw[:40]!r}")
+            if attempt == tries:
+                raise
+            time.sleep(wait)
 
 
 def parse(raw, is_arxiv=False):
@@ -88,13 +116,7 @@ def main():
     total = 0
     for s in SOURCES:
         try:
-            is_arxiv = "arxiv" in s["id"].lower() or "arxiv" in s["name"].lower()
-            req = urllib.request.Request(
-                s["url"],
-                headers={"User-Agent": "AIWorldTracker/0.6 (+https://github.com/yapayzekajsp-lab/ai-world-tracker)"},
-            )
-            with urllib.request.urlopen(req, timeout=25) as r:
-                items = parse(r.read(), is_arxiv=is_arxiv)
+            items = read_feed(s)
             ins = 0
             for title, url, desc, pub in items:
                 aid = hashlib.sha256((s["id"] + "|" + url).encode()).hexdigest()
