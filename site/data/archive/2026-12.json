@@ -2,6 +2,33 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "75509f97cbd3be4a23b6df5c79b5fca916c83646c5d15c1005319438d5acb9f4",
+      "source": "Bloomberg Technology",
+      "title": "CoreWeave Prepares for Another Dizzying Year in AI Demand",
+      "url": "https://www.bloomberg.com/news/newsletters/2026-12-30/coreweave-prepares-for-another-dizzying-year-in-ai-demand",
+      "description": "The neocloud rode a roller coaster in 2026 as faith in demand for AI climbed and dived",
+      "published_at": "2026-12-30T12:02:01+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "b78bac0886281dd77ef4ce5dc73b21486b86e25fd8ae984b223dd74a985c5a38",
+      "source": "MarketWatch",
+      "title": "AI’s top CEOs to face off with new Democratic-led Congress. Why more safety rules could benefit Big Tech.",
+      "url": "https://www.marketwatch.com/story/ais-top-ceos-to-face-off-with-new-democratic-led-congress-why-more-safety-rules-could-benefit-big-tech-4a8c995d?mod=mw_rss_topstories",
+      "description": "Some experts see the coming hearings as just ‘political theater,’ while others say new AI safety regulations could actually help Big Tech by raising costs for their rivals.",
+      "published_at": "2026-12-30T11:27:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "da8c8c87073f7e71209a1e69a4850745febf014d30d993160ca9a84d41340648",
+      "source": "Bloomberg Technology",
+      "title": "AI Warnings Trigger a Push to Replace the World’s Cryptography",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/ai-warnings-trigger-a-push-to-replace-the-world-s-cryptography",
+      "description": "Recent warnings about threats to some widely used digital security systems have thrust a once-niche corner of math and technology into the spotlight.",
+      "published_at": "2026-12-30T11:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "a8c4541e8e9884839dce2b801fe83a2a3de3eb5fd1ecad584316dd78311284ea",
       "source": "arXiv cs.AI",
       "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
@@ -146,6 +173,42 @@
       "category": "Research papers"
     },
     {
+      "id": "dc6cef858f0fe4ef16d16d2e0ff76269fa35655d4c9f8982d2a77542e5829486",
+      "source": "Bloomberg Technology",
+      "title": "Meta AI Chief Apologizes for ‘Totally Dumb’ Remarks to Founders",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/meta-ai-chief-apologizes-for-totally-dumb-remarks-to-founders",
+      "description": "Meta Platforms Inc.’s Alexandr Wang apologized for remarks he made during a private event for tech entrepreneurs, after the New York Times described the AI chief using a slur to disparage human intelligence.",
+      "published_at": "2026-12-30T04:29:50+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "956998303c6c2c73c9cc25021962a410901465920491fa63994aa9ca6753dd47",
+      "source": "Bloomberg Technology",
+      "title": "Singapore Cyberattacks Expose Millions of Records as AI Fuels Hacking Threats",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/singapore-cyberattacks-expose-millions-of-records-as-ai-fuels-hacking-threats",
+      "description": "Singapore is reeling from a wave of cyberattacks that have compromised the personal data of millions of people, exposing vulnerabilities in one of the world’s most digitally advanced economies and intensifying pressure on the global financial hub to fortify its defenses against AI-assisted threats.",
+      "published_at": "2026-12-30T04:29:15+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "0530d2c2419d16cb18b153ee1e732217dc8df5bee6f2de366c31e4f3d2436d22",
+      "source": "Bloomberg Technology",
+      "title": "Huawei Touts Sales Record and Massive AI Chip Demand",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand",
+      "description": "Huawei Technologies Co. reached a new high with 1 trillion yuan ($150 billion) in sales in 2026 and committed to investing to overcome supply bottlenecks in the AI era.",
+      "published_at": "2026-12-30T04:03:05+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "9505cab92e34ca19b4a30d8e180e6107fe4701e0fb2701ed240672b8525f1d23",
+      "source": "Bloomberg Markets",
+      "title": "Samsung Shares Post Worst Quarter in 26 Years as AI Doubts Grow",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/samsung-shares-poised-for-worst-quarter-in-26-years-on-ai-doubts",
+      "description": "Samsung Electronics Co. shares notched their worst quarter since 2000, as deteriorating sentiment on artificial intelligence clouds the outlook for memory-chip profits.",
+      "published_at": "2026-12-30T03:03:43+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "63ebab0c192ea088a0d25c35ef6218315cd6e823019046270ecd7ab86ed548aa",
       "source": "TechCrunch AI",
       "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
@@ -164,6 +227,24 @@
       "category": "Business & startups"
     },
     {
+      "id": "98438f6d888b80bd1d8d6555eaeb5e615c8579bf39dfcd4563893b86cbd2cb63",
+      "source": "Bloomberg Technology",
+      "title": "Hacker Steals Google Gemini AI Code",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-29/hacker-steals-google-gemini-ai-code-video",
+      "description": "Alphabet Inc.'s Google says a hacker breached its cloud-testing environment and stole copies of code for Google's Gemini 4 Hydrogen and Gemini 4 Carbon models. No customer or training data was accessed. Bloomberg's Tom Giles reports. (Source: Bloomberg)",
+      "published_at": "2026-12-29T21:30:17+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "cba1baad2b8ad6d848008af46ab07f59eea516c3c596381355503662819fa3c2",
+      "source": "Bloomberg Technology",
+      "title": "S&P 500 Sends ‘Death Cross’ Signal on AI Selloff",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-29/s-p-500-sends-death-cross-signal-on-ai-selloff-video",
+      "description": "Stocks dropped on concern about a more aggressive US approach to reining in artificial intelligence model developers amid cybersecurity risks. Bond yields rose. In a thin trading session, the S&P 500 sent a bearish “death cross” technical signal. Alphabet Inc. led losses in megacaps as a hacker breached Google’s system, stealing copies of its Gemini models’ AI code. Chipmakers sank on fears the AI boom could slow down. Nancy Tengler, CEO of Laffer Tengler Investments said that growth stocks still look like a good value. (Source: Bloomberg)",
+      "published_at": "2026-12-29T21:20:10+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "eebeba279ecf2899a25a432c127572198f372fe05e9cd187d55918a69e6211fc",
       "source": "TechCrunch AI",
       "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
@@ -173,6 +254,15 @@
       "category": "Business & startups"
     },
     {
+      "id": "90b38c34572b7bfc6f389d56ca3b54997199379945a42f700fe3682bb44e722b",
+      "source": "WSJ Technology",
+      "title": "Democrats Turn Up Heat on AI’s Top Executives",
+      "url": "https://www.wsj.com/tech/ai/democrats-turn-up-heat-on-ais-top-executives-48853c90?mod=rss_Technology",
+      "description": "Lawmakers want to hear from Musk, Zuckerberg, Altman, others about the risks posed by artificial intelligence.",
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "09aad6bdd4d106bba376bb1156bac86b62778b746800bc11fd665c9f56d32075",
       "source": "TechCrunch AI",
       "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
@@ -180,6 +270,15 @@
       "description": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
       "published_at": "2026-12-29T16:05:00+00:00",
       "category": "Business & startups"
+    },
+    {
+      "id": "474b435c440c55b15ff1ed5602e986476119f80446acb63a268a276445041687",
+      "source": "Bloomberg Technology",
+      "title": "Tech CEOs Including Musk, Altman, Pichai to Testify at US House AI Hearing",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/musk-altman-pichai-and-amodei-to-sit-for-house-ai-hearing",
+      "description": "Five chief executive officers of tech and artificial intelligence firms, including OpenAI, Anthropic, Alphabet Inc., Meta Platforms Inc. and SpaceX, will testify before a US House committee hearing on Feb. 9 about the safety of their technology.",
+      "published_at": "2026-12-29T16:03:02+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "12e59ca9689534f90279828f5ab6f25baabd80b4c6f2069a609ef0a6f5a22277",
@@ -209,6 +308,15 @@
       "category": "Models & research"
     },
     {
+      "id": "937616028ce43f31d187a4221388cebde589fcca0c28e061b24991a2ba951b9f",
+      "source": "WSJ Technology",
+      "title": "The Misguided Government Rule Creating AI Blind Spots",
+      "url": "https://www.wsj.com/finance/the-misguided-government-rule-creating-ai-blind-spots-20e94bd2?mod=rss_Technology",
+      "description": "Circular deals and chip-smuggling probes have made customer names vital, yet company disclosures now force investors to guess.",
+      "published_at": "2026-12-29T10:30:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "1010f6a4bebe937be1cd57f86799bfd9cd5ab174ff1bd5c889dfe4ac166b947e",
       "source": "MIT Technology Review AI",
       "title": "Four predictions for cybersecurity in 2027",
@@ -216,6 +324,24 @@
       "description": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune. Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple,…",
       "published_at": "2026-12-29T10:00:00+00:00",
       "category": "Industry & policy"
+    },
+    {
+      "id": "813dd79bb109b5df4673ea1bced017f59f7a6c3df25f59bdf93ae0c7066f28c1",
+      "source": "WSJ Technology",
+      "title": "Ohio State’s Risky Bet on an ‘AI-First’ Education",
+      "url": "https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22?mod=rss_Technology",
+      "description": "Universities say they need to embrace AI to stay relevant. Students and faculty struggle to figure out what that means for learning.",
+      "published_at": "2026-12-29T02:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "9dd59faeecc2dcc5753c00d728e07ae7a384d943a88e49ce68451342b2e78b27",
+      "source": "WSJ Technology",
+      "title": "AI Is So Good at Math That I Solved a Problem No One Could Crack for Decades",
+      "url": "https://www.wsj.com/articles/ai-math-problems-2026-openai-anthropic-d1c8b313?mod=rss_Technology",
+      "description": "This was the year math changed forever. So what did AI prove?",
+      "published_at": "2026-12-29T02:00:00+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "be8018a984d1dce76ae1b2eaf974bb2473548fab654b3a6277ccbd5de4cc5d46",
@@ -245,6 +371,15 @@
       "category": "Business & startups"
     },
     {
+      "id": "54313eec929cc40f3e589a0cbb0af7aaec6a88c46823c9806f64050ab47a099b",
+      "source": "WSJ Technology",
+      "title": "AI’s Impact on Jobs Is Becoming Clearer",
+      "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?mod=rss_Technology",
+      "description": "Senior workers are winning, junior workers are losing. Here’s what we’ve learned about how AI is remaking the labor market and what that means for 2027.",
+      "published_at": "2026-12-28T19:05:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "2f673b7b2e0ce0c0ba835898f8eb5f16385f6ec32a4d115eff88670e248517d8",
       "source": "Google AI Blog",
       "title": "6 ways to stick to your 2027 resolutions with Search",
@@ -261,6 +396,24 @@
       "description": "The good, the bad, and the hype of AI's role in today's security regimens.",
       "published_at": "2026-12-28T13:00:38+00:00",
       "category": "General technology"
+    },
+    {
+      "id": "70b420c9f3aaa16645071cf7ad02eab9e57942d9db7da334ca2b2c22eebff464",
+      "source": "WSJ Technology",
+      "title": "These Chip Stocks Offer AI Rewards Without All the Risk",
+      "url": "https://www.wsj.com/tech/these-chip-stocks-offer-ai-rewards-without-all-the-risk-d2676836?mod=rss_Technology",
+      "description": "The use of old-school, analog chips is growing fast in cars, medical devices and smartphones.",
+      "published_at": "2026-12-28T10:30:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "fd6f6bfc05855c3c47ae9c0654c903fe2a4b4f85f635bf48ae1201dad0fad098",
+      "source": "WSJ Technology",
+      "title": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
+      "url": "https://www.wsj.com/world/china/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-e4704f84?mod=rss_Technology",
+      "description": "Authorities said the company whose executive had an affair with Jensen Huang conspired to illegally transfer nearly $162 million worth of servers.",
+      "published_at": "2026-12-28T06:07:00+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "b4a4a4c4f96a2456a504b3a1f4f0d8b4771f0716d23675a90a864ad891db0dda",
@@ -891,6 +1044,15 @@
       "description": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
       "published_at": "2026-12-22T12:00:00+00:00",
       "category": "Models & research"
+    },
+    {
+      "id": "ddd639f6d0117a06842638b38aad619abb69e0ae28dc5e2d692f6fc605685e39",
+      "source": "WSJ Markets",
+      "title": "Oracle Says It’s Fully Funded. It Needs OpenAI to Do the Same.",
+      "url": "https://www.wsj.com/tech/ai/oracle-says-its-fully-funded-it-needs-openai-to-do-the-same-67456bf4?mod=rss_markets_main",
+      "description": "The database giant has the money for its data center build-out, but getting paid back depends on its biggest AI customer.",
+      "published_at": "2026-12-22T10:30:00+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "86548285e7963ef57690b89750dc79edc1700ac0e5bb12885d6ed80fec681144",
@@ -1901,6 +2063,15 @@
       "category": "Industry & infrastructure"
     },
     {
+      "id": "55a7f48b088826f79c02fd5fc22544efc2a1245fcadc6a7c1921fd5e40f29cc4",
+      "source": "WSJ Technology",
+      "title": "The World’s Hardest Math Class Has a Brutal New Problem—and AI Can’t Solve It",
+      "url": "https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?mod=rss_Technology",
+      "description": "A notoriously difficult class at Harvard has never been more popular. Now its students are left confronting the ‘mathocalypse.’",
+      "published_at": "2026-12-13T02:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "524450362f227dc36f565d6702f6fadbadae39bb94cdc9f14173cd256a7c784c",
       "source": "Google DeepMind",
       "title": "Easing power grid congestion",
@@ -2128,6 +2299,30 @@
       "created_at": "2026-12-30T06:04:49.164896+00:00"
     },
     {
+      "id": "d8617565ad397ae5ff73ca3d57fdcc1e5e89b707608af2acc82f357e4dd3dcb8",
+      "article_id": "0530d2c2419d16cb18b153ee1e732217dc8df5bee6f2de366c31e4f3d2436d22",
+      "title": "Huawei Touts Sales Record and Massive AI Chip Demand",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand",
+      "source": "Bloomberg Technology",
+      "published_at": "2026-12-30T04:03:05+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "ai chip"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T12:24:05.480875+00:00"
+    },
+    {
       "id": "d10d5ab3e09e8ac9102bb4eb0e7ee860d44820bb6511c006671f4a26e85055a7",
       "article_id": "b299141d7289401000c07101611230170567b615276796a22c421c95e4ec85e6",
       "title": "We dug, we pestered, we published: our favorite scoops of 2026",
@@ -2183,6 +2378,37 @@
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
       "created_at": "2026-12-30T06:04:49.238149+00:00"
+    },
+    {
+      "id": "7a6be312e0e96ffdf2effce404770ce6a2b35ab874207a715adf1ef6206d8803",
+      "article_id": "fd6f6bfc05855c3c47ae9c0654c903fe2a4b4f85f635bf48ae1201dad0fad098",
+      "title": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
+      "url": "https://www.wsj.com/world/china/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-e4704f84?mod=rss_Technology",
+      "source": "WSJ Technology",
+      "published_at": "2026-12-28T06:07:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "ai chip"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "Singapore",
+          "matched_terms": [
+            "Singapore"
+          ]
+        }
+      ],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T12:24:05.527274+00:00"
     },
     {
       "id": "e92ba9d7cd4fc3ed670ed465f792aa6c6dc77f3f078ff2dab58055466cadd7e8",
@@ -2258,6 +2484,30 @@
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
       "created_at": "2026-12-23T05:59:44.546054+00:00"
+    },
+    {
+      "id": "7fb95698829d091ecc6f98aaf3223ea1091f5ba57b87ec1934eccd69a75b7960",
+      "article_id": "ddd639f6d0117a06842638b38aad619abb69e0ae28dc5e2d692f6fc605685e39",
+      "title": "Oracle Says It’s Fully Funded. It Needs OpenAI to Do the Same.",
+      "url": "https://www.wsj.com/tech/ai/oracle-says-its-fully-funded-it-needs-openai-to-do-the-same-67456bf4?mod=rss_markets_main",
+      "source": "WSJ Markets",
+      "published_at": "2026-12-22T10:30:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T12:24:05.541207+00:00"
     },
     {
       "id": "5c11d6e81e964875034e0440c5e35af249a7c40c74c34b0ece77e6f642028ece",

@@ -38,6 +38,15 @@
       "category": "Research & enterprise"
     },
     {
+      "id": "727d6654dc1a702127d8854b657b61de63323a15acf7cf169ab74ee579da04e8",
+      "source": "Federal Reserve Speeches",
+      "title": "Barr, Some Potential Financial Stability Implications of Artificial Intelligence",
+      "url": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm",
+      "description": "Speech At the Seventh Annual Association for Computing Machinery International Conference on Artificial Intelligence in Finance, Milan, Italy",
+      "published_at": "2026-11-16T10:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "d8c7edee1462a3a227c9ae592e9744ceb8b40c7b71bd61c4d6cc2164c009b91d",
       "source": "Microsoft Research",
       "title": "Microsoft Research Focus – Edition #98",
@@ -45,6 +54,24 @@
       "description": "What's new in research at Microsoft? Host Anson Ho explores the latest, including AI-powered universal translation, a breakthrough in a 31-year-old mathematics challenge, and advances making AI coding agents faster and more efficient. The post Microsoft Research Focus – Edition #98 appeared first on Microsoft Research .",
       "published_at": "2026-11-12T21:31:57+00:00",
       "category": "Research & enterprise"
+    },
+    {
+      "id": "d68aaa806a2b9cc735cde294478042476b4ddc2a0fdc0cf776214aa102259910",
+      "source": "Federal Reserve Research",
+      "title": "FEDS Paper: Artificial Intelligence and the U.S. Economy: Current Evidence",
+      "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+      "description": "Nick Carollo , Leland D. Crane , Daniel Garcia Molina , and Joseph Nichols We assess the current evidence on how AI-related investment and the use of AI are affecting the U.S. macroeconomy. Specifically, we document the boom in data center capital investment, the current rate of adoption of AI tools in the economy, the impact of the AI-related investment surge on prices, and discuss whether AI tools have affected the labor market and productivity yet. Driven by current and expected future demand for AI services, investment in data centers, both the physical structures and semiconductor chips and other IT equipment inside the structures, has climbed sharply. AI adoption is growing rapidly both among consumers and firms, though most firms are currently not using AI very intensively or at all. AI model-producing firms have also grown extremely fast, and now account for a noticeable fraction of software industry gross output. Prices have climbed in sectors that provide direct inputs to the data centers, such as memory chips. Effects on the labor market so far appear small and somewhat mixed. Similarly, the effects of AI on aggregate productivity growth also appear to be small so far, and the recent pickup in productivity likely reflects factors that predated the diffusion on generative AI.",
+      "published_at": "2026-11-12T15:20:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "a36d66c2c72c2a685554660444c22248ae25f8714db2492c0172f8d8c53d0c72",
+      "source": "Federal Reserve Speeches",
+      "title": "Barr, American Inequality and the Future of AI",
+      "url": "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm",
+      "description": "Speech At Yale University, New Haven, Connecticut",
+      "published_at": "2026-11-12T15:00:00+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "9efcb468083148589f451185de727effff3d9a0963b092e723f0c74707e7017a",
@@ -141,6 +168,39 @@
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
       "created_at": "2026-12-22T09:59:12.902776+00:00"
+    },
+    {
+      "id": "7d93a21f4e14e116e40812cff6a69dbdf54bd28e617c3fcb70fd72438f4068b3",
+      "article_id": "d68aaa806a2b9cc735cde294478042476b4ddc2a0fdc0cf776214aa102259910",
+      "title": "FEDS Paper: Artificial Intelligence and the U.S. Economy: Current Evidence",
+      "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+      "source": "Federal Reserve Research",
+      "published_at": "2026-11-12T15:20:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "semiconductor",
+            "data center",
+            "software"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "United States",
+          "matched_terms": [
+            "U.S."
+          ]
+        }
+      ],
+      "impact_type": "AI assistance signal",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T12:24:05.569621+00:00"
     }
   ]
 }

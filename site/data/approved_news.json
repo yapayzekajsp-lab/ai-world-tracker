@@ -1,7 +1,34 @@
 {
-  "generated_at": "2026-12-30T06:04:46.694104+00:00",
+  "generated_at": "2026-12-30T12:24:02.359720+00:00",
   "curation_mode": "automated_rule_based_merge_per_source_cap",
   "articles": [
+    {
+      "id": "75509f97cbd3be4a23b6df5c79b5fca916c83646c5d15c1005319438d5acb9f4",
+      "source": "Bloomberg Technology",
+      "title": "CoreWeave Prepares for Another Dizzying Year in AI Demand",
+      "url": "https://www.bloomberg.com/news/newsletters/2026-12-30/coreweave-prepares-for-another-dizzying-year-in-ai-demand",
+      "description": "The neocloud rode a roller coaster in 2026 as faith in demand for AI climbed and dived",
+      "published_at": "2026-12-30T12:02:01+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "b78bac0886281dd77ef4ce5dc73b21486b86e25fd8ae984b223dd74a985c5a38",
+      "source": "MarketWatch",
+      "title": "AI’s top CEOs to face off with new Democratic-led Congress. Why more safety rules could benefit Big Tech.",
+      "url": "https://www.marketwatch.com/story/ais-top-ceos-to-face-off-with-new-democratic-led-congress-why-more-safety-rules-could-benefit-big-tech-4a8c995d?mod=mw_rss_topstories",
+      "description": "Some experts see the coming hearings as just ‘political theater,’ while others say new AI safety regulations could actually help Big Tech by raising costs for their rivals.",
+      "published_at": "2026-12-30T11:27:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "da8c8c87073f7e71209a1e69a4850745febf014d30d993160ca9a84d41340648",
+      "source": "Bloomberg Technology",
+      "title": "AI Warnings Trigger a Push to Replace the World’s Cryptography",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/ai-warnings-trigger-a-push-to-replace-the-world-s-cryptography",
+      "description": "Recent warnings about threats to some widely used digital security systems have thrust a once-niche corner of math and technology into the spotlight.",
+      "published_at": "2026-12-30T11:00:00+00:00",
+      "category": "Finance & markets"
+    },
     {
       "id": "a8c4541e8e9884839dce2b801fe83a2a3de3eb5fd1ecad584316dd78311284ea",
       "source": "arXiv cs.AI",
@@ -147,6 +174,42 @@
       "category": "Research papers"
     },
     {
+      "id": "dc6cef858f0fe4ef16d16d2e0ff76269fa35655d4c9f8982d2a77542e5829486",
+      "source": "Bloomberg Technology",
+      "title": "Meta AI Chief Apologizes for ‘Totally Dumb’ Remarks to Founders",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/meta-ai-chief-apologizes-for-totally-dumb-remarks-to-founders",
+      "description": "Meta Platforms Inc.’s Alexandr Wang apologized for remarks he made during a private event for tech entrepreneurs, after the New York Times described the AI chief using a slur to disparage human intelligence.",
+      "published_at": "2026-12-30T04:29:50+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "956998303c6c2c73c9cc25021962a410901465920491fa63994aa9ca6753dd47",
+      "source": "Bloomberg Technology",
+      "title": "Singapore Cyberattacks Expose Millions of Records as AI Fuels Hacking Threats",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/singapore-cyberattacks-expose-millions-of-records-as-ai-fuels-hacking-threats",
+      "description": "Singapore is reeling from a wave of cyberattacks that have compromised the personal data of millions of people, exposing vulnerabilities in one of the world’s most digitally advanced economies and intensifying pressure on the global financial hub to fortify its defenses against AI-assisted threats.",
+      "published_at": "2026-12-30T04:29:15+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "0530d2c2419d16cb18b153ee1e732217dc8df5bee6f2de366c31e4f3d2436d22",
+      "source": "Bloomberg Technology",
+      "title": "Huawei Touts Sales Record and Massive AI Chip Demand",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand",
+      "description": "Huawei Technologies Co. reached a new high with 1 trillion yuan ($150 billion) in sales in 2026 and committed to investing to overcome supply bottlenecks in the AI era.",
+      "published_at": "2026-12-30T04:03:05+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "9505cab92e34ca19b4a30d8e180e6107fe4701e0fb2701ed240672b8525f1d23",
+      "source": "Bloomberg Markets",
+      "title": "Samsung Shares Post Worst Quarter in 26 Years as AI Doubts Grow",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/samsung-shares-poised-for-worst-quarter-in-26-years-on-ai-doubts",
+      "description": "Samsung Electronics Co. shares notched their worst quarter since 2000, as deteriorating sentiment on artificial intelligence clouds the outlook for memory-chip profits.",
+      "published_at": "2026-12-30T03:03:43+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "63ebab0c192ea088a0d25c35ef6218315cd6e823019046270ecd7ab86ed548aa",
       "source": "TechCrunch AI",
       "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
@@ -165,6 +228,24 @@
       "category": "Business & startups"
     },
     {
+      "id": "98438f6d888b80bd1d8d6555eaeb5e615c8579bf39dfcd4563893b86cbd2cb63",
+      "source": "Bloomberg Technology",
+      "title": "Hacker Steals Google Gemini AI Code",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-29/hacker-steals-google-gemini-ai-code-video",
+      "description": "Alphabet Inc.'s Google says a hacker breached its cloud-testing environment and stole copies of code for Google's Gemini 4 Hydrogen and Gemini 4 Carbon models. No customer or training data was accessed. Bloomberg's Tom Giles reports. (Source: Bloomberg)",
+      "published_at": "2026-12-29T21:30:17+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "cba1baad2b8ad6d848008af46ab07f59eea516c3c596381355503662819fa3c2",
+      "source": "Bloomberg Technology",
+      "title": "S&P 500 Sends ‘Death Cross’ Signal on AI Selloff",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-29/s-p-500-sends-death-cross-signal-on-ai-selloff-video",
+      "description": "Stocks dropped on concern about a more aggressive US approach to reining in artificial intelligence model developers amid cybersecurity risks. Bond yields rose. In a thin trading session, the S&P 500 sent a bearish “death cross” technical signal. Alphabet Inc. led losses in megacaps as a hacker breached Google’s system, stealing copies of its Gemini models’ AI code. Chipmakers sank on fears the AI boom could slow down. Nancy Tengler, CEO of Laffer Tengler Investments said that growth stocks still look like a good value. (Source: Bloomberg)",
+      "published_at": "2026-12-29T21:20:10+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "eebeba279ecf2899a25a432c127572198f372fe05e9cd187d55918a69e6211fc",
       "source": "TechCrunch AI",
       "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
@@ -174,6 +255,15 @@
       "category": "Business & startups"
     },
     {
+      "id": "90b38c34572b7bfc6f389d56ca3b54997199379945a42f700fe3682bb44e722b",
+      "source": "WSJ Technology",
+      "title": "Democrats Turn Up Heat on AI’s Top Executives",
+      "url": "https://www.wsj.com/tech/ai/democrats-turn-up-heat-on-ais-top-executives-48853c90?mod=rss_Technology",
+      "description": "Lawmakers want to hear from Musk, Zuckerberg, Altman, others about the risks posed by artificial intelligence.",
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "09aad6bdd4d106bba376bb1156bac86b62778b746800bc11fd665c9f56d32075",
       "source": "TechCrunch AI",
       "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
@@ -181,6 +271,15 @@
       "description": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
       "published_at": "2026-12-29T16:05:00+00:00",
       "category": "Business & startups"
+    },
+    {
+      "id": "474b435c440c55b15ff1ed5602e986476119f80446acb63a268a276445041687",
+      "source": "Bloomberg Technology",
+      "title": "Tech CEOs Including Musk, Altman, Pichai to Testify at US House AI Hearing",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/musk-altman-pichai-and-amodei-to-sit-for-house-ai-hearing",
+      "description": "Five chief executive officers of tech and artificial intelligence firms, including OpenAI, Anthropic, Alphabet Inc., Meta Platforms Inc. and SpaceX, will testify before a US House committee hearing on Feb. 9 about the safety of their technology.",
+      "published_at": "2026-12-29T16:03:02+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "12e59ca9689534f90279828f5ab6f25baabd80b4c6f2069a609ef0a6f5a22277",
@@ -210,6 +309,15 @@
       "category": "Models & research"
     },
     {
+      "id": "937616028ce43f31d187a4221388cebde589fcca0c28e061b24991a2ba951b9f",
+      "source": "WSJ Technology",
+      "title": "The Misguided Government Rule Creating AI Blind Spots",
+      "url": "https://www.wsj.com/finance/the-misguided-government-rule-creating-ai-blind-spots-20e94bd2?mod=rss_Technology",
+      "description": "Circular deals and chip-smuggling probes have made customer names vital, yet company disclosures now force investors to guess.",
+      "published_at": "2026-12-29T10:30:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "1010f6a4bebe937be1cd57f86799bfd9cd5ab174ff1bd5c889dfe4ac166b947e",
       "source": "MIT Technology Review AI",
       "title": "Four predictions for cybersecurity in 2027",
@@ -217,6 +325,24 @@
       "description": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune. Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple,…",
       "published_at": "2026-12-29T10:00:00+00:00",
       "category": "Industry & policy"
+    },
+    {
+      "id": "813dd79bb109b5df4673ea1bced017f59f7a6c3df25f59bdf93ae0c7066f28c1",
+      "source": "WSJ Technology",
+      "title": "Ohio State’s Risky Bet on an ‘AI-First’ Education",
+      "url": "https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22?mod=rss_Technology",
+      "description": "Universities say they need to embrace AI to stay relevant. Students and faculty struggle to figure out what that means for learning.",
+      "published_at": "2026-12-29T02:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "9dd59faeecc2dcc5753c00d728e07ae7a384d943a88e49ce68451342b2e78b27",
+      "source": "WSJ Technology",
+      "title": "AI Is So Good at Math That I Solved a Problem No One Could Crack for Decades",
+      "url": "https://www.wsj.com/articles/ai-math-problems-2026-openai-anthropic-d1c8b313?mod=rss_Technology",
+      "description": "This was the year math changed forever. So what did AI prove?",
+      "published_at": "2026-12-29T02:00:00+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "be8018a984d1dce76ae1b2eaf974bb2473548fab654b3a6277ccbd5de4cc5d46",
@@ -246,6 +372,15 @@
       "category": "Business & startups"
     },
     {
+      "id": "54313eec929cc40f3e589a0cbb0af7aaec6a88c46823c9806f64050ab47a099b",
+      "source": "WSJ Technology",
+      "title": "AI’s Impact on Jobs Is Becoming Clearer",
+      "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?mod=rss_Technology",
+      "description": "Senior workers are winning, junior workers are losing. Here’s what we’ve learned about how AI is remaking the labor market and what that means for 2027.",
+      "published_at": "2026-12-28T19:05:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "2f673b7b2e0ce0c0ba835898f8eb5f16385f6ec32a4d115eff88670e248517d8",
       "source": "Google AI Blog",
       "title": "6 ways to stick to your 2027 resolutions with Search",
@@ -262,6 +397,24 @@
       "description": "The good, the bad, and the hype of AI's role in today's security regimens.",
       "published_at": "2026-12-28T13:00:38+00:00",
       "category": "General technology"
+    },
+    {
+      "id": "70b420c9f3aaa16645071cf7ad02eab9e57942d9db7da334ca2b2c22eebff464",
+      "source": "WSJ Technology",
+      "title": "These Chip Stocks Offer AI Rewards Without All the Risk",
+      "url": "https://www.wsj.com/tech/these-chip-stocks-offer-ai-rewards-without-all-the-risk-d2676836?mod=rss_Technology",
+      "description": "The use of old-school, analog chips is growing fast in cars, medical devices and smartphones.",
+      "published_at": "2026-12-28T10:30:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "fd6f6bfc05855c3c47ae9c0654c903fe2a4b4f85f635bf48ae1201dad0fad098",
+      "source": "WSJ Technology",
+      "title": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
+      "url": "https://www.wsj.com/world/china/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-e4704f84?mod=rss_Technology",
+      "description": "Authorities said the company whose executive had an affair with Jensen Huang conspired to illegally transfer nearly $162 million worth of servers.",
+      "published_at": "2026-12-28T06:07:00+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "b4a4a4c4f96a2456a504b3a1f4f0d8b4771f0716d23675a90a864ad891db0dda",
@@ -894,6 +1047,15 @@
       "category": "Models & research"
     },
     {
+      "id": "ddd639f6d0117a06842638b38aad619abb69e0ae28dc5e2d692f6fc605685e39",
+      "source": "WSJ Markets",
+      "title": "Oracle Says It’s Fully Funded. It Needs OpenAI to Do the Same.",
+      "url": "https://www.wsj.com/tech/ai/oracle-says-its-fully-funded-it-needs-openai-to-do-the-same-67456bf4?mod=rss_markets_main",
+      "description": "The database giant has the money for its data center build-out, but getting paid back depends on its biggest AI customer.",
+      "published_at": "2026-12-22T10:30:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "86548285e7963ef57690b89750dc79edc1700ac0e5bb12885d6ed80fec681144",
       "source": "MIT Technology Review AI",
       "title": "AI in science: 5 existential questions, answered",
@@ -901,186 +1063,6 @@
       "description": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably: It generated…",
       "published_at": "2026-12-22T10:00:00+00:00",
       "category": "Industry & policy"
-    },
-    {
-      "id": "0b7b073a1099c3001f7135877e8c0a72af4489b44a0b36be73b7d60c8656b922",
-      "source": "arXiv cs.AI",
-      "title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures",
-      "url": "https://arxiv.org/abs/2612.31537",
-      "description": "The Screening, Brief Intervention, and Referral to Treatment (SBIRT) framework is critical for early detection of substance use problems, yet its clinical adoption is impeded by resource constraints and patient reluctance to disclose sen- sitive behaviors. While Large Language Models (LLMs) offer conversational capabilities, their clinical deployment is limited by unreliable protocol adherence and privacy concerns. We introduce a Privacy-First Multi-Agent Virtual Counselor that operationalizes SBIRT by treating LLMs as protocol-driven generators governed by an explicit state machine, rather than autonomous decision-makers. Our blackboard-based architecture orchestrates specialized agents for screening such as AUDIT (Alcohol Use Disorders Identification Tests) and DAST (Drug Abuse Screening Test), motivational interviewing, and crisis response, achieving 97.2% protocol accuracy and 98.8% crisis detection recall on 500 simulated profiles. We address data se- curity through a Hybrid Privacy Architecture combining server- side zero-retention design (RAM-only processing, no persistent storage on our infrastructure) with optional client-side encrypted state, supported by an explicit threat model and auditable en- gineering controls. To support therapeutic alliance, we integrate a Large Avatar Model providing synchronized non-verbal cues as a presentation layer. This work demonstrates an auditable architectural approach to protocol-constrained behavioral health interaction; clinical efficacy is reserved for future human-subjects studies.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "2f5028c5f79e4ed5c1d83c592a67385b1f3fb981728a843162d5dd99c9850ea7",
-      "source": "arXiv cs.AI",
-      "title": "Pirates of America: A Simulated Environment for Evaluating Agentic Systems in Conflict Scenarios",
-      "url": "https://arxiv.org/abs/2612.31562",
-      "description": "Evaluating LLM-based agents in conflict settings requires environments that can simulate adversarial dynamics and imperfect information, as well as frameworks that stress test not just the backbone models but also the harnesses that modulate their interaction with the environment. Existing benchmarks often isolate these properties, rather than combine them into one platform. Pirates of America (PoA) fills this gap by providing an open-source framework for evaluating backbone models and their harnesses in a complex and customizable naval environment. PoA encompasses a simulator that supports two rival teams competing to complete various tasks, and the infrastructure for testing models and harnesses in both single-player and adversarial scenarios, using both single- and multi-agent harnesses. This work presents the simulator's specifications, a suite of baseline harnesses, and results across multiple predefined game scenarios. We additionally utilize a rule extraction method that distills interpretable strategies from past traces of agent decision-making, which are then leveraged to improve performance in subsequent runs. Experimental evaluations surface failure modes that illustrate the importance of evaluating backbone LLMs in tandem with, and not separate from, the various harness components steering their agentic behavior. Overall, PoA offers a general-purpose platform for benchmarking agentic systems as new models, harnesses, and model capabilities emerge. Supplemental material, benchmark environment, and harnesses are available at https://github.com/yaitalam/Pirates-of-America.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "c03186406bac97d466092d4596471ae1048b952aa1ce3044acd0bce5465e870f",
-      "source": "arXiv cs.AI",
-      "title": "Interpretable Multimodal Depression Screening on Cam-CAN via fMRI Connectivity Graph Neural Networks and Clinical Measures",
-      "url": "https://arxiv.org/abs/2612.31555",
-      "description": "Population-based screening for Major Depressive Disorder requires balancing sensitivity against specificity to avoid overwhelming clinical resources. Existing screening pipelines often rely on self-report questionnaires and do not integrate neuroimaging with clinical phenotypes. We evaluate multimodal decision-level fusion that combines resting-state fMRI connectivity graphs with clinical measures (sleep quality, anxiety, age) for depression screening. Using the Cam-CAN cohort (N=652; ∼15% reporting depression requiring treatment), we compare graph neural network (GNN) architectures and fusion policies under 5-fold cross-validation with nested validation. A Graph Isomorphism Network with Risk-Union Fusion (RUF) achieves AUC of 0.85 with 62% sensitivity at 90% specificity, supporting sensitivity-oriented first-stage screening by flagging risk detected by either modality. Integrated Gradients identifies connectivity biomarkers localizing predominantly to temporal and cingulate regions. These results support interpretable multimodal integration for population-based depression screening.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "def5bc735a6e82b21051829a811648fc5e075a2e61f78f64f487ed8b2a357fbc",
-      "source": "arXiv cs.AI",
-      "title": "Directed open-endedness: a framework for inhabitable stories",
-      "url": "https://arxiv.org/abs/2612.31511",
-      "description": "What would it take to live inside a story, free to be someone else, somewhere else, as if it were real? Every established storytelling medium rests on an understood contract with its audience, but none offers terms such as these. Authored media deliver narrative significance, yet audiences participate only as witnesses, with limited agency if any. Open-ended worlds grant real freedom, but their novelty emerges indifferently, and the experience of any particular inhabitant is likely to be mundane. Foundation models are bringing capabilities that, for the first time, lead towards experiences whose contract joins narrative significance with the participant's freedom. We call them inhabitable stories. This emerging medium can be captured by a formal framework we describe as directed open-endedness (DOE), in which a director continuously steers interesting events into a participant's experience in pursuit of a creator's direction, while keeping its steering indistinguishable from the world's own workings. Just as writing a film differs from writing a novel, inhabitable stories ask their creators for a new craft, authoring what a story commits to rather than how it unfolds.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "5bbd81f88e71dbe5bed5146e5dfc38a4d77de62640d8dc9ccf84ba9fb4d0d8c0",
-      "source": "arXiv cs.AI",
-      "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
-      "url": "https://arxiv.org/abs/2612.31455",
-      "description": "Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation generation exemplifies this challenge, yet its evaluation remains difficult. Existing benchmarks assess multiple quality dimensions, but aggregate scores can obscure capability-specific failures, while basic validity checks offer limited differentiation among stronger systems. We introduce DeskEval-Slides, a production-aligned benchmark comprising 192 full-deck generation tasks across eight application domains, balancing alignment with real-world request distributions and diverse capability coverage. To enable fine-grained diagnosis, we develop an evidence-grounded evaluation hierarchy. Following an initial validity gate (L0), it assesses structural quality (L1), content reliability (L2), and visual quality (L3). The levels represent progressively demanding criteria rather than strict sequential filters. The evaluation draws on editable structures, rendered layouts, source materials, and visual judgments. Traceable diagnostics, severity-aware penalties, and deduplication support interpretable capability scores. Experiments across twelve agent configurations reveal distinct strengths across evaluation levels, including visual differences among systems with complete file validity. Across all valid presentations, cumulative coverage of evaluator-reported quality issues increases from 50.4% at L1 to 98.4% across all levels. Expert annotations and controlled content perturbations further support the evaluator's utility. DeskEval-Slides thus establishes a production-aligned benchmark for fine-grained capability profiling and actionable failure analysis beyond basic file validity. Project page: https://workbuddybench.com/deskeval-slides.html",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "a07c7d626a4b08184b0e8979dc9e18ead3e7fb0d377a9fd7f6f7b64e56d06a02",
-      "source": "arXiv cs.AI",
-      "title": "Better Reviews, Busier Area Chairs: Why a Little Human Judgment Matters in AI-Assisted Review",
-      "url": "https://arxiv.org/abs/2612.31382",
-      "description": "Growing submission volumes have intensified interest in AI-assisted peer review, but its benefits depend on the expert effort required to turn reviews into reliable decisions. We study the downstream workload of Area Chairs (ACs), whose capacity to integrate reports and determine what requires further assessment can become a bottleneck. We develop a Bayesian framework linking AI-assisted reports to the AC's downstream workload, defined as the minimum additional assessment cost required to estimate paper quality at a fixed reliability target. We establish a paradox: AI assistance can improve both individual report accuracy and the panel's aggregate assessment while increasing AC workload, even when the AC chooses assessments adaptively and optimally. We further show that a small amount of independent reviewer judgment may be sufficient to eliminate this increase and substantially reduce AC workload. Experiments using expert-annotated real reviews from PeerReview Bench are consistent with these theoretical findings. Our results highlight the value of preserving independent human judgment when designing AI-assisted review processes.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "05aab6c5461d5d22a2c0fe42a5384a02fe195c9ae75187ba85de8f9d7886fc20",
-      "source": "arXiv cs.AI",
-      "title": "AI-resistance of materials science: the ch\\^ateau fort in the AI era",
-      "url": "https://arxiv.org/abs/2612.31364",
-      "description": "Artificial intelligence (AI) has achieved remarkable success across multiple academic fields, particularly in mathematics and other abstract disciplines. In experimental sciences such as materials science, however, AI has primarily accelerated screening and candidate proposal rather than resolving general fundamental problems, and its future role remains uncertain. In this work, we introduce the AI-resistance to describe problems in materials science that no known algorithm is guaranteed to solve every instance in polynomial steps, including AI. Although AI could exploit massive computing power, it may nonetheless be insufficient or not cost-effective to solve a broad class of fundamental problems in materials science, whereas experiments are not limited by computational complexity. Then, seven such AI-resistant problems are summarized, including multi-electron interactions, Ising model, atomic cluster optimization, crystal structure prediction, structure reconstruction, polymer conformation, and composition and processing parameters optimization. These problems are across electronic, atomic and macroscopic scales, indicating the wide span of AI-resistance in materials science. Further, the implications of AI-resistance for experiments and AI for materials science are discussed. AI-resistance may function like a ch\\^ateau fort and give the experimental sciences lasting significance against the impact of AI.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "944e1bbc98538be597431d307d6314ff0851339ac6d40306c0f9c21b03077c4a",
-      "source": "arXiv cs.AI",
-      "title": "AI Harms: Taxonomy, Dataset and Real-World Map",
-      "url": "https://arxiv.org/abs/2612.31466",
-      "description": "Artificial intelligence (AI) harms are increasingly reported worldwide, yet evidence remains scattered across news reports. Existing resources largely rely on manual curation, focus on incidents rather than harms, and do not systematically map their locations. We present the first automated AI Harm Map, a public global map that geolocates reported AI harms by country of reporting, not necessarily where they occur. It is built on a harm-centered taxonomy anchored to 56 cases collected and verified by the Ethical AI Alliance and 1,162 human-annotated harm reports. Automated retrieval, keyword-based filtering, and LLM classification over a 2021-2026 news corpus yield 2,470 AI harm cases. We also introduce PHTKG, a provenance-aware Hypergraph Temporal Knowledge Graph that models multi-role relationships, temporal dynamics, and evidence reliability. On a chronological held-out benchmark of 174 events, PHTKG outperforms the strongest of seven graph and hypergraph baselines by 7.4 AUC points. Its enriched output powers the interactive map, which geolocates 2,325 cases across 80 countries; 145 cases cannot be assigned to a single country. The map reveals substantial geographic variation: weapons-related harms are the least US-centered category (30% US, compared with 51-65% for other categories) and cluster in conflict-affected regions, including Iran, Palestine, Russia, and Ukraine. These patterns persist when considering only locations explicitly named in reports. The research project is available at https://basiralab.github.io/AI-Harm-Map/, and the interactive map at https://ethicalaialliance.org/ai-harm-map.",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "5dfc6ffb5e2cae36316661e1abe8d95cfddf0906e034a2a82e6b755681f7721b",
-      "source": "OpenAI News",
-      "title": "Opening an OpenAI Office in Canada",
-      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
-      "description": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-      "published_at": "2026-12-22T00:00:00+00:00",
-      "category": "Models & research"
-    },
-    {
-      "id": "0fe7115cfce3100c5c534a77ebf5dcf578ce6e69831d0cc749036c8c08091f16",
-      "source": "Ars Technica",
-      "title": "EFF's new browser extension strips Google and Bing down to Just the Links",
-      "url": "https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/",
-      "description": "A clever workaround strips AI summaries while preserving useful search tools.",
-      "published_at": "2026-12-21T22:11:56+00:00",
-      "category": "General technology"
-    },
-    {
-      "id": "d7f33566cfd3f323cf74e705de5ab3e9fc6bf53a666bb67a16537c1fea9ecc63",
-      "source": "TechCrunch AI",
-      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
-      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
-      "description": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
-      "published_at": "2026-12-21T21:55:48+00:00",
-      "category": "Business & startups"
-    },
-    {
-      "id": "cacc88b892cd91bb3e1f3088071b025c97213a706ab9213fea3fe45d3ff0ec2e",
-      "source": "Ars Technica",
-      "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
-      "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
-      "description": "Developers are turning free data export into shareable cards.",
-      "published_at": "2026-12-21T21:44:38+00:00",
-      "category": "General technology"
-    },
-    {
-      "id": "b587681137022071a83dc36d98dfae26d211b0fb485c4a51ebc33187fc83e93f",
-      "source": "TechCrunch AI",
-      "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
-      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
-      "description": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
-      "published_at": "2026-12-21T21:35:40+00:00",
-      "category": "Business & startups"
-    },
-    {
-      "id": "e339b8828b3fa2c2281d836089120d0b46a19519b284386a7183e97156d72bb3",
-      "source": "Ars Technica",
-      "title": "When AI can outthink us, what still makes humans special?",
-      "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
-      "description": "A Catholic philosopher offers an alternative to Silicon Valley's moral vision.",
-      "published_at": "2026-12-21T21:08:03+00:00",
-      "category": "General technology"
-    },
-    {
-      "id": "7431f8aec29f3e9477871266f3a78a939edea9b7f26385e8e58e0a5f043e572b",
-      "source": "TechCrunch AI",
-      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
-      "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
-      "description": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
-      "published_at": "2026-12-21T20:14:47+00:00",
-      "category": "Business & startups"
-    },
-    {
-      "id": "f1f683bc8ff394ac82a071286aa9b9fe732e930c553aaf3b5c40e1e0fbac6096",
-      "source": "TechCrunch AI",
-      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-      "description": "Pricing will remain the same for both models.",
-      "published_at": "2026-12-21T19:30:00+00:00",
-      "category": "Business & startups"
-    },
-    {
-      "id": "e1eeb29f3b43d69cc8ff61eb3022218bc8bd0d0a4e414f4b6f46a136ebe196f3",
-      "source": "MIT Technology Review AI",
-      "title": "Why biologists sense an AI reckoning ahead",
-      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-      "description": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing Claude to examine available genomic data and find things that…",
-      "published_at": "2026-12-21T19:26:41+00:00",
-      "category": "Industry & policy"
-    },
-    {
-      "id": "a19182c0119167e4bd95cda28c08e19f4f6be5f92258cfb0905787c7c929326d",
-      "source": "TechCrunch AI",
-      "title": "Another AI employee leaves Google over frontier pacing concerns",
-      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
-      "description": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
-      "published_at": "2026-12-21T18:13:37+00:00",
-      "category": "Business & startups"
-    },
-    {
-      "id": "179ad73850cf567ff5434ec3176abd02dd320380ab8ad122530ab9de23a169e5",
-      "source": "Hugging Face Blog",
-      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "description": "",
-      "published_at": "2026-12-21T18:12:39+00:00",
-      "category": "Open source & tools"
-    },
-    {
-      "id": "d20da3451b76d082a2876918cce57aea3651c135442700b3caee192446425654",
-      "source": "TechCrunch AI",
-      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-      "description": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
-      "published_at": "2026-12-21T18:05:35+00:00",
-      "category": "Business & startups"
     }
   ]
 }

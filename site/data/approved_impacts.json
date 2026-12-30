@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:04:46.694104+00:00",
+  "generated_at": "2026-12-30T12:24:02.359720+00:00",
   "note": "Merged curated rule-based matches; every record, old or new, must pass the current high-confidence rules. Mentions do not prove workplace adoption, automation, or job displacement.",
   "impacts": [
     {
@@ -111,6 +111,30 @@
       "created_at": "2026-12-30T06:04:49.164896+00:00"
     },
     {
+      "id": "d8617565ad397ae5ff73ca3d57fdcc1e5e89b707608af2acc82f357e4dd3dcb8",
+      "article_id": "0530d2c2419d16cb18b153ee1e732217dc8df5bee6f2de366c31e4f3d2436d22",
+      "title": "Huawei Touts Sales Record and Massive AI Chip Demand",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand",
+      "source": "Bloomberg Technology",
+      "published_at": "2026-12-30T04:03:05+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "ai chip"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T12:24:05.480875+00:00"
+    },
+    {
       "id": "d10d5ab3e09e8ac9102bb4eb0e7ee860d44820bb6511c006671f4a26e85055a7",
       "article_id": "b299141d7289401000c07101611230170567b615276796a22c421c95e4ec85e6",
       "title": "We dug, we pestered, we published: our favorite scoops of 2026",
@@ -166,6 +190,37 @@
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
       "created_at": "2026-12-30T06:04:49.238149+00:00"
+    },
+    {
+      "id": "7a6be312e0e96ffdf2effce404770ce6a2b35ab874207a715adf1ef6206d8803",
+      "article_id": "fd6f6bfc05855c3c47ae9c0654c903fe2a4b4f85f635bf48ae1201dad0fad098",
+      "title": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
+      "url": "https://www.wsj.com/world/china/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-e4704f84?mod=rss_Technology",
+      "source": "WSJ Technology",
+      "published_at": "2026-12-28T06:07:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "ai chip"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "Singapore",
+          "matched_terms": [
+            "Singapore"
+          ]
+        }
+      ],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T12:24:05.527274+00:00"
     },
     {
       "id": "e92ba9d7cd4fc3ed670ed465f792aa6c6dc77f3f078ff2dab58055466cadd7e8",
@@ -241,6 +296,30 @@
       "evidence_level": "General news signal — evidence not established",
       "review_status": "approved",
       "created_at": "2026-12-23T05:59:44.546054+00:00"
+    },
+    {
+      "id": "7fb95698829d091ecc6f98aaf3223ea1091f5ba57b87ec1934eccd69a75b7960",
+      "article_id": "ddd639f6d0117a06842638b38aad619abb69e0ae28dc5e2d692f6fc605685e39",
+      "title": "Oracle Says It’s Fully Funded. It Needs OpenAI to Do the Same.",
+      "url": "https://www.wsj.com/tech/ai/oracle-says-its-fully-funded-it-needs-openai-to-do-the-same-67456bf4?mod=rss_markets_main",
+      "source": "WSJ Markets",
+      "published_at": "2026-12-22T10:30:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T12:24:05.541207+00:00"
     },
     {
       "id": "5c11d6e81e964875034e0440c5e35af249a7c40c74c34b0ece77e6f642028ece",
@@ -1016,6 +1095,39 @@
       "evidence_level": "Research/report mentioned — inspect method and population",
       "review_status": "approved",
       "created_at": "2026-12-22T09:59:12.902776+00:00"
+    },
+    {
+      "id": "7d93a21f4e14e116e40812cff6a69dbdf54bd28e617c3fcb70fd72438f4068b3",
+      "article_id": "d68aaa806a2b9cc735cde294478042476b4ddc2a0fdc0cf776214aa102259910",
+      "title": "FEDS Paper: Artificial Intelligence and the U.S. Economy: Current Evidence",
+      "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+      "source": "Federal Reserve Research",
+      "published_at": "2026-11-12T15:20:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "semiconductor",
+            "data center",
+            "software"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "United States",
+          "matched_terms": [
+            "U.S."
+          ]
+        }
+      ],
+      "impact_type": "AI assistance signal",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T12:24:05.569621+00:00"
     }
   ]
 }
