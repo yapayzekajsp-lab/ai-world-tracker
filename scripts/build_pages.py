@@ -116,7 +116,9 @@ def alternates(en, tr):
 
 
 def publisher(story):
-    return "arXiv" if "arxiv" in (story.get("source") or "").lower() else story.get("source") or ""
+    """Several feeds of one publisher count once."""
+    source = story.get("source") or ""
+    return next((name for name in ("arXiv", "Bloomberg", "WSJ", "Federal Reserve") if source.startswith(name)), source)
 
 
 def trend_signals(trends, articles):

@@ -72,5 +72,54 @@
     "name": "Ars Technica",
     "url": "https://arstechnica.com/feed/",
     "category": "General technology"
+  },
+  {
+    "id": "bloomberg_technology",
+    "ai_filter": "title",
+    "name": "Bloomberg Technology",
+    "url": "https://www.bloomberg.com/feeds/technology/news.rss",
+    "category": "Finance & markets"
+  },
+  {
+    "id": "bloomberg_markets",
+    "ai_filter": "title",
+    "name": "Bloomberg Markets",
+    "url": "https://www.bloomberg.com/feeds/markets/news.rss",
+    "category": "Finance & markets"
+  },
+  {
+    "id": "wsj_technology",
+    "ai_filter": "title",
+    "name": "WSJ Technology",
+    "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
+    "category": "Finance & markets"
+  },
+  {
+    "id": "wsj_markets",
+    "ai_filter": "title",
+    "name": "WSJ Markets",
+    "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+    "category": "Finance & markets"
+  },
+  {
+    "id": "marketwatch",
+    "ai_filter": "title",
+    "name": "MarketWatch",
+    "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "category": "Finance & markets"
+  },
+  {
+    "id": "fed_speeches",
+    "ai_filter": "title",
+    "name": "Federal Reserve Speeches",
+    "url": "https://www.federalreserve.gov/feeds/speeches.xml",
+    "category": "Finance & markets"
+  },
+  {
+    "id": "fed_research",
+    "ai_filter": "title",
+    "name": "Federal Reserve Research",
+    "url": "https://www.federalreserve.gov/feeds/feds.xml",
+    "category": "Finance & markets"
   }
 ]

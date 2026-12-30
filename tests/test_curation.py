@@ -227,7 +227,23 @@ class SourceConfig(unittest.TestCase):
     def test_general_feeds_are_filtered(self):
         sources = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf-8"))
         flagged = {s["id"] for s in sources if s.get("ai_filter")}
-        self.assertEqual(flagged, {"mit_technology_review", "ars_technica"})
+        self.assertLessEqual({"mit_technology_review", "ars_technica"}, flagged)
+        self.assertEqual({s["id"] for s in sources if s["category"] == "Finance & markets"},
+                         {s["id"] for s in sources if s.get("ai_filter") == "title"})
+
+    def test_finance_headlines_must_mention_ai(self):
+        def kept(title, text=""):
+            return bool(filter_news([{"source": "WSJ", "title": title, "description": text}], [{"name": "WSJ", "ai_filter": "title"}]))
+        self.assertTrue(kept("Samsung shares fall as AI doubts grow"))
+        self.assertFalse(kept("A warning shot for Cuba", "Plus, Google's AI model was hacked"))
+        self.assertFalse(kept("Opinion | China's advantage in the AI race"))
+
+    def test_methodology_lists_every_source(self):
+        page = (ROOT / "site" / "methodology.html").read_text(encoding="utf-8")
+        sources = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf-8"))
+        listed = re.findall(r'<li><a class="src"[^>]*>([^<]+)</a>', page)
+        self.assertEqual(sorted(listed), sorted(s["name"] for s in sources))
+        self.assertIn(f"{len(sources)} tracked RSS sources", page)
 
 
 if __name__ == "__main__":

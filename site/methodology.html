@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n-title="meta.titleMethodology">Methodology and Sources | AI World Tracker</title>
-<meta name="description" content="How AI World Tracker collects 12 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
+<meta name="description" content="How AI World Tracker collects 19 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://yapayzekajsp-lab.github.io/ai-world-tracker/methodology.html">
 <link rel="stylesheet" href="styles.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI World Tracker">
 <meta property="og:title" content="AI World Tracker — Methodology & Data Sources">
-<meta property="og:description" content="How AI World Tracker collects 12 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
+<meta property="og:description" content="How AI World Tracker collects 19 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
 <meta property="og:url" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/methodology.html">
 <meta property="og:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI World Tracker — Methodology & Data Sources">
-<meta name="twitter:description" content="How AI World Tracker collects 12 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
+<meta name="twitter:description" content="How AI World Tracker collects 19 RSS feeds, separates Exposure, Adoption, Automation, and Transformation, and runs transparent daily curation.">
 <meta name="twitter:image" content="https://yapayzekajsp-lab.github.io/ai-world-tracker/og-card.png">
 </head>
 <body>
@@ -61,8 +61,8 @@
 <section class="section">
   <h2 data-i18n="method.pipelineTitle">Daily automated pipeline (08:15 TRT / 05:15 UTC)</h2>
   <div class="card">
-    <div class="step"><div class="num">1</div><div><h3 data-i18n="method.step1Title">RSS / Atom collection & cleanup</h3><p data-i18n="method.step1Desc">Every day at <strong>05:15 UTC (08:15 TRT)</strong>, GitHub Actions fetches 12 official and research feeds using Python standard libraries only. HTML tags, arXiv RSS boilerplate prefixes, and inline LaTeX markers are cleaned automatically without altering currency values.</p></div></div>
-    <div class="step"><div class="num">2</div><div><h3 data-i18n="method.step2Title">Balanced curation</h3><p data-i18n="method.step2Desc">Up to 8 most recent entries per source are selected for <em>Daily Brief</em> so high-volume academic feeds (arXiv) do not drown out publisher announcements. Stories from general technology feeds (Ars Technica, MIT Technology Review) are kept only when they explicitly mention AI.</p></div></div>
+    <div class="step"><div class="num">1</div><div><h3 data-i18n="method.step1Title">RSS / Atom collection & cleanup</h3><p data-i18n="method.step1Desc">Every day at <strong>05:15 UTC (08:15 TRT)</strong>, GitHub Actions fetches 19 official and research feeds using Python standard libraries only. HTML tags, arXiv RSS boilerplate prefixes, and inline LaTeX markers are cleaned automatically without altering currency values.</p></div></div>
+    <div class="step"><div class="num">2</div><div><h3 data-i18n="method.step2Title">Balanced curation</h3><p data-i18n="method.step2Desc">Up to 8 most recent entries per source are selected for Daily Brief so high-volume academic feeds (arXiv) do not drown out publisher announcements. Stories from general technology feeds (Ars Technica, MIT Technology Review) are kept only when they explicitly mention AI. Finance feeds (Bloomberg, The Wall Street Journal, MarketWatch and the Federal Reserve) are held to a stricter rule: the headline itself must mention AI.<em>Daily Brief</em> so high-volume academic feeds (arXiv) do not drown out publisher announcements. Stories from general technology feeds (Ars Technica, MIT Technology Review) are kept only when they explicitly mention AI.</p></div></div>
     <div class="step"><div class="num">3</div><div><h3 data-i18n="method.step3Title">High-confidence impact mapping</h3><p data-i18n="method.step3Desc">Titles and summaries are matched with plural-aware, case-sensitive acronym checks (e.g., <em>US</em> vs. pronoun <em>us</em>) and context exclusion masks (e.g., excluding <em>machine learning</em> from Education and <em>AI factory</em> from Manufacturing). Only <strong>strong multi-word phrase matches</strong> or corroborated multi-term hits are published to <em>Impact Explorer</em>, with matched terms displayed transparently.</p></div></div>
     <div class="step"><div class="num">4</div><div><h3 data-i18n="method.step4Title">UTC daily snapshot & publish</h3><p data-i18n="method.step4Desc">Snapshot counters update by UTC date without duplicating re-runs, and GitHub Pages redeploys automatically within seconds.</p></div></div>
   </div>
@@ -70,7 +70,7 @@
 
 <section class="section grid-equal-2">
   <div class="card">
-    <h2 data-i18n="method.sourcesTitle">12 tracked RSS sources</h2>
+    <h2 data-i18n="method.sourcesTitle">19 tracked RSS sources</h2>
     <ul class="clean">
       <li><a class="src" href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">OpenAI News</a>, <span data-label="official feed">official feed</span></li>
       <li><a class="src" href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic News</a>, <span data-label="community RSS mirror (no official Anthropic RSS)">community RSS mirror (no official Anthropic RSS)</span></li>
@@ -84,6 +84,13 @@
       <li><a class="src" href="https://www.technologyreview.com/" target="_blank" rel="noopener noreferrer">MIT Technology Review AI</a>, <span data-label="verified RSS feed">verified RSS feed</span></li>
       <li><a class="src" href="https://techcrunch.com/category/artificial-intelligence/" target="_blank" rel="noopener noreferrer">TechCrunch AI</a>, <span data-label="verified RSS feed">verified RSS feed</span></li>
       <li><a class="src" href="https://arstechnica.com/" target="_blank" rel="noopener noreferrer">Ars Technica</a>, <span data-label="verified RSS feed">verified RSS feed</span></li>
+      <li><a class="src" href="https://www.bloomberg.com/technology" target="_blank" rel="noopener noreferrer">Bloomberg Technology</a>, <span data-label="official RSS, full text may need a subscription">official RSS, full text may need a subscription</span></li>
+      <li><a class="src" href="https://www.bloomberg.com/markets" target="_blank" rel="noopener noreferrer">Bloomberg Markets</a>, <span data-label="official RSS, full text may need a subscription">official RSS, full text may need a subscription</span></li>
+      <li><a class="src" href="https://www.wsj.com/tech" target="_blank" rel="noopener noreferrer">WSJ Technology</a>, <span data-label="official RSS, full text may need a subscription">official RSS, full text may need a subscription</span></li>
+      <li><a class="src" href="https://www.wsj.com/finance" target="_blank" rel="noopener noreferrer">WSJ Markets</a>, <span data-label="official RSS, full text may need a subscription">official RSS, full text may need a subscription</span></li>
+      <li><a class="src" href="https://www.marketwatch.com/" target="_blank" rel="noopener noreferrer">MarketWatch</a>, <span data-label="official RSS, full text may need a subscription">official RSS, full text may need a subscription</span></li>
+      <li><a class="src" href="https://www.federalreserve.gov/newsevents/speeches.htm" target="_blank" rel="noopener noreferrer">Federal Reserve Speeches</a>, <span data-label="official RSS">official RSS</span></li>
+      <li><a class="src" href="https://www.federalreserve.gov/econres/feds/index.htm" target="_blank" rel="noopener noreferrer">Federal Reserve Research</a>, <span data-label="official RSS">official RSS</span></li>
     </ul>
   </div>
   <div class="card">

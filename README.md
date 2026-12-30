@@ -33,7 +33,7 @@ python -m unittest discover tests
 
 ## What the daily counter means
 - Stories per day: curated articles published on that UTC date. Finished days are recounted on each run; the running day is marked `news_complete: false`, and the dashboard headline shows the last finished day.
-- General technology feeds flagged `ai_filter` in `data/sources.json` only contribute stories that explicitly mention AI.
+- General technology feeds flagged `ai_filter` in `data/sources.json` only contribute stories that explicitly mention AI. Finance feeds use `"ai_filter": "title"`: the headline itself must mention AI.
 - `site/data/archive/YYYY-MM.json` keeps every curated story and impact record by publication month, with `index.json` listing the months. The live lists are capped; the archive is not. Daily Brief and Manager Brief read it through their month selector.
 - Stored impact records are re-checked against the current taxonomy on every run, so retired keywords do not linger.
 - Approved impact records: number of reviewed mappings associated with that date.
