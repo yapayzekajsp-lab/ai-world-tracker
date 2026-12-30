@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build occupation pages, Turkish home page and sitemap
+      - name: Build occupation and trend pages, Turkish home page and sitemap
         run: python3 scripts/build_pages.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -10,4 +10,6 @@ venv/
 # Written by scripts/build_pages.py
 site/jobs/
 site/tr/
+site/trends.html
+site/data/trend-signals.json
 site/sitemap.xml

@@ -1,4 +1,7 @@
 """Run with: python -m unittest discover tests"""
+import contextlib
+import gzip
+import io
 import json
 import re
 import shutil
@@ -6,13 +9,15 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from analyze_impact import revalidate_impact  # noqa: E402
 from auto_curate import filter_news, refresh_snapshot_counts, update_archive  # noqa: E402
-from build_pages import build  # noqa: E402
+from build_pages import build, trend_signals  # noqa: E402
+import collect_news  # noqa: E402
 from text_utils import is_ai_related  # noqa: E402
 
 TAX = json.loads((ROOT / "data" / "impact_taxonomy.json").read_text(encoding="utf-8"))
@@ -158,8 +163,9 @@ class BuildPages(unittest.TestCase):
             out = Path(tmp) / "site"
             shutil.copytree(ROOT / "site", out)
             build(out)
-            pages = [*out.glob("jobs/*.html"), *out.glob("tr/meslek/*.html"), out / "index.html", out / "tr" / "index.html"]
-            self.assertEqual(len(pages), 30)
+            pages = [*out.glob("jobs/*.html"), *out.glob("tr/meslek/*.html"),
+                     out / "index.html", out / "tr" / "index.html", out / "trends.html", out / "tr" / "trendler.html"]
+            self.assertEqual(len(pages), 32)
             sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
             titles = set()
             for page in pages:
@@ -168,12 +174,53 @@ class BuildPages(unittest.TestCase):
                 canonical = re.search(r'rel="canonical" href="([^"]+)"', html)[1]
                 self.assertIn(f"<loc>{canonical}</loc>", sitemap)
                 self.assertEqual(html.count('rel="alternate"'), 3, page)
-                base = page.parent.parent if page.parent.name == "tr" else page.parent
+                base = page.parent.parent if '<base href="../">' in html else page.parent
                 for link in re.findall(r'(?:href|src)="([^"#]+)"', html.replace('<base href="../">', "")):
                     if not link.startswith("http"):
                         self.assertTrue((base / link.split("?")[0]).exists(), f"{page}: {link}")
-            self.assertEqual(len(titles), 30)
+            self.assertEqual(len(titles), 32)
             self.assertIn("Bu iş kimin?", (out / "tr" / "index.html").read_text(encoding="utf-8"))
+
+
+class Trends(unittest.TestCase):
+    def test_signal_counts_titles_and_needs_several_publishers(self):
+        trend = {"id": "robots", "match": r"\brobots?\b"}
+
+        def story(n, title, source, text=""):
+            return {"title": title, "source": source, "description": text, "url": f"https://e.org/{n}", "published_at": "2026-12-30T00:00:00+00:00"}
+
+        one = [story(i, f"Robot {i}", "TechCrunch AI") for i in range(10)]
+        signal = trend_signals([trend], one)[0]
+        self.assertEqual((signal["level"], signal["count"], len(signal["stories"])), ("early", 10, 2))
+        many = [story(i, f"Robot {i}", f"Source {i}") for i in range(5)] + [story(9, "Other", "X", "robot robot")]
+        signal = trend_signals([trend], many)[0]
+        self.assertEqual((signal["level"], signal["count"], signal["total"]), ("strong", 5, 6))
+        old = {**story(1, "Robot", "A"), "published_at": "2026-10-01T00:00:00+00:00"}
+        self.assertEqual(trend_signals([trend], [old, story(2, "Other", "B")])[0]["count"], 0)
+        self.assertEqual(trend_signals([trend], [])[0]["level"], "early")
+
+    def test_every_trend_is_complete_in_both_languages(self):
+        jobs = {j["id"] for j in json.loads((ROOT / "site" / "data" / "job-profiles.json").read_text(encoding="utf-8"))["jobs"]}
+        for trend in json.loads((ROOT / "site" / "data" / "trends.json").read_text(encoding="utf-8"))["trends"]:
+            self.assertRegex(trend["id"], r"^[a-z]+$")
+            self.assertLessEqual(set(trend["jobs"]), jobs)
+            for lang in ("en", "tr"):
+                self.assertTrue(all(trend[lang][key] for key in ("title", "why", "wrong")))
+
+
+class FeedReading(unittest.TestCase):
+    FEED = b"<rss><channel><item><title>AI story</title><link>https://e.org/1</link></item></channel></rss>"
+
+    def read(self, *answers):
+        with mock.patch.object(collect_news.urllib.request, "urlopen", side_effect=[io.BytesIO(a) for a in answers]), \
+                mock.patch.object(collect_news.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            return collect_news.read_feed({"id": "x", "name": "X", "url": "https://e.org/feed"})
+
+    def test_reads_packed_feeds_and_tries_again(self):
+        self.assertEqual(self.read(gzip.compress(self.FEED))[0][0], "AI story")
+        self.assertEqual(self.read(b"<!doctype html><p>busy", self.FEED)[0][0], "AI story")
+        with self.assertRaises(Exception):
+            self.read(b"busy", b"busy", b"busy")
 
 
 class SourceConfig(unittest.TestCase):

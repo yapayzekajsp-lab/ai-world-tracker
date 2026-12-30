@@ -26,6 +26,7 @@
 <header class="top">
   <a class="brand" href="index.html">AI World Tracker</a>
   <nav aria-label="Primary navigation">
+    <a href="trends.html" data-href-tr="tr/trendler.html" data-i18n="nav.trends">What's next?</a>
     <a href="daily-brief.html" data-i18n="common.dailyBrief">Daily Brief</a>
     <a href="job-profile.html" data-i18n="common.jobs">Job Profiles</a>
     <a href="dashboard.html" data-i18n="common.dashboard">Dashboard</a>
@@ -45,6 +46,16 @@
   </div>
 </section>
 <p class="sr" id="live" aria-live="polite"></p>
+
+<section class="next" aria-labelledby="nextTitle">
+  <div class="wrap">
+    <h2 id="nextTitle" data-l="nextTitle">What's next?</h2>
+    <p data-l="nextText">Six things that could happen by the end of 2027. They are our reading of the news, not facts. What do you think?</p>
+    <ul id="nextRows" class="nextrows"></ul>
+    <p class="nextend"><span id="guessStatus" role="status"></span> <button type="button" class="btn main" id="guessShare" hidden></button></p>
+    <a class="more" href="trends.html" data-href-tr="tr/trendler.html" data-l="nextMore">See the stories behind each trend</a>
+  </div>
+</section>
 
 <section class="jobs" aria-labelledby="jobsTitle">
   <div class="wrap">
@@ -98,5 +109,6 @@
 <script src="i18n.js"></script>
 <script src="ui-utils.js"></script>
 <script src="home.js"></script>
+<script src="trends.js"></script>
 </body>
 </html>

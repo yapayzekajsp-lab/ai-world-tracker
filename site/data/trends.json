@@ -1,0 +1,95 @@
+{
+  "until": "2027-12-31",
+  "trends": [
+    {
+      "id": "agents",
+      "match": "\\bagents?\\b|\\bagentic\\b|\\bcomputer use\\b",
+      "jobs": ["customer_support_agent", "sales_representative", "hr_specialist"],
+      "en": {
+        "title": "AI will do whole jobs from start to finish, and people will check the result",
+        "why": "AI agents come up often in recent headlines: software that carries out a chain of steps by itself instead of answering one question. If that keeps working outside demos, everyday work shifts from doing each step to giving the task and checking what comes back.",
+        "wrong": "We are wrong if, at the end of 2027, most workplaces still use AI only for single answers and first drafts."
+      },
+      "tr": {
+        "title": "AI bir işi baştan sona yapacak, insan sonucu kontrol edecek",
+        "why": "Son haberlerde AI ajanları çok sık geçiyor: tek soruya cevap vermek yerine, adımları kendi başına art arda yapan yazılımlar. Bu, gösterilerin dışında da işlerse günlük iş değişir. Her adımı kendin yapmak yerine işi verir, dönen sonucu kontrol edersin.",
+        "wrong": "2027'nin sonunda iş yerlerinin çoğu AI'yi hâlâ yalnızca tek tek sorular ve ilk taslaklar için kullanıyorsa yanıldık demektir."
+      }
+    },
+    {
+      "id": "coding",
+      "match": "\\bcoding\\b|\\bcoders?\\b|\\bsoftware engineer|\\bprogrammers?\\b|\\bcode (generation|review)|\\bpull requests?\\b|\\bagent-written\\b",
+      "jobs": ["software_developer", "data_analyst"],
+      "en": {
+        "title": "AI will write most new code, and developers will review it",
+        "why": "Coding tools are among the first places where AI does paid work every day. As they take on longer tasks, reading, testing and approving code matters more than typing it.",
+        "wrong": "We are wrong if developer surveys at the end of 2027 still show that people write most new code by hand."
+      },
+      "tr": {
+        "title": "Yeni kodun çoğunu AI yazacak, yazılımcı gözden geçirecek",
+        "why": "Kod yazma araçları, AI'nin her gün gerçek iş yaptığı ilk alanlardan biri. Daha uzun işleri üstlendikçe kodu yazmaktan çok okumak, denemek ve onaylamak önem kazanıyor.",
+        "wrong": "2027'nin sonundaki yazılımcı anketleri yeni kodun çoğunun hâlâ elle yazıldığını gösterirse yanıldık demektir."
+      }
+    },
+    {
+      "id": "rules",
+      "match": "\\bregulat(ion|ions|or|ors|ory)\\b|\\blawsuits?\\b|\\bsue[sd]?\\b|\\bcourts?\\b|\\bcopyright|\\bbill\\b|\\blegislat|\\bguardrails?\\b|\\bsafeguards?\\b|\\boversight\\b|\\bpolicy\\b|\\bgovernance\\b|\\bexecutive order\\b|\\bai act\\b",
+      "jobs": ["lawyer", "accountant", "hr_specialist"],
+      "en": {
+        "title": "Companies will have to show how they keep their AI under control",
+        "why": "Headlines about rules, safeguards and human oversight keep coming, from AI companies and from governments. When AI touches money, hiring or health, someone will ask for a record of who checked it.",
+        "wrong": "We are wrong if, at the end of 2027, no large market asks companies to document how they check the AI they use."
+      },
+      "tr": {
+        "title": "Şirketler AI'yi nasıl denetlediğini göstermek zorunda kalacak",
+        "why": "Kurallar, güvenlik önlemleri ve insan denetimi hakkında hem AI şirketlerinden hem devletlerden sürekli haber geliyor. AI paraya, işe alıma veya sağlığa dokunduğunda biri mutlaka \"Bunu kim kontrol etti?\" diye soracak.",
+        "wrong": "2027'nin sonunda hiçbir büyük pazar şirketlerden AI'yi nasıl denetlediğini belgelemesini istemiyorsa yanıldık demektir."
+      }
+    },
+    {
+      "id": "health",
+      "match": "\\bhealth|\\bmedic(al|ine)\\b|\\bclinic(al|s|ian|ians)?\\b|\\bpatients?\\b|\\bhospitals?\\b|\\bdrugs?\\b|\\bdoctors?\\b|\\bnurses?\\b|\\bcancer\\b|\\bdiagnos",
+      "jobs": ["nurse", "research_scientist"],
+      "en": {
+        "title": "AI will be common in health care, but a person will still decide",
+        "why": "Researchers test AI for drug design, records and diagnosis, while other studies show where its medical advice fails. That mix points to more help with preparation and paperwork, with the decision staying with a professional.",
+        "wrong": "We are wrong if AI routinely decides common treatments without a professional by the end of 2027, or if it is still rare in clinics."
+      },
+      "tr": {
+        "title": "AI sağlıkta yaygınlaşacak ama son kararı yine insan verecek",
+        "why": "Araştırmacılar AI'yi ilaç tasarımında, kayıtlarda ve teşhiste deniyor. Başka çalışmalar ise tıbbi tavsiyede nerede yanıldığını gösteriyor. Bu tablo hazırlık ve evrak işinde daha çok yardıma, kararın ise uzmanda kalmasına işaret ediyor.",
+        "wrong": "2027'nin sonunda yaygın tedavilere bir uzman olmadan AI karar veriyorsa ya da AI kliniklerde hâlâ nadirse yanıldık demektir."
+      }
+    },
+    {
+      "id": "energy",
+      "match": "\\bdata cent(er|re)s?\\b|\\bchips?\\b|\\bgpus?\\b|\\benergy\\b|\\belectricity\\b|\\bpower grid\\b|\\bnuclear\\b|\\bmethane\\b|\\bsemiconductors?\\b",
+      "jobs": ["industrial_production_worker", "software_developer"],
+      "en": {
+        "title": "Electricity and chips will set the speed of AI, not ideas",
+        "why": "Large models run in data centers that need chips and a lot of power. Stories about grids, emissions and chip exports suggest that building and powering these sites is becoming the hard part.",
+        "wrong": "We are wrong if, by the end of 2027, new data centers get power without long waits, or models need far less of it."
+      },
+      "tr": {
+        "title": "AI'nin hızını fikirler değil, elektrik ve çip belirleyecek",
+        "why": "Büyük modeller, çip ve çok miktarda elektrik isteyen veri merkezlerinde çalışıyor. Elektrik şebekesi, emisyon ve çip ihracatı haberleri, asıl zor kısmın bu merkezleri kurmak ve beslemek olmaya başladığını düşündürüyor.",
+        "wrong": "2027'nin sonuna kadar yeni veri merkezleri uzun süre beklemeden elektrik bulursa ya da modeller çok daha az elektrikle çalışırsa yanıldık demektir."
+      }
+    },
+    {
+      "id": "robots",
+      "match": "\\brobots?\\b|\\brobotics?\\b|\\bhumanoids?\\b|\\bphysical ai\\b|\\brobotaxis?\\b|\\bself-driving\\b|\\bautonomous vehicles?\\b",
+      "jobs": ["industrial_production_worker"],
+      "en": {
+        "title": "Humanoid robots will leave the stage and do simple jobs in factories",
+        "why": "A car maker says humanoid robots could earn it more than cars, and a large chip company is investing in robot start-ups. Carrying and sorting parts in a factory is a likely first step, because the place is fixed and the task repeats.",
+        "wrong": "We are wrong if humanoid robots are still only in demos and small pilots at the end of 2027."
+      },
+      "tr": {
+        "title": "İnsansı robotlar sahneden inip fabrikada basit işler yapacak",
+        "why": "Bir otomobil şirketi insansı robotların arabadan daha kârlı olabileceğini söylüyor, büyük bir çip şirketi de robot girişimlerine yatırım yapıyor. Fabrikada parça taşımak ve ayırmak ilk adım olabilir, çünkü ortam sabit, iş de kendini tekrar ediyor.",
+        "wrong": "2027'nin sonunda insansı robotlar hâlâ yalnızca gösterilerde ve küçük denemelerdeyse yanıldık demektir."
+      }
+    }
+  ]
+}
