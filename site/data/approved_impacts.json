@@ -1,7 +1,172 @@
 {
-  "generated_at": "2026-12-29T06:38:57.485372+00:00",
+  "generated_at": "2026-12-30T06:04:46.694104+00:00",
   "note": "Merged curated rule-based matches; every record, old or new, must pass the current high-confidence rules. Mentions do not prove workplace adoption, automation, or job displacement.",
   "impacts": [
+    {
+      "id": "c9cf876d1b743c5c59c58f62290462c630c28e0dea66f6e1afe1e749afdccb9b",
+      "article_id": "f559f96d1d729365f965f0c0cd8a3789a985c00294b6051d2dea27a292cd4d4a",
+      "title": "Parsimonious Bounded-Spectrum Diffusion for Graph Generation",
+      "url": "https://arxiv.org/abs/2612.45481",
+      "source": "arXiv cs.LG",
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "research_scientist",
+          "name": "Research scientist",
+          "matched_terms": [
+            "drug discovery"
+          ],
+          "match_strength": "strong",
+          "sector": "Research"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "healthcare",
+          "name": "Healthcare",
+          "matched_terms": [
+            "drug discovery"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T06:04:49.195167+00:00"
+    },
+    {
+      "id": "84351913bfcfb8a2251eccceee80bff88aa28a4a91a558a44b7d2963cc2be859",
+      "article_id": "c8ed0e2eedaef87131cfb2466f56cd95e2728923001e802b17092143520a6e51",
+      "title": "ORPilot 0.2: Improving Modeling Reliability through Solution Validation and Retrieval Augmented Generation for Intermediate Representation",
+      "url": "https://arxiv.org/abs/2612.45556",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "code generation"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
+      "review_status": "approved",
+      "created_at": "2026-12-30T06:04:49.063125+00:00"
+    },
+    {
+      "id": "0ee751cde6bff4f84be8675104b7bdefc9b2ffc08bffe6971878fc90abec2726",
+      "article_id": "925b043f6a7a8829abe0c862fbb1ac86cac69cb4f57e353e77aefbe1280a1f2b",
+      "title": "From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation",
+      "url": "https://arxiv.org/abs/2612.45560",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "data_analyst",
+          "name": "Data analyst",
+          "matched_terms": [
+            "data analysis"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "impact_type": "Task automation signal",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-30T06:04:49.078055+00:00"
+    },
+    {
+      "id": "9f54c5f12fb7556fdd947dc623a101a01e1c37a2f3ae86dcfeff7649636574bd",
+      "article_id": "8b76efc36c2777a58981ae9e295ebbef035216196629a2c6ca9e797817241d54",
+      "title": "Data-Efficient Forecasting for Compressed Air Systems: Retraining Instead of More Data",
+      "url": "https://arxiv.org/abs/2612.45444",
+      "source": "arXiv cs.LG",
+      "published_at": "2026-12-30T05:00:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "energy",
+          "name": "Energy",
+          "matched_terms": [
+            "energy storage"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "AI adoption signal",
+      "evidence_level": "Research/report mentioned — inspect method and population",
+      "review_status": "approved",
+      "created_at": "2026-12-30T06:04:49.164896+00:00"
+    },
+    {
+      "id": "d10d5ab3e09e8ac9102bb4eb0e7ee860d44820bb6511c006671f4a26e85055a7",
+      "article_id": "b299141d7289401000c07101611230170567b615276796a22c421c95e4ec85e6",
+      "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-29T23:23:56+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "transport",
+          "name": "Transport & logistics",
+          "matched_terms": [
+            "autonomous vehicle"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T06:04:49.254975+00:00"
+    },
+    {
+      "id": "d6c8ced3293eb04368beb41f716080f6c8f041ce1f883dc53fba9a3f3cd61a18",
+      "article_id": "1010f6a4bebe937be1cd57f86799bfd9cd5ab174ff1bd5c889dfe4ac166b947e",
+      "title": "Four predictions for cybersecurity in 2027",
+      "url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2026-12-29T10:00:00+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "cybersecurity",
+            "software"
+          ],
+          "match_strength": "single-term"
+        },
+        {
+          "id": "public_sector",
+          "name": "Public sector",
+          "matched_terms": [
+            "government agency"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-30T06:04:49.238149+00:00"
+    },
     {
       "id": "e92ba9d7cd4fc3ed670ed465f792aa6c6dc77f3f078ff2dab58055466cadd7e8",
       "article_id": "77e2a03979e9f076f98209048db63c578348b4ed6fc62c3a0d1007234a13ac08",
