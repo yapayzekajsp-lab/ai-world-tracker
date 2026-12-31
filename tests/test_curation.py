@@ -164,8 +164,9 @@ class BuildPages(unittest.TestCase):
             shutil.copytree(ROOT / "site", out)
             build(out)
             pages = [*out.glob("jobs/*.html"), *out.glob("tr/meslek/*.html"),
-                     out / "index.html", out / "tr" / "index.html", out / "trends.html", out / "tr" / "trendler.html"]
-            self.assertEqual(len(pages), 32)
+                     out / "index.html", out / "tr" / "index.html", out / "trends.html", out / "tr" / "trendler.html",
+                     out / "charts.html", out / "tr" / "grafikler.html"]
+            self.assertEqual(len(pages), 34)
             sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
             titles = set()
             for page in pages:
@@ -178,7 +179,7 @@ class BuildPages(unittest.TestCase):
                 for link in re.findall(r'(?:href|src)="([^"#]+)"', html.replace('<base href="../">', "")):
                     if not link.startswith("http"):
                         self.assertTrue((base / link.split("?")[0]).exists(), f"{page}: {link}")
-            self.assertEqual(len(titles), 32)
+            self.assertEqual(len(titles), 34)
             self.assertIn("Bu iş kimin?", (out / "tr" / "index.html").read_text(encoding="utf-8"))
 
 

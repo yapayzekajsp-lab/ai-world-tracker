@@ -180,7 +180,24 @@ footer li a{display:block;padding-block:10px;font-weight:600}
 .sharebar #guessStatus{font:800 clamp(24px,3vw,36px)/1.15 Anybody,sans-serif;font-stretch:85%}
 .sharebar .btn{margin-block:18px}
 
+/* The charts page */
+.picks{flex-wrap:wrap;margin-bottom:18px}
+#chart{min-height:640px}
+.tradingview-widget-copyright{margin:6px 0 0;font-size:15px}
+.failed{padding:36px 0;font-weight:700}
+.readchart{margin-top:48px;padding-block:64px;background:var(--yellow)}
+.readchart h2{font-size:clamp(32px,5vw,62px);font-stretch:85%}
+.readchart .wrap>p{max-width:62ch;margin:16px 0 0}
+.readchart .ask b{flex:0 0 290px}
+.readchart .guess{flex-wrap:wrap}
+.readchart #reading{margin-top:36px;font-size:clamp(20px,2.4vw,26px);line-height:1.4;font-weight:600;min-height:5.6em}
+.more+.more{margin-left:26px}
+
 @media(max-width:760px){
+  #chart{min-height:520px}
+  .readchart .ask b{flex-basis:100%}
+  .readchart #reading{min-height:12em}
+  .more+.more{margin-left:0}
   .next{padding-block:60px 48px}
   .nextrows li{grid-template-columns:1fr;padding:20px}
   .nextrows .btn,.ask .btn{flex:1}
