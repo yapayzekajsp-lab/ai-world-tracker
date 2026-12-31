@@ -11,5 +11,6 @@ venv/
 site/jobs/
 site/tr/
 site/trends.html
+site/charts.html
 site/data/trend-signals.json
 site/sitemap.xml

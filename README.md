@@ -21,6 +21,7 @@ python -m http.server 8000
 Open:
 - `http://localhost:8000/site/index.html` — interactive home page: split an occupation's tasks between AI and yourself
 - `http://localhost:8000/site/trends.html` and `/site/tr/trendler.html` — "What's next?": possible trends with the headlines behind them. The sentences live in `site/data/trends.json`; counts and signal levels are recalculated at every deploy.
+- `http://localhost:8000/site/charts.html` and `/site/tr/grafikler.html` — daily charts of AI companies in TradingView's free widget (EMA 20, SMA 50, Bollinger bands). TradingView supplies the prices; the site cannot read them, so the plain-language summary comes from the visitor's own answers.
 - `http://localhost:8000/site/tr/` and `/site/jobs/` — Turkish home page and occupation pages; run `python scripts/build_pages.py` first (the deploy workflow does this itself)
 - `http://localhost:8000/site/dashboard.html` — daily counter and history
 - `http://localhost:8000/site/daily-brief.html` — approved news

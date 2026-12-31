@@ -17,6 +17,9 @@ ORIGIN = "https://yapayzekajsp-lab.github.io/ai-world-tracker/"
 STATIC = ["dashboard", "job-profile", "daily-brief", "impact-explorer", "methodology", "monthly-brief", "self-check"]
 MAX_STORIES = 8
 TREND_PAGES = {"en": "trends.html", "tr": "tr/trendler.html"}
+CHART_PAGES = {"en": "charts.html", "tr": "tr/grafikler.html"}
+CHART_COMPANIES = (("NVIDIA", "NASDAQ:NVDA"), ("Microsoft", "NASDAQ:MSFT"), ("Google", "NASDAQ:GOOGL"),
+                   ("Meta", "NASDAQ:META"), ("AMD", "NASDAQ:AMD"), ("TSMC", "NYSE:TSM"))
 TREND_DAYS = 30
 TREND_STORIES = 4
 # Share of the last 30 days' headlines and number of publishers a level needs.
@@ -62,7 +65,7 @@ TREND_TEXT = {
         "strong": "Strong signal", "growing": "Growing signal", "early": "Early signal",
         "count": "In {n} of the last 30 days' {total} headlines, from {s} publishers", "ask": "Will it happen by the end of 2027?",
         "yes": "It will", "no": "It won't", "why": "Why we think so", "wrong": "What would prove us wrong", "jobs": "Occupations it may touch",
-        "stories": "Headlines behind it", "none": "No headline matches this trend yet.",
+        "stories": "Headlines behind it", "none": "No headline matches this trend yet.", "charts": "Look at the charts of AI stocks",
         "device": "Your guesses are stored only on this device. We do not collect them.",
         "howTitle": "How we set the signal",
         "how": "Every morning we count the headlines that mention each topic among the stories we selected in the last 30 days. A signal is strong at 8% or more from at least 5 publishers, growing at 2% or more from at least 3, and early below that. The count shows how much is written about a topic, not how likely the trend is. We write the predictions ourselves.",
@@ -75,10 +78,50 @@ TREND_TEXT = {
         "strong": "Güçlü sinyal", "growing": "Gelişen sinyal", "early": "Erken sinyal",
         "count": "Son 30 günün {total} başlığından {n} tanesi, {s} farklı yayıncı", "ask": "2027'nin sonuna kadar olur mu?",
         "yes": "Olur", "no": "Olmaz", "why": "Neden böyle düşünüyoruz?", "wrong": "Ne olursa yanılırız?", "jobs": "Etkileyebileceği meslekler",
-        "stories": "Arkasındaki haberler", "none": "Bu trendle eşleşen haber başlığı henüz yok.",
+        "stories": "Arkasındaki haberler", "none": "Bu trendle eşleşen haber başlığı henüz yok.", "charts": "AI hisselerinin grafiklerine bak",
         "device": "Tahminlerin yalnızca bu cihazda saklanır, biz toplamayız.",
         "howTitle": "Sinyali nasıl belirliyoruz?",
         "how": "Her sabah, son 30 günde seçtiğimiz haberlerin kaçının başlığında bu konu geçiyor diye sayıyoruz. Başlıkların en az %8'i ve en az 5 yayıncı varsa sinyal güçlü, en az %2'si ve en az 3 yayıncı varsa gelişen, altındaysa erken. Bu sayı konunun ne kadar yazıldığını gösterir, gerçekleşme ihtimalini değil. Tahmin cümlelerini kendimiz yazıyoruz.",
+    },
+}
+
+
+CHART_TEXT = {
+    "en": {
+        "title": "AI stock charts: NVIDIA, Microsoft, Google and more", "h1": "How are AI stocks doing?",
+        "description": "Daily charts of six AI companies with EMA 20, SMA 50 and Bollinger bands, and a simple way to read them. Not investment advice.",
+        "lead": "Pick a company, look at its chart, then answer three questions. We put your answers together in plain words.",
+        "note": "This is not investment advice. Do not buy or sell anything because of this page.",
+        "pick": "Company", "none": "The chart needs JavaScript.",
+        "readTitle": "Read the chart",
+        "readText": "The numbers are at the top left of the chart. C is the last price. Compare it with the lines below.",
+        "ema": "C compared with EMA 20", "sma": "C compared with MA 50", "band": "C compared with the BB bands",
+        "above": "Above", "below": "Below", "top": "Near the upper band", "middle": "Around the middle", "bottom": "Near the lower band",
+        "whatTitle": "What do these lines mean?",
+        "what": (("EMA 20", "The average price of about the last 20 trading days. Recent days count more, so it turns quickly."),
+                 ("MA 50 (SMA 50)", "The plain average of the last 50 trading days. It moves slowly and shows the longer direction."),
+                 ("BB (Bollinger bands)", "Two bands around the 20-day average. They widen when the price swings a lot and narrow when it is calm. The three numbers are the middle, the upper and the lower band.")),
+        "sourceTitle": "Where does the chart come from?",
+        "source": "TradingView provides the chart and the prices, with a delay. When this page opens, your browser connects to TradingView. We do not see the prices ourselves, so the summary uses only your answers. We do not store or collect them.",
+        "back": "See our trend about the money put into AI",
+    },
+    "tr": {
+        "title": "AI hisse grafikleri: NVIDIA, Microsoft, Google ve diğerleri", "h1": "AI hisseleri ne durumda?",
+        "description": "Altı AI şirketinin günlük grafiği: EMA 20, SMA 50, Bollinger bantları ve bunları okumanın kolay yolu. Yatırım tavsiyesi değildir.",
+        "lead": "Şirketi seç, grafiğine bak, üç soruyu cevapla. Cevaplarını sade bir özete çevirelim.",
+        "note": "Bu bir yatırım tavsiyesi değildir. Bu sayfaya bakarak bir şey alma ya da satma.",
+        "pick": "Şirket", "none": "Grafik için JavaScript gerekiyor.",
+        "readTitle": "Grafiği oku",
+        "readText": "Sayılar grafiğin sol üstünde yazıyor. K son fiyattır. Onu aşağıdaki çizgilerle karşılaştır.",
+        "ema": "K, EMA 20'ye göre nerede?", "sma": "K, MA 50'ye göre nerede?", "band": "K, BB bantlarına göre nerede?",
+        "above": "Üstünde", "below": "Altında", "top": "Üst banda yakın", "middle": "Ortalarda", "bottom": "Alt banda yakın",
+        "whatTitle": "Bu çizgiler ne demek?",
+        "what": (("EMA 20", "Yaklaşık son 20 işlem gününün ortalama fiyatı. Yeni günlere daha çok ağırlık verir, bu yüzden çabuk döner."),
+                 ("MA 50 (SMA 50)", "Son 50 işlem gününün düz ortalaması. Yavaş hareket eder, uzun dönemdeki yönü gösterir."),
+                 ("BB (Bollinger bantları)", "20 günlük ortalamanın iki yanındaki bantlar. Fiyat çok oynayınca açılır, sakinleşince daralır. Üç sayı sırayla orta, üst ve alt banttır.")),
+        "sourceTitle": "Grafik nereden geliyor?",
+        "source": "Grafiği ve fiyatları TradingView gecikmeli olarak veriyor. Bu sayfa açılınca tarayıcın TradingView'e bağlanır. Fiyatları biz göremiyoruz, bu yüzden özet yalnızca senin cevaplarından çıkar. Cevaplarını saklamıyoruz ve toplamıyoruz.",
+        "back": "AI'ye yatırılan parayla ilgili trendimize bak",
     },
 }
 
@@ -162,6 +205,8 @@ def trends_page(signals, jobs, lang, nav):
             f'<small>{e(a.get("source") or "")}, {day_text(a.get("published_at"), lang)}</small></li>' for a in t["stories"])
         stories = f'<ul class="stories">{stories}</ul>' if stories else f'<p>{e(x["none"])}</p>'
         note = f'  <p class="note">{e(own["note"])}</p>\n' if own.get("note") else ""
+        if t["id"] == "money":
+            note += f'  <a class="more" href="{root}{CHART_PAGES[lang]}">{e(x["charts"])}</a>\n'
         count = x["count"].format(n=t["count"], total=t["total"], s=t["sources"])
         return f"""<article class="trend" id="{t['id']}" data-trend="{t['id']}"><div class="wrap">
   <h2>{e(own["title"])}</h2>
@@ -171,11 +216,64 @@ def trends_page(signals, jobs, lang, nav):
   <div><h3>{e(x["stories"])}</h3>{stories}</div></div>
 </div></article>"""
 
-    menu = "".join(f'<a href="{root}{page}"{current}>{e(nav[key])}</a>' for page, key, current in (
-        (path, "nav.trends", ' aria-current="page"'), ("daily-brief.html", "common.dailyBrief", ""),
-        ("job-profile.html", "common.jobs", ""), ("dashboard.html", "common.dashboard", ""), ("methodology.html", "common.methodology", "")))
+    body = f"""<div class="wrap lead">
+  <h1>{e(x["h1"])}</h1>
+  <p class="answer">{e(x["lead"])}</p>
+  <p>{e(x["honest"])}</p>
+</div>
+<section class="friendintro" id="friendIntro" hidden></section>
+{"".join(block(t) for t in signals)}
+<section class="sharebar"><div class="wrap"><p id="guessStatus" role="status"></p><button type="button" class="btn main" id="guessShare" hidden></button><p>{e(x["device"])}</p></div></section>
+<section class="wrap block"><h2>{e(x["howTitle"])}</h2><p>{e(x["how"])}</p></section>
+"""
+    return standalone_page(x, TREND_PAGES, "trends.js", body, lang, nav)
+
+
+def charts_page(lang, nav):
+    x, e, root = CHART_TEXT[lang], escape, "../" if lang == "tr" else ""
+    picks = "".join(f'<button type="button" class="btn" data-symbol="{symbol}" aria-pressed="false">{name}</button>' for name, symbol in CHART_COMPANIES)
+
+    def question(key, options):
+        buttons = "".join(f'<button type="button" class="btn" data-q="{key}" data-a="{o}" aria-pressed="false">{e(x[o])}</button>' for o in options)
+        return f'<div class="ask"><b>{e(x[key])}</b><div class="guess" role="group" aria-label="{e(x[key])}">{buttons}</div></div>'
+
+    what = "".join(f"<li><h3>{e(name)}</h3><p>{e(text)}</p></li>" for name, text in x["what"])
+    body = f"""<div class="wrap lead">
+  <h1>{e(x["h1"])}</h1>
+  <p class="answer">{e(x["lead"])}</p>
+  <p class="note">{e(x["note"])}</p>
+</div>
+<section class="wrap" aria-label="{e(x["pick"])}">
+  <div class="guess picks" role="group" aria-label="{e(x["pick"])}">{picks}</div>
+  <div id="chart"><noscript><p>{e(x["none"])}</p></noscript></div>
+</section>
+<section class="readchart"><div class="wrap">
+  <h2>{e(x["readTitle"])}</h2>
+  <p>{e(x["readText"])}</p>
+  {question("ema", ("above", "below"))}
+  {question("sma", ("above", "below"))}
+  {question("band", ("top", "middle", "bottom"))}
+  <p id="reading" role="status"></p>
+</div></section>
+<section class="wrap block"><h2>{e(x["whatTitle"])}</h2><ul class="skills">{what}</ul></section>
+<section class="wrap block"><h2>{e(x["sourceTitle"])}</h2><p>{e(x["source"])}</p><a class="more" href="{root}{TREND_PAGES[lang]}#money">{e(x["back"])}</a></section>
+"""
+    return standalone_page(x, CHART_PAGES, "charts.js", body, lang, nav)
+
+
+def standalone_page(x, pages, script, body, lang, nav):
+    """The frame shared by the trends page and the charts page."""
+    e, path, root = escape, pages[lang], "../" if lang == "tr" else ""
+    home = root + ("tr/index.html" if lang == "tr" else "index.html")
+
+    def current(page):
+        return ' aria-current="page"' if page == path else ""
+
+    menu = "".join(f'<a href="{root}{page}"{current(page)}>{e(nav[key])}</a>' for page, key in (
+        (TREND_PAGES[lang], "nav.trends"), (CHART_PAGES[lang], "nav.charts"), ("daily-brief.html", "common.dailyBrief"),
+        ("job-profile.html", "common.jobs"), ("dashboard.html", "common.dashboard"), ("methodology.html", "common.methodology")))
     image = "og-card-tr.png" if lang == "tr" else "og-card.png"
-    other = root + TREND_PAGES["en" if lang == "tr" else "tr"]
+    other = root + pages["en" if lang == "tr" else "tr"]
     return f"""<!doctype html>
 <html lang="{lang}" data-lang="{lang}" data-alt="{other}">
 <head>
@@ -185,7 +283,7 @@ def trends_page(signals, jobs, lang, nav):
 <meta name="description" content="{e(x["description"])}">
 <link rel="icon" type="image/svg+xml" href="{root}favicon.svg">
 <link rel="canonical" href="{ORIGIN}{path}">
-{alternates(TREND_PAGES["en"], TREND_PAGES["tr"])}<meta property="og:type" content="article">
+{alternates(pages["en"], pages["tr"])}<meta property="og:type" content="article">
 <meta property="og:site_name" content="AI World Tracker">
 <meta property="og:title" content="{e(x["title"])}">
 <meta property="og:description" content="{e(x["description"])}">
@@ -202,19 +300,10 @@ def trends_page(signals, jobs, lang, nav):
   <div class="lang" data-lang-switch role="group" aria-label="Language / Dil"></div>
 </header>
 <main id="main">
-<div class="wrap lead">
-  <h1>{e(x["h1"])}</h1>
-  <p class="answer">{e(x["lead"])}</p>
-  <p>{e(x["honest"])}</p>
-</div>
-<section class="friendintro" id="friendIntro" hidden></section>
-{"".join(block(t) for t in signals)}
-<section class="sharebar"><div class="wrap"><p id="guessStatus" role="status"></p><button type="button" class="btn main" id="guessShare" hidden></button><p>{e(x["device"])}</p></div></section>
-<section class="wrap block"><h2>{e(x["howTitle"])}</h2><p>{e(x["how"])}</p></section>
-</main>
+{body}</main>
 <script src="{root}i18n.js"></script>
 <script src="{root}ui-utils.js"></script>
-<script src="{root}trends.js"></script>
+<script src="{root}{script}"></script>
 </body>
 </html>
 """
@@ -267,7 +356,7 @@ def job_page(job, jobs, impacts, lang, nav):
         for j in jobs if j is not job
     )
     menu = "".join(f'<a href="{root}{page}.html">{e(nav[key])}</a>' for page, key in (
-        (TREND_PAGES[lang][:-5], "nav.trends"), ("daily-brief", "common.dailyBrief"), ("job-profile", "common.jobs"),
+        (TREND_PAGES[lang][:-5], "nav.trends"), (CHART_PAGES[lang][:-5], "nav.charts"), ("daily-brief", "common.dailyBrief"), ("job-profile", "common.jobs"),
         ("dashboard", "common.dashboard"), ("methodology", "common.methodology")))
     image = "og-card-tr.png" if lang == "tr" else "og-card.png"
     return f"""<!doctype html>
@@ -339,6 +428,7 @@ def turkish_home(site, jobs, nav):
     html = swap(r'(data-l="(\w+)"[^>]*>)[^<]*', lambda m: m[1] + escape(words[m[2]], quote=False), html, 8)
     html = swap(r'(data-i18n="([\w.]+)"[^>]*>)[^<]*', lambda m: m[1] + escape(nav[m[2]], quote=False), html, 4)
     html = swap(r'href="trends\.html" data-href-tr="tr/trendler\.html"', 'href="tr/trendler.html"', html, 2)
+    html = swap(r'href="charts\.html" data-href-tr="tr/grafikler\.html"', 'href="tr/grafikler.html"', html, 2)
     links = "".join(f'<li><a href="{page_path(j, "tr")}">{escape(j["tr"]["name"])}</a></li>' for j in jobs)
     return swap(r'(<ul id="jobLinks"[^>]*>).*?(</ul>)', lambda m: m[1] + links + m[2], html)
 
@@ -363,6 +453,7 @@ def build(site=SITE):
     signals = trend_signals(read_json(site / "data" / "trends.json")["trends"], articles)
     for lang, path in TREND_PAGES.items():
         pages[path] = trends_page(signals, jobs, lang, nav[lang])
+        pages[CHART_PAGES[lang]] = charts_page(lang, nav[lang])
     # The home page needs only the sentences and the level.
     (site / "data" / "trend-signals.json").write_text(json.dumps({"trends": [
         {"id": t["id"], "level": t["level"], "en": {"title": t["en"]["title"]}, "tr": {"title": t["tr"]["title"]}} for t in signals
