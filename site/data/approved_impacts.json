@@ -1,7 +1,74 @@
 {
-  "generated_at": "2026-12-30T12:24:02.359720+00:00",
+  "generated_at": "2026-12-31T06:05:26.712544+00:00",
   "note": "Merged curated rule-based matches; every record, old or new, must pass the current high-confidence rules. Mentions do not prove workplace adoption, automation, or job displacement.",
   "impacts": [
+    {
+      "id": "33c4e6aaf63db202a6fe3fa38fcfb93c3f619d7374bdfa5346c087d2c85eb487",
+      "article_id": "740229c3f32866785d41291ff68c211624daa6f0e7ca5a84107bbf03e21d8624",
+      "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+      "url": "https://arxiv.org/abs/2612.47202",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "software engineering",
+            "software"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "software engineering",
+            "software"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-31T06:05:28.930240+00:00"
+    },
+    {
+      "id": "dc20efaf340e4fe9031b9b639c463e2dcfcb71363ad3a71d7679ae48300ccf56",
+      "article_id": "65191137d7409e0bed5112f87053f17d8484fcbc99512b928ecc5d425e173d44",
+      "title": "Italy Startup Domyn Said to Make Last-Minute AI Gigafactory Bid",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/italy-startup-domyn-said-to-make-last-minute-ai-gigafactory-bid",
+      "source": "Bloomberg Technology",
+      "published_at": "2026-12-30T22:55:48+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "European Union",
+          "matched_terms": [
+            "European Union"
+          ]
+        }
+      ],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-31T06:05:29.228823+00:00"
+    },
     {
       "id": "c9cf876d1b743c5c59c58f62290462c630c28e0dea66f6e1afe1e749afdccb9b",
       "article_id": "f559f96d1d729365f965f0c0cd8a3789a985c00294b6051d2dea27a292cd4d4a",

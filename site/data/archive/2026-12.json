@@ -2,6 +2,276 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "bf6aef021c9fc863d35387406534e63b4d71886072094eb6a6c9e81da8d82416",
+      "source": "arXiv cs.LG",
+      "title": "Sketched Influence Is Damped Influence Plus Sketch Noise: What Averaging Projections Can and Cannot Fix",
+      "url": "https://arxiv.org/abs/2612.47336",
+      "description": "Training-data attribution methods such as TRAK, LoGra and TrackStar compress per-example gradients by random projection before inverting a curvature matrix. We split the projection's effect on influence scores into a damping shift and sketch noise and test how far averaging projections of one model recovers. First, the projection supplies damping: under a 64x64 Kronecker projection at LoGra's sizes and ridge, the measured trace rho (the projected curvature's effective dimension per sketch coordinate) has median 0.589-0.799 over modules on Pythia-14M to 160M; under the dense damping law the projection would supply most of the effective damping. Two-sided sketches do not follow that law: for Kronecker-product curvature they factorise exactly at zero ridge, but scalar readings of their damping disagree, so we report the measured trace. Second, at zero ridge, with the training-gradient Gram as curvature and a dense i.i.d. sketch, the mean squared error of one sketch's scores over the training set, against influence at the law's damping mu, differs from mu||(F+mu I)^{-1} g_q||^2 by a term that vanishes under the hypotheses of LeJeune et al.'s first-order theorem; it is an aggregate, not a per-pair variance. Third, averaging sketches of one model converges to the score's mean when it exists; for dense sketches, given control of expectations that the cited theorem does not supply, that mean is influence at mu to first order, not at the nominal ridge. On retrained held-out targets (six CPU testbeds and a CNN) and exact influence on Pythia-14M, averaging raises fidelity and LDS; where the extra damping costs LDS, the average trails exact influence at the nominal ridge. A sketch-only forecast of the gain, adapted from prior work, is calibrated on the CPU testbeds and Pythia-14M's split-half comparison but misses its preset tolerance on the CNN, where we claim only that averaging helps.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "c03826bb7f155261d8d1454e96846ae1891ac29aee2a3fd7ee3d43ec94e3e87c",
+      "source": "arXiv cs.AI",
+      "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
+      "url": "https://arxiv.org/abs/2612.47277",
+      "description": "Language Models have demonstrated capabilities in ontology engineering and related tasks, including ontology exploration, editing, and alignment. In this work, we present Semantic-Agent, an open-source framework that enables language model agents to work with ontologies within a shared persistent workspace across a range of ontology engineering tasks. Semantic Agents provides 64 tools, a command-line interface (CLI), predefined workflows, and six agents that leverage these capabilities. The framework also supports interactive use through a conversational interface or through a Model Context Protocol (MCP) server that integrates with external agentic tools such as Claude Code, enabling interactive, human-in-the-loop ontology engineering. It also supports a non-interactive mode, allowing external applications to invoke its capabilities programmatically and integrate ontology engineering tasks into automated workflows. To validate the framework, we developed an automated end-to-end functional test suite covering 28 ontology engineering tasks, ranging from ontology matching and concept placement to change review and question answering, using a mixture of synthetic and small, widely used ontologies. The evaluation was conducted using a lightweight off-the-shelf model, Claude Haiku~5.5, and Semantic-Agent passes 132 runs out of 139. We also evaluated Semantic Agents on two ontology matching tracks of the Ontology Alignment Evaluation Initiative (OAEI) 2026. For the Anatomy track, it reaches an F1 of 0.955, against 0.951 (the best system of OAEI 2026). For the Digital Humanities track, the best setup reaches a mean F1 of 0.81 with off-the-shelf models, and a mean F1 of 0.80 with an open-weight model, over the eight test cases, against 0.61 for the best system of OAEI 2026. The source code of Semantic-Agent is at \\href{https://github.com/Semantic-Agent/Semantic-Agent}{the GitHub Repository}.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "86f0982412ddfeef48eea1e0dd9a027baee50bbc3252f09df12fb48bc64951be",
+      "source": "arXiv cs.LG",
+      "title": "SUTRA: Sound Upstream Trajectories Reinforce Accuracy",
+      "url": "https://arxiv.org/abs/2612.47325",
+      "description": "Reinforcement Learning with Verifiable Rewards (RLVR) improves sampling efficiency, but how outcome supervision improves mathematical reasoning remains unclear. We investigate the hypothesis that RLVR works by reinforcing sound upstream reasoning---the prefix of a trajectory---through relaxed outcome verification, step-level error localization, and selective policy-loss masking. We find that: (i) relaxing verification to reward numerically approximate answers preserves exact-answer accuracy gains; (ii) errors in incorrect trajectories concentrate late, and RLVR substantially increases the rate of error-free prefixes and improves local step validity, even among correct outcome trajectories; and (iii) selectively masking the policy loss reveals a striking asymmetry: withholding supervision from the final quarter of a trajectory preserves RLVR's gains, whereas withholding it from the first quarter impairs learning. Surprisingly, prefix-masked training still yields highly error-free prefixes by stalling---repeating valid setup statements without advancing the derivation. Together, these findings show that outcome-based RLVR relies disproportionately on upstream-token supervision, and suggest that this supervision reinforces locally valid steps that advance a derivation.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "52b9c642bb435f99334f481585929cd01736dbd63b7864f70ed4836a26103b19",
+      "source": "arXiv cs.LG",
+      "title": "Rotary Transformers Recognize No New Regular Languages",
+      "url": "https://arxiv.org/abs/2612.47198",
+      "description": "We prove that rotary position embeddings do not change the class of regular languages that a causal Transformer of fixed numerical precision can recognize. This holds for every schedule of algebraic frequencies, and therefore for the standard schedule, in which the d-th pair of coordinates of queries and keys of even dimension D is rotated at position n by the angle nβ^-2(d-1)/D, for any algebraic base β>0. It holds whether attention sums are rounded once or accumulated from left to right with rounding after every addition, although the class itself grows from the R-trivial languages to the star-free languages when the second rule replaces the first. In particular, no such model decides whether its input has even length. For arbitrary real frequencies we give an exact criterion: the class remains unchanged if and only if the orbit of the rotation has a connected closure in the torus. In general, rotations contribute to the regular languages exactly what a counter modulo q contributes, where q is the number of connected components of this closure. For algebraic frequencies the closure is connected because π is transcendental. For left-to-right sums we combine this fact with an ergodic argument, which uses that rounded addition is monotone. We complement the collapse with a contrasting result at higher precision. With Θ(\\log N) bits for inputs of length N and with polynomial padding, standard rotary and sinusoidal encodings, and under a causal mask also linear biases or no encoding at all, yield exactly L-uniform TC^0. Logarithmic precision is also necessary: for models of constant depth and dimension without padding whose sums are rounded once, recognizing (ab)^* requires Ω(\\log N) bits with every fixed schedule of rational frequencies, and also without any encoding.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "5d5b74dcff949a5070bfc81af1e12ee5086be86fea550bc6c9f4830b26d5a146",
+      "source": "arXiv cs.AI",
+      "title": "QuRepair: Diagnosis-Guided LLM Repair for Multi-Framework Quantum Software",
+      "url": "https://arxiv.org/abs/2612.47351",
+      "description": "Large language models (LLMs) have shown strong performance in classical program repair, but quantum programs introduce challenges arising from quantum-specific operations, semantics, and programming frameworks. We introduce QuRepair, a structured quantum-aware repair framework in which static linter diagnostics, API evidence, and quantum-semantic rules inform a structured typed diagnosis produced by a decision model (Jev). A separate repair LLM uses this diagnosis and a textual circuit rendering to iteratively repair the program. For controlled evaluation, we also introduce a multi-framework fault-injection methodology spanning Qiskit, Cirq, PennyLane, and OpenQASM. Faults are defined by their intended effect and aligned across frameworks through canonical-source mutation and validated translation, with API faults realized through framework-specific mutations. Real-world Bugs4Q-Robust faults provide an independent external evaluation. Evaluating five general-purpose and quantum-specific baselines, we find that existing methods vary substantially across frameworks and struggle on quantum-semantic faults, especially relative-phase and noncommuting operation-order errors. With GPT-4o, QuRepair achieves 62.83% overall repair success, 15.79 percentage points above the strongest baseline at 47.04%, with the highest success on three frameworks and a tie with the strongest baseline on OpenQASM. It also leads on real-world Bugs4Q-Robust faults (72.4% vs. 62.1% for the next-best method, and 21 vs. 18 of 29 tasks), and its advantage over direct repair persists across four underlying LLMs. Ablation results further demonstrate the contribution of quantum-semantic evidence, whose removal reduces repair success by 7.40 percentage points. Code and benchmark artifacts are available at https://github.com/JawadKotaichh/qurepair.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "2e1b54b341432835ea212de35f52b68e4a9a60636f37f0c8ce0abbcd16cd81a2",
+      "source": "arXiv cs.LG",
+      "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information",
+      "url": "https://arxiv.org/abs/2612.47284",
+      "description": "Typical LLM post-training algorithms operate on-policy, and can therefore be notoriously sample-inefficient on tasks beyond the LLM's capabilities. They rely on privileged information (e.g., labeled final answer or execution feedback) to evaluate rollouts but not for finding rollouts worth learning from in the first place. Can we leverage privileged information to actively sample the rollouts that on-policy RL wants to stumble upon through sheer compute? We introduce Pedagogical RL, a simple recipe for training LLMs to convert access to privileged information into self-teachable rollouts, i.e. correct attempts whose every step is reachable by the model without privileged information. This outperforms on-policy RL and on-policy self-distillation on reasoning and agentic tasks that are difficult for the LLMs being trained, in most cases improving 3B--14B models by over 10--40% in regression, coding, and competition math and by over 170--200% in molecule generation and agentic search.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "513bbccde5faaab6ce0a0e33f0dddda0ba2bbf9a5e9700c4d538bce3bc2fdef8",
+      "source": "arXiv cs.LG",
+      "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+      "url": "https://arxiv.org/abs/2612.47304",
+      "description": "Multi-agent systems have achieved remarkable success in solving complex tasks by enabling multiple large language model (LLM) agents to collaborate and go beyond the capabilities of a single agent. To support successful collaboration, agents now rely on persistent memory to retain information across interactions. However, using persistent memory across collaborating agents also introduces new attack surfaces that can lead to unsafe outcomes. To demonstrate this vulnerability, we introduce MemProp, a novel single-shot multi-agent memory propagation attack in which an attacker injects a single optimized prompt containing a malicious instruction (payload) that can propagate across cooperating agents to a target agent's memory, bypassing safeguards such as safety monitors that screen information flowing in and out of the system. The payload remains dormant until an attacker-defined trigger activates it without directly interacting with the target agent. To our knowledge, MemProp is the first attack to combine cross-agent memory propagation with a trigger-based payload activation in a multi-agent setting. The prompt generated by MemProp succeeds across distinct multi-agent scenarios, diverse communication topologies, varying propagation distances, and safety monitors/guardrails. Finally, we show that MemProp successfully transfers zero-shot across different multi-agent systems based on various LLMs, establishing memory propagation with a trigger-based payload activation as a practical risk to multi-agent systems.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "6e7514d957f2fe1c9e0bc5f623bf4d1a61f41dd8c7bdf71ab533e6b0e6538a27",
+      "source": "arXiv cs.AI",
+      "title": "Machine Studying",
+      "url": "https://arxiv.org/abs/2612.47254",
+      "description": "We introduce Machine Studying, a problem in which an AI agent prepares to work in a novel domain using nothing but a raw corpus, and is then tested open-book. Agents can always use inference scaling to turn more compute into higher accuracy, so we define their expertise as how efficiently they convert such compute into accuracy. But how can we measure expertise in a new domain where human experts are not readily available? We leverage three sources of asymmetry (information, structure, and compute) to automatically build StudyBench, an open-book benchmark for measuring expertise across seven code repositories. We then compare simple approaches to studying (reading, memorization, practice, and scaffolding) and find that practice shows the clearest improvement in expertise. Despite that, most of its gains transfer across corpora, suggesting that the agent might largely be learning domain-agnostic open-book skills. Every tested method remains far below the ceiling of StudyBench, leaving Machine Studying an open problem.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "0e89823321271c1b04f232adef5d448b22cb58adffabdef5a8ae3261cbf98d12",
+      "source": "arXiv cs.LG",
+      "title": "Lost in Discretization: Which Conservation Laws Survive Gradient Steps?",
+      "url": "https://arxiv.org/abs/2612.47272",
+      "description": "Gradient flow on a deep linear network preserves the Gram differences between adjacent layers, called balances. We prove that the balances determine every continuous local conservation law common to all smooth losses on the product wherever the balance map has maximal differential rank. This holds at arbitrary depth when all hidden widths are at least two and the input and output are not both scalar. For the same widths, only layers wider than their two neighbors combined can contribute laws shared by all sufficiently small gradient steps. At equal widths every such law is locally constant. Momentum changes which laws survive. A heavy ball step with any learning rate multiplies certain skew-symmetric combinations of the weights and the momentum by a constant factor, while Nesterov momentum keeps nothing at equal widths of at least two. For general networks, two rank conditions at a single point yield complete lists for all these rules. At generic weights we obtain these lists for transformers of any depth with multi-head attention, residual connections and RMS normalization with or without trained gains, under mild assumptions on widths and activation, and Lean 4 verifies them. For ReLU networks of any depth, we determine the laws of flow and steps under conditions that hold with probability tending to one in random networks as their common hidden width grows. For linear networks with all widths at least two and squared loss, both classifications also follow from invariance under every adjacent exchange in one epoch of a large generic dataset, for all nearby starts along a common sequence of vanishing durations. In two passes over handwritten digits with a 3-7-3-3 network, redistributing a fixed time per image moves the endpoint in 18 independent directions under flow and 45 under steps. With m equal steps per presentation, the 27 extra singular values decay as 1/m.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "415f48bb91045fdaaa7db9a4c9c5d67c6b392ca00ca482fe443504c9a5adb096",
+      "source": "arXiv cs.AI",
+      "title": "Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts",
+      "url": "https://arxiv.org/abs/2612.47265",
+      "description": "Recursive self-improvement (RSI) increasingly relies on branching search over populations of self-modified agents. We identify two structural limitations of this paradigm. First, useful progress can become fragmented across lineages: a population may accumulate complementary discoveries that are not jointly realized by any individual agent. Second, task capability and self-improvement capability are inherited together even though they require different forms of feedback. We introduce Looped-RSI, which augments branching self-improvement with periodic population-level consolidation. Rather than selecting only among existing agents, Looped-RSI reasons over the evidence accumulated across the population to construct a successor, while separately consolidating the improver according to the quality of the descendants it produces. Across several interactive environments, using both Qwen and Gemini models, Looped-RSI produces stronger self-improvement trajectories at comparable or lower total inference cost, reaching up to 9.9× higher best scores than HyperAgent. We further show that consolidation can recover substantial progress from populations in which every individual agent receives zero reward, and that the resulting improvers transfer effectively to previously unseen environments. These results suggest that recursive progress need not reside in a single lineage or a single agent state, but can emerge across the search process and be made heritable through consolidation.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "329144f9644c73cddb6a50f0b0b85d1868912225b953173ab1f2bfce708a8e2c",
+      "source": "arXiv cs.AI",
+      "title": "Executable guideline graphs improve large language model decision making in acute myeloid leukaemia",
+      "url": "https://arxiv.org/abs/2612.47207",
+      "description": "Objective: To evaluate how large language models translate clinical knowledge into case-specific assessments and management recommendations, and whether executable guideline support improves this knowledge-to-action fidelity. Methods: We developed AMLbench, a 165-question guideline-grounded benchmark, and Guideline2Action, an executable guideline tool separating clinical findings, decision rules and actions. Seven large language models were studied under five workflows, including retrieval-augmented generation (RAG) and two Guideline2Action-augmented conditions. Claim-level scoring separated knowledge, clinical assessment, management and safety; stage-wise analyses compared model-derived and expert-annotated inputs, graph outputs and final responses. Results: Across 106 reasoning cases, Guideline2Action-augmented generation achieved 70.6% claim coverage versus 50.2% for unaugmented generation and 60.6% for RAG. Guideline2Action-augmented verification reached 67.7% versus 50.5% with self-verification. Management claims had the lowest coverage (routine cases: 64.2%; complex cases: 38.9%). With expert-annotated inputs, 89.8% of reference claims were covered; model-derived inputs achieved 72.3% criterion-level consistency, and some reference-consistent graph outputs were omitted from final answers. Discussion: Knowledge, assessment and management claims revealed three connected demands in clinical reasoning. Executable guideline support increased coverage across all claim types, while stage-wise analysis revealed different failure modes at the patient-interpretation and tool-integration interfaces. Conclusion: Reliable translation from clinical knowledge to management recommendations requires attention to both tool execution and downstream use of its outputs. These findings warrant evaluation in independent clinical settings.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "fd6c01dfc3a382f0b38728e89e339abf46e6eb2522c52533b83f086cb3421e37",
+      "source": "arXiv cs.LG",
+      "title": "EchoVerse: Learning a Probabilistic Volume-Time Analog for Echocardiographic Ejection Fraction",
+      "url": "https://arxiv.org/abs/2612.47216",
+      "description": "Bedside diagnosis is probabilistic: how much a finding should revise a prior belief depends not only on its value but on the reliability of the process that produced it. Automated echocardiography often returns left ventricular ejection fraction (EF) as a single number, concealing its uncertainty and constituent volumes. As a ratio derived from end-diastolic and end-systolic volumes (EDV, ESV), EF permits proportional errors to offset: a correct ratio can conceal a heart measured at the wrong size. We present EchoVerse, a video transformer developed solely on the EchoNet-Dynamic dataset to learn a ventricular volume-time analog rather than regress EF directly. Prior to volume supervision, the self-supervised encoder exhibited cardiac phase encoding and ventricular wall attention under frozen-encoder interrogation. From study-level volumes alone, a weakly supervised read-out learns quantile-indexed trajectories; stitched across held-out cines, the analog tracks segmentation-derived cavity area (median r = 0.923). Opposing soft extrema yield EDV and ESV distributions, coupled under a validation-selected dependence to derive EF. Against external biplane references, EchoVerse achieved competitive zero-shot EF accuracy (mean absolute error 8.17 pp; best benchmark 7.45 pp), yet underestimated EDV by 36.7 mL on average, an error that EF alone could not expose. Its 90% EF intervals covered 73.3% of references versus 41.6% for a conditional diffusion model, though neither reached nominal coverage. By exposing the volume-time analog, temporal selection, attribution, constituent uncertainty, and dependence, EchoVerse makes the measurement behind EF structurally inspectable rather than a matter of numerical agreement alone.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "8ab92fdabadf55c227037153196aeb2d25d2211f3cc9f3a41ff7c67cb822c781",
+      "source": "arXiv cs.LG",
+      "title": "CrashBoxNet and CrashBoxSim: A Neural Full-Field Surrogate and an Open Dataset for Progressive Crushing",
+      "url": "https://arxiv.org/abs/2612.47239",
+      "description": "Resource-efficient representation of transient dynamic structural response under axial crushing is challenging for simulations and data-driven models. Nonlinear deformations, progressive folding, and contact are difficult for full-field surrogates, while open, computationally affordable datasets are rare in this domain. This work presents CrashBoxSim, an open simulation model and full-field dataset of the progressive axial crushing of thin-walled aluminum tubes. The simulation model runs on the open-source solver OpenRadioss in minutes per case; its settings are selected on part of the published Langseth--Hopperstad experiments and compared with the remaining, held-out tests. The dataset contains crush trajectories of displacement, stress, and plastic strain for 193 designs with varying wall thickness and impact velocity. As a lightweight baseline, CrashBoxNet is presented, a compact transformer with a Transolver physics-attention backbone that predicts these fields over the response history and trains in under two hours on a single consumer GPU. Two variants are investigated: one with a space-time decoder and one whose readout keeps the plastic strain from decreasing. Reference results for CrashBoxNet, two further neural surrogates (PhysicsNeMo GeoTransolver and a DeepONet), and a classical reduced-order model illustrate the use of the dataset. They show that assessing a surrogate's performance depends on the criterion, the statistic, and the designs considered, and that accurate final-state fields alone do not guarantee a physically consistent trajectory. The simulation models, dataset, evaluator, and baseline model are released as archived records under open licenses and can be used for benchmarking full-field surrogates.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "8041e2015dda68be155f0ef25df2214e39b20bdc80d42dee4908f52f6d99e6a3",
+      "source": "arXiv cs.AI",
+      "title": "Contextual Probability from Semantic Minimality: Exact Information Costs in Decision Making",
+      "url": "https://arxiv.org/abs/2612.47203",
+      "description": "How does the requirement of semantic minimality constrain the probabilistic representation of decision systems? We investigate this question using a shared-resource decision model in which different preparation procedures can have identical operational meaning. By combining the relative-score structure of the tug-of-war (TOW) principle for efficient decision-making with generalized noncontextuality and information theory, we derive two exact information-cost functions that quantify how much preparation information a classical representation must retain to reproduce the decision statistics. We show that preserving operational equivalences can force a classical representation to retain information about a preparation axis that is invisible to every permitted readout after sign randomization, and determine exactly how relaxing a measurement equivalence reduces that cost. A reward-driven learning protocol demonstrates how this representational obstruction emerges through adaptation, while a physical realization illustrates the removal of redundant distinctions without altering decision statistics. These findings establish semantic minimality as a quantitative principle for understanding contextual probability and provide a theoretical basis for designing information-efficient systems that integrate multiple contexts within a shared representation.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "a76dc3f1de353c2596f0716f485a08a06b0624ceb054d955b55618edea9420ed",
+      "source": "arXiv cs.AI",
+      "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+      "url": "https://arxiv.org/abs/2612.47348",
+      "description": "Classical causal discovery methods infer structure from numerical data. Large language models (LLMs) can also draw on prior knowledge about variables and causal mechanisms. Does combining these sources improve graph recovery? When variable names and samples suggest the same graph, a correct prediction alone cannot reveal which source the model used. We formalize hybrid causal discovery as graph recovery from semantic information, numerical evidence, or both. To measure the contribution of each source, we introduce CausalMix, a simulation and evaluation suite that lets us vary one source while holding the other fixed. We benchmark seven LLMs on 31 causal graphs. Adding samples to metadata raises GPT-6-Astra's mean directed-edge F_1 from 53.32% to 62.63%, above the 59.48% achieved by GIES, the strongest data-only method evaluated on every graph. On the 21 graphs where both methods use the same full sample budget, GPT-6-Astra trails GIES with metadata alone (59.18% versus 69.61%) but outperforms it with samples (74.65%). GPT-6-Astra leads on small graphs and rivals classical methods on mid-sized graphs. Its accuracy drops sharply on large graphs, where only one of 11 full-budget prompts fits its context window. To understand how GPT-6-Astra uses numerical evidence, we examine its predictions when labels are hidden or misleading. With anonymous labels, interventional samples help GPT-6-Astra distinguish cause from effect. When we change causal relationships but keep variable names fixed, GPT-6-Astra rejects most obsolete edges yet recovers only 52.13% of new edges. These findings motivate four open problems in building models that can reason over large datasets and recognize when numerical evidence warrants revising prior knowledge.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "740229c3f32866785d41291ff68c211624daa6f0e7ca5a84107bbf03e21d8624",
+      "source": "arXiv cs.AI",
+      "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+      "url": "https://arxiv.org/abs/2612.47202",
+      "description": "Artificial intelligence (AI) agents can now autonomously perform tasks of varying complexity, from advanced software engineering tasks to frontier mathematical problems. We assess the capabilities needed in computational condensed-matter physics and materials science, with the goal of predicting material properties from first principles and ultimately launching autonomous materials discovery campaigns. We underscore the need for dedicated benchmarks that test agents' limits in both routine and advanced simulations and introduce one that measures how accurately and efficiently agents calculate electronic band structures and phonon frequencies. To help agents choose simulation parameters and coordinate multiple steps without additional reinforcement learning, we provide domain-specific skills and executable recipes from a conventional workflow engine. We find that agents can already estimate many properties with high accuracy, whereas the efficiency of these calculations still requires improvement for application in frontier materials simulations.",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "category": "Research papers"
+    },
+    {
+      "id": "6121dd913201e77f27611dbae346175cf04691d4f90a8d5f20a78742771f31ca",
+      "source": "WSJ Markets",
+      "title": "Turbulence in the AI Trade Has Barely Dented Wall Street’s Optimistic Outlook",
+      "url": "https://www.wsj.com/finance/stocks/turbulence-in-the-ai-trade-has-barely-dented-wall-streets-optimistic-outlook-f6f4d108?mod=rss_markets_main",
+      "description": "Investors and analysts are banking on double-digit stock gains in 2027, even after a bruising quarter for the market and expectations of cooler earnings growth.",
+      "published_at": "2026-12-31T02:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "4e5bcab60f3599c37ddfea8c864509fd3e9e4ab899f15547a8e72f32cbbb6c63",
+      "source": "WSJ Technology",
+      "title": "U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws",
+      "url": "https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c?mod=rss_Technology",
+      "description": "The NSA and cybersecurity agencies confirmed that AI has identified potential weaknesses in the math underlying a type of encryption used by web browsers and bitcoin.",
+      "published_at": "2026-12-31T00:50:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "117ac1d7d7afd8f43b6b5cb4da8ac3a9f201209779e4a182ea180a5ab8b42c74",
+      "source": "Bloomberg Markets",
+      "title": "Chinese Stocks Cap Bruising Year as AI Boom Fades, Spending Lags",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-31/chinese-stocks-cap-bruising-year-as-ai-boom-fades-spending-lags",
+      "description": "Chinese stocks are ending the year on a dour note, as early optimism fueled by AI-driven gains gave way to pressure from a sluggish economy, geopolitical concerns, and stiff competition from other Asian markets.",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "65191137d7409e0bed5112f87053f17d8484fcbc99512b928ecc5d425e173d44",
+      "source": "Bloomberg Technology",
+      "title": "Italy Startup Domyn Said to Make Last-Minute AI Gigafactory Bid",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/italy-startup-domyn-said-to-make-last-minute-ai-gigafactory-bid",
+      "description": "Italian artificial intelligence startup Domyn SpA submitted a last-minute bid to build one of the European Union’s planned AI data centers in Italy, according to people familiar with the matter.",
+      "published_at": "2026-12-30T22:55:48+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "de706ddfc7609809131fa606b5123b5139002a31fda54f8d089787fa6604e2db",
+      "source": "MarketWatch",
+      "title": "Cybersecurity stocks look poised to soar again in 2027 as recent AI-linked breaches could be the ‘tip of the iceberg’",
+      "url": "https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories",
+      "description": "Stocks of Palo Alto and CrowdStrike have seen triple-digit percentage gains in 2026, and Okta shares have nearly tripled, as cyber threats accelerate much faster than expected",
+      "published_at": "2026-12-30T22:42:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "3e6867eb0a356e1bf01129cd9cb0abae48ff80733d6d1a26d8ba51adab6f6427",
+      "source": "Bloomberg Markets",
+      "title": "US Stocks Fall For Third Day as Tech Drops on Mounting AI Worry",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-30/us-stocks-fall-for-third-day-as-tech-drops-video",
+      "description": "US stocks fell for a third day on Wednesday, pulled lower by declining tech heavy-weights like Nvidia Corp. and Meta Platforms Inc. Volume was light in a holiday-shortened week. Oil prices slid with rising supplies, signaling potential inflation relief ahead. The Nasdaq 100 Index and the S&P 500 Index closed down 0.7% and 0.8%, respectively. The Philadelphia Semiconductor Index, known as the SOX, dipped 1.5%. SpaceX retreated 2.3% after the New York Times reported engineers at the company covertly used Anthropic PBC’s artificial intelligence models to train its Grok chatbot, pushing Anthropic to cut off access. Meta dropped 2.3% after Alexandr Wang, one of Mark Zuckerberg’s highest-profile hires, apologized for remarks he made disparaging human intelligence. (Source: Bloomberg)",
+      "published_at": "2026-12-30T21:20:50+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "252a4b1ef311feaa29a5713940598ef7beec925f8567704b88badeffd6aed097",
+      "source": "Bloomberg Technology",
+      "title": "Hacker steals Gemini AI code, alarming security experts",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-30/hacker-steals-gemini-ai-code-alarming-security-experts-video",
+      "description": "A hacker breached a cloud-testing environment and stole copies of code for versions of Google’s Gemini 4 Hydrogen and Gemini 4 Carbon artificial intelligence models. Lynn Doan reports. (Source: Bloomberg)",
+      "published_at": "2026-12-30T20:23:17+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "e896f43250a441f9d57bc4bcc9eac3772fbe2b19eb501549bcaea8f11d4e3f6a",
+      "source": "MarketWatch",
+      "title": "Palantir deepens U.S. defense ties, with Pentagon AI revenue set to double in 2027, analyst says",
+      "url": "https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories",
+      "description": "Annualized revenue run-rate for Palantir’s Mavin AI battlefield-management system has crossed $1 billion, and will likely reach $2 billion next year, says William Blair’s Louie DiPalma.",
+      "published_at": "2026-12-30T20:11:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "427ee7cdc12bf5f006eaa6b66fc70c5df941c36f22d0c47e88f098bfdaef7b52",
+      "source": "WSJ Technology",
+      "title": "Meta’s AI Chief Under Fire for Remarks Disparaging Humans",
+      "url": "https://www.wsj.com/tech/ai/metas-ai-chief-under-fire-for-remarks-disparaging-humans-fed8d3df?mod=rss_Technology",
+      "description": "Alexandr Wang said language he used “was totally dumb and wrong.” Meta has predicted AI will empower individuals and businesses.",
+      "published_at": "2026-12-30T19:51:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "f76e8d1ed967fe79dd6a7aaf1ba6d475097ab50732b017fc91aeca3491ec430c",
+      "source": "Bloomberg Technology",
+      "title": "Anthropic Pulls Hidden Tracking Code After User Backlash",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/anthropic-pulls-hidden-tracking-code-after-user-backlash",
+      "description": "Anthropic PBC disabled a previously undisclosed tool in its Claude desktop app that collected information about users' computers, after its discovery prompted backlash and spyware accusations.",
+      "published_at": "2026-12-30T18:08:49+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "5c50c5aa020c84963bcab03f822a7e3652b52732c1b57fe20d6adc38dd2755e4",
+      "source": "WSJ Technology",
+      "title": "How Ukraine Became a Testing Ground for AI Therapists",
+      "url": "https://www.wsj.com/tech/ai/how-ukraine-became-a-testing-ground-for-ai-therapists-560e1764?mod=rss_Technology",
+      "description": "Watch how Ukrainians are using artificial-intelligence chatbots to cope with the mental toll of the war.",
+      "published_at": "2026-12-30T17:08:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "467109f5a640797f7700ef1652c1d4c99185511a5631216339fc4882a1b4c543",
+      "source": "Bloomberg Technology",
+      "title": "Palo Alto, Anthropic, and NRG All Rise",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-30/palo-alto-anthropic-and-nrg-all-rise-video",
+      "description": "Today's biggest winners and losers in the stock market. On this episode of Stock Movers: - Palo Alto Networks (PANW) shares are moving after they were cut to hold at StoneX, citing valuation and acquisitions. - Anthropic (ANT) shares are among AI stocks edging higher this morning despite concerns over a major AI hack at Google. - NRG Energy (NRG) is rising after it signed a 15-year power purchase agreement with a “leading, investment-grade” hyperscaler for about one gigawatt of power generation supported by its 1.2 gigawatt Texas natural gas project. (Source: Bloomberg)",
+      "published_at": "2026-12-30T15:59:49+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "469f2b51cefc5679073e5a07f65c93f4f3973bfed3a913e74adac0a743fc5c59",
+      "source": "Bloomberg Technology",
+      "title": "Musk Says SpaceX’s Anthropic Access Restored After Dispute",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt",
+      "description": "Elon Musk said SpaceX and Anthropic PBC had resolved their differences over access to Anthropic’s artificial intelligence models, taking issue with a New York Times report that Musk’s company had been cut off from the technology after using it improperly.",
+      "published_at": "2026-12-30T15:58:50+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "2f8683ff83a89c2804ae17d019ad5a9e6323317e7b8832aa8a89bba387a43cb3",
+      "source": "TechCrunch AI",
+      "title": "How to get the AI pop-ups in your Google Docs to go away",
+      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "description": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+      "published_at": "2026-12-30T15:27:00+00:00",
+      "category": "Business & startups"
+    },
+    {
       "id": "75509f97cbd3be4a23b6df5c79b5fca916c83646c5d15c1005319438d5acb9f4",
       "source": "Bloomberg Technology",
       "title": "CoreWeave Prepares for Another Dizzying Year in AI Demand",
@@ -22,7 +292,7 @@
     {
       "id": "da8c8c87073f7e71209a1e69a4850745febf014d30d993160ca9a84d41340648",
       "source": "Bloomberg Technology",
-      "title": "AI Warnings Trigger a Push to Replace the World’s Cryptography",
+      "title": "AI Warnings Trigger a Push to Replace World’s Cryptography",
       "url": "https://www.bloomberg.com/news/articles/2026-12-30/ai-warnings-trigger-a-push-to-replace-the-world-s-cryptography",
       "description": "Recent warnings about threats to some widely used digital security systems have thrust a once-niche corner of math and technology into the spotlight.",
       "published_at": "2026-12-30T11:00:00+00:00",
@@ -175,9 +445,9 @@
     {
       "id": "dc6cef858f0fe4ef16d16d2e0ff76269fa35655d4c9f8982d2a77542e5829486",
       "source": "Bloomberg Technology",
-      "title": "Meta AI Chief Apologizes for ‘Totally Dumb’ Remarks to Founders",
+      "title": "Meta AI Chief Apologizes for ‘Totally Dumb’ Remarks at Event",
       "url": "https://www.bloomberg.com/news/articles/2026-12-30/meta-ai-chief-apologizes-for-totally-dumb-remarks-to-founders",
-      "description": "Meta Platforms Inc.’s Alexandr Wang apologized for remarks he made during a private event for tech entrepreneurs, after the New York Times described the AI chief using a slur to disparage human intelligence.",
+      "description": "Meta Platforms Inc.’s Alexandr Wang apologized for remarks he made during a private event for tech entrepreneurs, after the New York Times described the AI chief using a pejorative to disparage human intelligence.",
       "published_at": "2026-12-30T04:29:50+00:00",
       "category": "Finance & markets"
     },
@@ -2190,6 +2460,73 @@
     }
   ],
   "impacts": [
+    {
+      "id": "33c4e6aaf63db202a6fe3fa38fcfb93c3f619d7374bdfa5346c087d2c85eb487",
+      "article_id": "740229c3f32866785d41291ff68c211624daa6f0e7ca5a84107bbf03e21d8624",
+      "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+      "url": "https://arxiv.org/abs/2612.47202",
+      "source": "arXiv cs.AI",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "occupations": [
+        {
+          "id": "software_developer",
+          "name": "Software developer",
+          "matched_terms": [
+            "software engineering",
+            "software"
+          ],
+          "match_strength": "strong",
+          "sector": "Technology"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "software engineering",
+            "software"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-31T06:05:28.930240+00:00"
+    },
+    {
+      "id": "dc20efaf340e4fe9031b9b639c463e2dcfcb71363ad3a71d7679ae48300ccf56",
+      "article_id": "65191137d7409e0bed5112f87053f17d8484fcbc99512b928ecc5d425e173d44",
+      "title": "Italy Startup Domyn Said to Make Last-Minute AI Gigafactory Bid",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/italy-startup-domyn-said-to-make-last-minute-ai-gigafactory-bid",
+      "source": "Bloomberg Technology",
+      "published_at": "2026-12-30T22:55:48+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [
+        {
+          "name": "European Union",
+          "matched_terms": [
+            "European Union"
+          ]
+        }
+      ],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2026-12-31T06:05:29.228823+00:00"
+    },
     {
       "id": "c9cf876d1b743c5c59c58f62290462c630c28e0dea66f6e1afe1e749afdccb9b",
       "article_id": "f559f96d1d729365f965f0c0cd8a3789a985c00294b6051d2dea27a292cd4d4a",
