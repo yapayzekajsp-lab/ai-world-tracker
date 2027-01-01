@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-31T06:05:26.712544+00:00",
+  "generated_at": "2027-01-01T06:09:14.089138+00:00",
   "note": "Merged curated rule-based matches; every record, old or new, must pass the current high-confidence rules. Mentions do not prove workplace adoption, automation, or job displacement.",
   "impacts": [
+    {
+      "id": "a3b78f261ac388e9f25b57b0a133c70bcbf5a68f8689d25385a64ce6169a60e2",
+      "article_id": "9d3769e1de725768983fb66ea6f7f79c2a46304104608c081477a6c61ac5f5a6",
+      "title": "AI Chip Supply Constraints May Persist Through 2027: Sandra Rivera",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-31/why-ai-chip-supply-constraints-may-persist-through-2027-video",
+      "source": "Bloomberg Technology",
+      "published_at": "2026-12-31T21:13:22+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "semiconductor",
+            "data center",
+            "ai chip"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2027-01-01T06:09:17.143147+00:00"
+    },
     {
       "id": "33c4e6aaf63db202a6fe3fa38fcfb93c3f619d7374bdfa5346c087d2c85eb487",
       "article_id": "740229c3f32866785d41291ff68c211624daa6f0e7ca5a84107bbf03e21d8624",
@@ -776,6 +802,30 @@
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
       "created_at": "2026-12-20T05:49:42.301004+00:00"
+    },
+    {
+      "id": "3aee38171029ee136230bd71d629a39b4354173ab82436314fcdadecf537b84b",
+      "article_id": "a23a357f4bbd09ad3c21b07b4e6ee3e7351ce799eaf72edffeb5e7250e488b1d",
+      "title": "Ross Perot Jr on AI boom, Data Centers and His Father's Legacy | The David Rubenstein Show",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-17/ross-perot-jr-on-ai-boom-data-centers-and-legacy-video",
+      "source": "Bloomberg Technology",
+      "published_at": "2026-12-17T13:06:03+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2027-01-01T06:09:17.154774+00:00"
     },
     {
       "id": "c19f7dc994e392aa750dbe87ec09762d065a203642c77a227f20e89922704932",

@@ -1,14 +1,24 @@
 {
   "months": [
     {
+      "month": "2027-01",
+      "news": 16,
+      "impacts": 0
+    },
+    {
       "month": "2026-12",
-      "news": 273,
-      "impacts": 32
+      "news": 283,
+      "impacts": 34
     },
     {
       "month": "2026-11",
       "news": 10,
       "impacts": 4
+    },
+    {
+      "month": "2026-10",
+      "news": 1,
+      "impacts": 0
     }
   ]
 }

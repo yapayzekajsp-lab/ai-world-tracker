@@ -2,6 +2,69 @@
   "month": "2026-12",
   "articles": [
     {
+      "id": "9d3769e1de725768983fb66ea6f7f79c2a46304104608c081477a6c61ac5f5a6",
+      "source": "Bloomberg Technology",
+      "title": "AI Chip Supply Constraints May Persist Through 2027: Sandra Rivera",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-31/why-ai-chip-supply-constraints-may-persist-through-2027-video",
+      "description": "Sandra Rivera, an Equinix board member and former executive vice president of Intel's data center and AI group, says semiconductor demand is expected to keep accelerating in 2027, leaving demand well ahead of supply. (Source: Bloomberg)",
+      "published_at": "2026-12-31T21:13:22+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "77cfd1cd23e37cfcb3c26139ee1eae599350467f219270d04a231c41a1553d89",
+      "source": "Bloomberg Technology",
+      "title": "The Year Ahead in AI: More Agents, IPOs and Wake-Up Calls",
+      "url": "https://www.bloomberg.com/news/newsletters/2026-12-31/the-year-ahead-in-ai-more-agents-ipos-and-wake-up-calls",
+      "description": "Here are five predictions for what to expect in 2027",
+      "published_at": "2026-12-31T21:00:01+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "19e64939f7c92cc0a020f7b66bcde434ca4927c72ffa658be84e1b2173a7d815",
+      "source": "Bloomberg Markets",
+      "title": "'Concerned' Over Trump's Pressure on AI Trade, says Gary Gensler",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-31/gary-gensler-concerned-about-trump-s-pressure-on-ai-video",
+      "description": "The S&P 500 is on track for a historically weak year-end. The gauge was down about 1.5% month-to-date as of midday; if it closes out the month with a decline, it will be the first time the S&P 500 dropped in September, October, November and December in data back to 1941. Equities were in line for a “bout of risk aversion” given the tarrifs announcement and rising yields, said RSM chief economist Joseph Brusuelas. “2026 ends much the same as it began, with tariffs causing inflation amid a historic AI-led capex boom.” Gary Gensler, Former SEC Chair and Professor of the Practice of Global Economics and Management at MIT said he is 'concerned' that Trump is putting too much pressure on the AI trade in his final term. (Source: Bloomberg)",
+      "published_at": "2026-12-31T20:43:19+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "b7ad6541b117e2a2c6ccd4546dc2fbde4a86df5dabfe051d07024ffacf28c0b8",
+      "source": "TechCrunch AI",
+      "title": "AI is coming up with math that even experts find strange",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "description": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+      "published_at": "2026-12-31T19:27:58+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "85e54889d3f8ca550aeabe8c3f94edcf70703cb921d8276ad59d1ea4d57f3042",
+      "source": "WSJ Technology",
+      "title": "FAA Inks Deal for Stake in AI Technology Contractor",
+      "url": "https://www.wsj.com/business/airlines/faa-inks-deal-for-stake-in-ai-technology-contractor-cae73411?mod=rss_Technology",
+      "description": "The agreement allows the U.S. government to own up to 10% of startup Air Space Intelligence, the provider of an air-traffic management tool.",
+      "published_at": "2026-12-31T19:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "cf008ea6f15f1ba291dfc34b9d257a5872fd0ebe509dad2f40cf7c6313ee5e1b",
+      "source": "TechCrunch AI",
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "description": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+      "published_at": "2026-12-31T18:30:00+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "2a4bed658955506bf5fa0a82f36f397e6c614f933a59f1410165d3e9f3229d11",
+      "source": "Bloomberg Technology",
+      "title": "Meta Pushes Muse Out Front as AI’s Next Big Thing",
+      "url": "https://www.bloomberg.com/news/newsletters/2026-12-31/meta-pushes-muse-out-front-as-ai-s-next-big-thing",
+      "description": "The company is betting on the consumer AI agent to lead a new way for people to engage online",
+      "published_at": "2026-12-31T12:02:01+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "bf6aef021c9fc863d35387406534e63b4d71886072094eb6a6c9e81da8d82416",
       "source": "arXiv cs.LG",
       "title": "Sketched Influence Is Damped Influence Plus Sketch Noise: What Averaging Projections Can and Cannot Fix",
@@ -486,6 +549,15 @@
       "description": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
       "published_at": "2026-12-30T00:02:26+00:00",
       "category": "Business & startups"
+    },
+    {
+      "id": "6f39456b75c00c80f6578a3baa68c6f9af6011338ba9ebdd10caa794c9880da1",
+      "source": "Hugging Face Blog",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "description": "",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "category": "Open source & tools"
     },
     {
       "id": "b299141d7289401000c07101611230170567b615276796a22c421c95e4ec85e6",
@@ -2099,6 +2171,15 @@
       "category": "Industry & policy"
     },
     {
+      "id": "a23a357f4bbd09ad3c21b07b4e6ee3e7351ce799eaf72edffeb5e7250e488b1d",
+      "source": "Bloomberg Technology",
+      "title": "Ross Perot Jr on AI boom, Data Centers and His Father's Legacy | The David Rubenstein Show",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-17/ross-perot-jr-on-ai-boom-data-centers-and-legacy-video",
+      "description": "Billionaire Texas real estate developer and Hillwood Chairman Ross Perot Jr. discusses the growing demand for AI data centers and why he believes AI will drive the next major wave of global economic growth. Perot Jr. also reflects on what it was like growing up as the son of billionaire businessman and former presidential candidate Ross Perot. He's on this week's episode of The David Rubenstein Show: Peer to Peer Conversations. This interview was recorded October 27 at Bloomberg Invest in Dallas. (Source: Bloomberg)",
+      "published_at": "2026-12-17T13:06:03+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "4d409807ddbeae15097569e5dd2cb4a44cf311b7ae5d09df0402a48dcca57d66",
       "source": "Hugging Face Blog",
       "title": "SmolSwarm: learning to collaborate through self-distillation",
@@ -2378,6 +2459,15 @@
       "category": "Models & research"
     },
     {
+      "id": "44d835422b5689c5d870bbbfcb63aa0dbcc5a54e00221ad3286ca4dec44fe97d",
+      "source": "Bloomberg Markets",
+      "title": "Chanel CEO Leena Nair on Preserving Heritage, AI & Leadership | The David Rubenstein Show",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-10/chanel-ceo-leena-nair-the-david-rubenstein-show-video",
+      "description": "Chanel Global CEO Leena Nair sits down with David Rubenstein to discuss the iconic luxury brand's heritage, business in Asia and billions invested in boutiques, craftsmanship and creative talent. Nair also reflects on her unconventional path to leading one of the world's most recognizable fashion houses, Chanel's approach to AI and its commitment to supporting women and girls through Fondation CHANEL. She's on this week's episode of The David Rubenstein Show: Peer to Peer Conversations. This interview was recorded September 22 in New York. (Source: Bloomberg)",
+      "published_at": "2026-12-10T13:53:22+00:00",
+      "category": "Finance & markets"
+    },
+    {
       "id": "791da1e1b5634089bccd067e2c1828c2997ba68f66ba11b2a118a57be7c485fe",
       "source": "Anthropic News",
       "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -2460,6 +2550,32 @@
     }
   ],
   "impacts": [
+    {
+      "id": "a3b78f261ac388e9f25b57b0a133c70bcbf5a68f8689d25385a64ce6169a60e2",
+      "article_id": "9d3769e1de725768983fb66ea6f7f79c2a46304104608c081477a6c61ac5f5a6",
+      "title": "AI Chip Supply Constraints May Persist Through 2027: Sandra Rivera",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-31/why-ai-chip-supply-constraints-may-persist-through-2027-video",
+      "source": "Bloomberg Technology",
+      "published_at": "2026-12-31T21:13:22+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "semiconductor",
+            "data center",
+            "ai chip"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2027-01-01T06:09:17.143147+00:00"
+    },
     {
       "id": "33c4e6aaf63db202a6fe3fa38fcfb93c3f619d7374bdfa5346c087d2c85eb487",
       "article_id": "740229c3f32866785d41291ff68c211624daa6f0e7ca5a84107bbf03e21d8624",
@@ -3234,6 +3350,30 @@
       "evidence_level": "Pilot/experiment mentioned — scale and outcome unverified",
       "review_status": "approved",
       "created_at": "2026-12-20T05:49:42.301004+00:00"
+    },
+    {
+      "id": "3aee38171029ee136230bd71d629a39b4354173ab82436314fcdadecf537b84b",
+      "article_id": "a23a357f4bbd09ad3c21b07b4e6ee3e7351ce799eaf72edffeb5e7250e488b1d",
+      "title": "Ross Perot Jr on AI boom, Data Centers and His Father's Legacy | The David Rubenstein Show",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-17/ross-perot-jr-on-ai-boom-data-centers-and-legacy-video",
+      "source": "Bloomberg Technology",
+      "published_at": "2026-12-17T13:06:03+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2027-01-01T06:09:17.154774+00:00"
     },
     {
       "id": "c19f7dc994e392aa750dbe87ec09762d065a203642c77a227f20e89922704932",
