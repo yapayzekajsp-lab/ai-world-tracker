@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:09:14.089138+00:00",
+  "generated_at": "2027-01-02T05:54:58.465923+00:00",
   "curation_mode": "automated_rule_based_merge_per_source_cap",
   "articles": [
     {
@@ -8,7 +8,7 @@
       "title": "The Value of Feedback in Measuring Model Regressions",
       "url": "https://arxiv.org/abs/2612.49212",
       "description": "A model can improve overall while becoming less reliable on some questions. We ask how many calls suffice to estimate the average drop in success probability, counting gains as zero. Let ρ bound the frequency of an old success paired with a new failure on a bank of N questions. For rare flips and error proportional to ρ but below ρ/2, one round of feedback attains the minimax order 1/ρ of calls. Planning all calls in advance costs an extra factor of order 1+\\log\\min\\N,1/ρ\\, even given exact aggregate frequencies of paired outcomes. At higher precision, preplanned cost can keep growing with bank size after sequential cost stabilizes. In simulations with newly collected choice probabilities, our two-batch estimator reduces mean RMSE by 17.2% over balanced sampling. Early stopping does better in two free-response studies but can miss nearly all the loss when flips are rare.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -17,7 +17,7 @@
       "title": "Scaling Predictive Coding to Large Language Models",
       "url": "https://arxiv.org/abs/2612.49276",
       "description": "Predictive coding (PC) is a brain-inspired learning algorithm that approximates gradients by letting the activities of a neural network settle to a minimum of an energy, using only local computations. In deep models, however, this relaxation does not converge in practical time, making predictive coding-based transformers limited to two-layer toy models. We address this by noting that (i) the prediction error of every layer can be weighted by any positive factor without changing the update at convergence, allowing us to set these factors from how much the network amplifies the signal up to each layer, computed with local information; and (ii) heavy-ball momentum allows settling to converge with a number of steps that grows at most linearly with depth, making convergence feasible. However, in single precision, the small changes reaching early layers are still lost to rounding. To this end, we show that (iii) storing the response of each layer to the nudge separately from its activity avoids this, either by solving the linearized problem directly (TanPC) or online, without a frozen copy of the forward pass (ΔPC). Both allow the use of PC to pretrain a Qwen3-0.6B language model on 1B tokens to the perplexity of backpropagation, and to train a vision transformer on ImageNet to the same accuracy: by far the largest transformer models trained with PC to date. We also study the performance under hardware non-idealities, and show that this settling also tolerates asynchronous updates, device mismatch, saturation and 3-bit weights.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -26,7 +26,7 @@
       "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
       "url": "https://arxiv.org/abs/2612.49216",
       "description": "Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. Existing vocabulary-reduction methods reduce these costs but typically treat queries independently, overlooking the temporal locality inherent in multi-turn interactions and missing opportunities to reuse LM-head rows across turns. To address this limitation, we formulate the cross-turn LM-head caching problem and introduce SLMCoach, a context-adaptive framework for efficient multi-turn SLM inference. By exploiting contextual continuity across dialogue turns, SLMCoach selectively retains LM-head rows with high reuse potential and incrementally updates a budget-constrained cache, reducing redundant parameter movement across consecutive queries. Empirical evaluations on a multi-turn dialogue benchmark demonstrate that SLMCoach reduces the LM-head footprint by 99.2% and peak GPU memory by 51.5% while maintaining response fidelity relative to full-head inference. At matched response fidelity, SLMCoach further reduces LM-head data movement by 7.5x compared with query-isolated loading. These results highlight the benefit of exploiting cross-turn reuse for resource-constrained SLM inference.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -35,7 +35,7 @@
       "title": "Rigorous Knowledge and Efficient Queries for Trustworthy AI, Proceedings of the 5th Workshop on Logic and Practice of Programming (LPOP)",
       "url": "https://arxiv.org/abs/2612.49312",
       "description": "This proceedings contains abstracts and position papers for the work presented at the fifth Logic and Practice of Programming (LPOP) Workshop. The workshop was held in Lisbon, Portugal, on July 25, 2026, in conjunction with the Federated Logic Conference (FLOC). The focus of this workshop is Rigorous Knowledge and Efficient Queries for Trustworthy AI, with invited talks by Carla Gomes, Fritz Henglein, Anil Nerode, and Moshe Vardi.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -44,7 +44,7 @@
       "title": "Reliability-Aware Neuro-Fuzzy Learning for Multimodal Physiological Signals Under Sensor Failure",
       "url": "https://arxiv.org/abs/2612.49263",
       "description": "How often can fuzzy machine learning change an affect prediction when wearable sensors fail? We analyzed 1,060 windows from 15 WESAD participants using electrocardiography, electrodermal activity, respiration and electromyography. A conditional gate combined two representations of these four signals. One branch encoded 20 physiological descriptors as 100 adaptive Gaussian memberships. The other learned 64 convolutional features from wavelet scalograms. We trained it on participant-level out-of-fold predictions using 105 inner training sets and evaluated intact, missing-sensor and noisy recordings. A margin bound identified 8,019 of 9,540 window-condition cases (84.06%) in which no permissible gate setting could change the equal-fusion decision. The fitted gate changed 210 decisions, correcting 97 errors and introducing 81. Mean participant macro-F1 was 0.63319 versus 0.63241 for equal fusion (difference 0.00078, paired 95% bootstrap interval [-0.00401, 0.00570], two-sided p = 0.765). A separate binary ECG-EDA adaptation attained 55.32% balanced accuracy in 47 paired participants from QoL_Stress. The results identify two limits on reliability weighting. Most decisions were insensitive to the permissible weights, and among the remaining cases the learned rule did not consistently favor the more accurate representation.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -53,7 +53,7 @@
       "title": "On the reliability of introspective self-reports in language models",
       "url": "https://arxiv.org/abs/2612.49305",
       "description": "Language models can report on their internal states, but it is unclear whether these reports reflect internal representations, or expectations communicated via the prompt. This study evaluates the validity of these reports by comparing contrastive activation addition with norm-matched orthogonal sham interventions, and by independently manipulating textual expectations. The experiments are 4,232 evaluation trials and 24 replay trials, in six factorial blocks and a longer comparison of three model checkpoints over 50 additional topics. For the original Qwen engagement experiment, the expectation cue resulted in a probability contrast of 0.620 in the absence of an activation intervention, compared to a neutral target-minus-sham contrast of 0.0067 (95% confidence interval, -0.00002 to 0.0126). For the 50 additional topics, Qwen 0.5B produced steering and ordinal expectation contrasts of 0.0028 and 0.0137 respectively. This latter contrast was boosted to 0.173 by replacing the ordinal cue with a direct statement of expectation, without changing the tasks or reporting questions. The differences of the quantised Qwen 3B checkpoint in steering and expectation were -0.0087 and 0.0992, respectively. Only 2 of the 6 factorial blocks fulfilled both the calibration and response format criteria. Further lexical-transfer and first-order behavioural experiments provided limited evidence of intervention sensitivity but did not establish a reliable introspective reporting mechanism. Our results demonstrate the importance of prompt design, intervention tuning, and response assessment when interpreting language model self-reports as evidence for introspection.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -62,7 +62,7 @@
       "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
       "url": "https://arxiv.org/abs/2612.49295",
       "description": "Recurrent electrical waveforms in fungal mycelia can resemble control signals or recording artifacts. We used this ambiguity to test how language model agents gather evidence before reaching a conclusion. We identified 69 source patterns across four recordings and compared each pattern with the other three recordings, yielding 207 cases. For each case, agents could request the results of six precomputed tests. We evaluated ten open-weight language models under two protocols (4,140 runs). The Ordinary protocol allowed agents to select tests and decide when to stop. The Scientific protocol also required explicit hypotheses, predictions, and updates. We measured both agreement with a predefined evidence rubric and whether the evidence acquired by the agent uniquely determined the reference level. Under the Scientific protocol, agreement rose by 14.0 percentage points for Qwen3.5-9B and 16.9 points for Qwen3.5-27B. Both models stopped prematurely less often and acquired sufficient evidence more often. For Qwen3.5-2B, observed agreement rose by 6.8 points (95% bootstrap interval, -1.0 to +14.5), while evidence sufficiency fell by 29.5 points. Some models also failed more often to return a valid decision. These differences show why agreement, evidence sufficiency, and execution reliability should be evaluated separately. The rubric measures support for a claim within the benchmark and does not establish the biological origin of a waveform.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -71,7 +71,7 @@
       "title": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
       "url": "https://arxiv.org/abs/2612.49238",
       "description": "Can compact latent prediction, learned motor reflexes and episodic planning be decoupled without sacrificing zero-shot transfer? We study this question with OS-JEPA, a modular agent trained in MiniGrid exclusively in empty rooms, with no demonstrations, no hand-coded navigation rules and no test-time weight updates, and find that its reference controller never needs the predictor at control time. A reward-free world model pairs a patch encoder with a gated local predictor (60,680 weights on RGB images). A simplified anticipatory classifier system (ACS2-ego) learns 27 to 35 readable egocentric rules by trial and error in a small empty room, then freezes them. An episodic graph assigns adjacent subgoals to these frozen reflexes and triggers a generic interaction primitive without object labels. On five fresh seeds, evaluated with success criteria fixed in advance, the agent solves 100% of test episodes on all eight non-FourRooms tasks and reaches 64.0% (symbolic) and 66.8% (RGB) on FourRooms, whereas a PPO baseline and a frozen LeJEPA (SIGReg) + PPO baseline trained on the same empty room remain at 0.0% on all DoorKey and Unlock tasks. The only active neural module is the 7,760-weight RGB encoder. Ablations show that a one-step predictor prior degrades control, whereas a softly localised egocentric state removes classifier fragility. Accurate latent prediction and effective control are therefore distinct properties: on safe worlds without costly contact, frozen reflexes and episodic memory suffice, and prediction should matter in risky worlds or imagined rollouts. Full-grid observations, grid-specific engineering and non-matched baseline budgets define the scope of these results.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -80,7 +80,7 @@
       "title": "Explainable Machine Learning for Non-Technical Loss Detection in Power Systems",
       "url": "https://arxiv.org/abs/2612.49254",
       "description": "Non-Technical Losses (NTLs), such as electricity theft or metering irregularities, remain a persistent challenge for power distribution systems, leading to substantial financial losses and operational inefficiencies. In this study, we extend previous work on NTL detection by incorporating explainable machine learning (ML) techniques and evaluating emerging model architectures. Using a real-world dataset from the Hellenic Electricity Distribution Network Operator (HEDNO), we perform an in-depth analysis of consumption data collected from traditional meters. Beyond conventional models, we evaluate the potential of modern transformer-based architectures in capturing complex sequential trends in consumption. A key novelty of this work lies in its focus on explainability: we integrate Shapley values and Permutation Importance to interpret model predictions, offering actionable insights to utility providers and domain experts. Our experimental results demonstrate that ensemble models, particularly CatBoost, achieve strong performance in detecting NTLs, with confirmed NTL cases accounting for over 60% of the highest-risk customers when the number of customers inspected equals 10% of the number of confirmed NTL cases. Furthermore, we show that comparable predictive performance can be maintained using a reduced set of carefully selected features, enhancing both efficiency and explainability.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -89,7 +89,7 @@
       "title": "Every App Is a Gym? Reward Design for Real-World LLM Applications",
       "url": "https://arxiv.org/abs/2612.49334",
       "description": "Reinforcement learning (RL) teaches a model a job only as well as its reward describes that job. We argue that deployed LLM applications are a natural starting point for building such rewards, and study the idea on one task: filling a construction equipment schedule, here for valves. For each equipment type and size, an agent must find the approved manufacturers in a specification, cite the pages that name them, and flag departures from the contractor's standard. We turn the application into a sandboxed practice environment, generate projects whose answers are written first, and build a reward with partial credit, an exact-match term, a citation rule and hard constraints, audited against scripted shortcuts. About an hour of LoRA training takes Inkling-2-Mini from 70.0% to 96.5% exact-cell accuracy on held-out generated projects, against 92.1% for Claude Sonnet 5.5, at about 1/18 of its inference cost. On 20 cells from four public manuals, the trained model reaches 79.4%, against 35.0% for the untrained model and 33.8% for Claude Sonnet 5.5. Without training, the same grader also improves the harness: its citation rule, applied as a filter, lifts Sonnet to 72.5% on real manuals and 96.1% on generated projects, and the untrained model to 78.8%, 0.6 points below the trained model (post hoc; 95% CI [-7.5, 8.6]), so the real-manual gain from training was mainly citation compliance. A filter recovers only cells whose content is already right: on generated projects, training keeps a 20.9-point lead over the filtered untrained model. A good grader is thus the objective for the whole system: the harness from day one, the weights where training matches the work. We outline how platforms could build, audit and improve such rewards. Training is per tenant: no customer's data trains a model that serves another customer. The real test is small; larger tests and ablations will follow.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -98,7 +98,7 @@
       "title": "Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision",
       "url": "https://arxiv.org/abs/2612.49322",
       "description": "Large language models (LLMs) are increasingly used as judges, but relying on a strong model for every judgment is computationally expensive. Selective review reduces this cost by escalating only some judgments from an inexpensive initial model. A central challenge is to identify which judgments will benefit from review, as an uncertain judgment may remain incorrect while an initially correct judgment may be overturned. We propose MONITOR, a lightweight metareasoning framework that allocates review according to its expected improvement in correctness. Trained on paired initial and reviewed outcomes, MONITOR predicts expected gains in correctness, accounting for both error correction and harmful revision. It scores judgments before invoking the reviewer and selects those with the highest predicted gains within a fixed review budget. Comprehensive experiments spanning LLM judgment and text classification demonstrate higher accuracy than routing and cascade baselines at matched review budgets. Across multiple benchmarks, MONITOR matches or exceeds full-review accuracy with substantially fewer strong-model calls.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -107,7 +107,7 @@
       "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
       "url": "https://arxiv.org/abs/2612.49335",
       "description": "Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reasoning, model and decoder, and the losses are behavioral: an unrequested write or a wrong recipient is invisible to perplexity, throughput and often aggregate accuracy. We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit. Across ten preregistered held-out gate runs (8,980 episodes) on an Apple M4 Pro laptop, configuration passes alone trade quality for speed, while passes that change what is computed do not: against the strongest uncompiled baseline, the same 4B model with full reasoning (81.0%), a plan-workflow build of a mixture-of-experts model with 3B active parameters scores 99.7% at 0.21x its median latency, and a distilled 0.8B student 100% at 0.10x. The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stochastic agents. It also passed a student that solved only 21% of three request types it never saw in training, so gates for specialized agents must be stratified by request type.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -116,7 +116,7 @@
       "title": "Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs",
       "url": "https://arxiv.org/abs/2612.49306",
       "description": "Institutional documents present data in tables, charts, maps, and dashboards. In the absence of a suitable metadata schema for these data artifacts, systematic metadata extraction faces a bootstrapping problem: the descriptive fields must first be established by discovering and reconciling concepts across heterogeneous artifacts without a predefined structure to guide the process. We present an artifact-driven, human-in-the-loop methodology that develops an operational schema through explicit, evidence-preserving semantic transformations connected by intermediate knowledge artifacts. Within this workflow, multimodal large language models (LLMs) support artifact interpretation, semantic synthesis, comparison, and standards research, while human experts retain responsibility for conceptual boundaries, operational design, validation, and final refinement decisions. As a case study, we applied the methodology to 210 data snapshots---individual data artifacts extracted from document pages---and evaluated the initial schema on a separate held-out collection. The validation results provided evidence that the initial field inventory was adequate for the tested collections and intended use. We then used relevant standards to refine the schema's terminology and representation, producing the final 37-field Data Snapshot Metadata Schema. The source code is available at https://github.com/worldbank/ai4data/tree/main/experimental/schema-development.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -125,7 +125,7 @@
       "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
       "url": "https://arxiv.org/abs/2612.49247",
       "description": "Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on request (GDPR Art. 17), keep people in control of the agents (AI Act Art. 14), and report incidents on fixed clocks. This paper evaluates every core feature of ZizkaDB, an agent-native compliance database, against those obligations, with eleven experiments on the released software. Of 17 classes of change by a database writer, the server's own check caught 7, the offline verifier 9, and the offline verifier given an export the auditor kept 15; we state the two attacks no check can catch and why. An erasure removed a person from rows, indexes, vectors, caches, logs and later exports, while their bytes stayed in the database files until VACUUM FULL, in the write-ahead log and in earlier backups; we quantify each. Causal chains and past states were rebuilt exactly in all sampled cases. A suspended agent started no further action in 50 trials and stopped within 5 ms at the median; access ended within 8 ms of an identity provider's deprovisioning call. One agent's record of ten million events was verified offline in 189 s with 58 MB of memory. The experiments found five defects, all fixed before publication, including an incident clock that was late for DORA final reports in 8.2% of cases and a verifier that could not see an event hidden as erased. Arize Phoenix and Langfuse, two widely used observability platforms, reported neither edited nor deleted traces and offer no way to check their records independently. All scripts and raw results are published.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -134,7 +134,7 @@
       "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
       "url": "https://arxiv.org/abs/2612.49257",
       "description": "When a language model cannot reproduce a fact, should it search its history or report that the user never supplied it? We formalize prior exposure as membership of an address in a context and separate it from exact recall of the associated value. We derive a storage comparison for idealized addresses and a break-even condition for retrieval under false denials. In preliminary experiments on synthetic English facts, linear probes distinguished supplied from absent facts after exact recall failed. With attention restricted in Qwen3.5-0.8B-Base, probe AUROC fell from 0.944 at 500 filler tokens to 0.802 at 2,000. In Mamba-370M, it reached 0.956 at 8,000 tokens, where the true answer's likelihood alone scored 0.952. These results support a behavioral distinction between exposure and exact recall. They leave open whether a probe can recognize the association independently of residual information about its value.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
     },
     {
@@ -143,8 +143,116 @@
       "title": "A Tale of Two Centers: Understanding and Improving Reward Fine-Tuning of Flow Models",
       "url": "https://arxiv.org/abs/2612.49175",
       "description": "Reward-based fine-tuning is central to aligning flow models and few-step models, improving their performance on downstream tasks. Practical use requires support for rollouts with classifier-free guidance (CFG), off-policy rollouts, and few-step models. CFG substantially improves sample quality, off-policy training allows multiple updates on the same samples, and few-step models enable real-time generation. However, these settings complicate fine-tuning because rollouts are generated by a guided velocity, an earlier policy, or a few large jumps, not by the velocity of the current model. Updates relative to this velocity can add a reward-independent force and destabilize training. Inspired by Score Centering, we formalize two key properties, namely offset invariance and pointwise reward ascent. The former requires the expected update at each intermediate state to vanish when the rewards used for it are equal. The latter requires the update to move each sample in a direction that increases its own reward. We develop two methods, FlowSFC and FlowSEC, that satisfy both properties. They improve the sampling policy by centering each direction before weighting it by the reward. For FlowSFC, we introduce Sampler marginal vector Field Centering (SFC), which centers the flow-matching target at the marginal vector field of the rollout procedure (the sampler), estimated by an auxiliary model. For FlowSEC, we introduce Sampler Endpoint Centering (SEC), which uses each rollout's endpoint and reward as the center for neighboring rollouts. Without an auxiliary model, FlowSEC satisfies offset invariance by construction and pointwise reward ascent to first order. We show that these approaches also encompass several recent methods. Experiments on SD3.5-M and Wan2.1-T2V-1.3B show that both methods train stably with CFG and off-policy rollouts. FlowSEC also achieves strong performance on few-step models.",
-      "published_at": "2027-01-01T05:00:00+00:00",
+      "published_at": "2027-01-02T05:00:00+00:00",
       "category": "Research papers"
+    },
+    {
+      "id": "0eaa27b86d9125915695135b3b18240554bdcca51feed70b7ad5e2ff44e4ff6d",
+      "source": "WSJ Technology",
+      "title": "AI Companies Face Backlash Over Mishandling of User Data",
+      "url": "https://www.wsj.com/tech/ai/ai-companies-face-backlash-over-mishandling-of-user-data-e7187356?mod=rss_Technology",
+      "description": "Privacy failures at Anthropic and OpenAI are prompting some developers to re-examine how cloud-based AI tools collect and share user data.",
+      "published_at": "2027-01-02T04:22:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "ca5324b650f5f0e6ad4a722c462864610858d955d2f7a57b8e9efd8befbbe9ea",
+      "source": "WSJ Technology",
+      "title": "Thinking AI Is a Person Isn’t Just Weird—It’s Risky",
+      "url": "https://www.wsj.com/tech/ai/ai-personhood-philosophy-concerns-e6494a12?mod=rss_Technology",
+      "description": "Concern is growing around the idea that artificial intelligence deserves humanlike rights.",
+      "published_at": "2027-01-02T01:00:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "0dd34824f3f43949a9be4b9d7e6745249cce102a9e1c3dc4ceba81f359cf359f",
+      "source": "Bloomberg Technology",
+      "title": "Anthropic Apologizes for Sharing Claude Chat and Location Data",
+      "url": "https://www.bloomberg.com/news/articles/2027-01-01/anthropic-apologizes-for-sharing-claude-chat-and-location-data",
+      "description": "Anthropic PBC has apologized for sharing chat and location data with an outside vendor following two privacy incidents disclosed in recent days.",
+      "published_at": "2027-01-01T20:12:38+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "b0b94e49732c1880e838401d5288d692fa10801c81abbc0b8a3a4a4d4ad4cca2",
+      "source": "WSJ Technology",
+      "title": "Law Firms Feared an AI Bust. Instead They Got a Boom.",
+      "url": "https://www.wsj.com/tech/ai/law-firms-feared-an-ai-bust-instead-they-got-a-boom-1e6cd1cb?mod=rss_Technology",
+      "description": "From copyright disputes to new data centers, one lawyer described AI work as an “all-you-can-eat buffet,” even as some warning signs are still flashing.",
+      "published_at": "2027-01-01T20:08:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "8d4751b29ec6d946680cbf4408b5b6ca021e9fbf986f16bf60bafb6ba6c8b915",
+      "source": "TechCrunch AI",
+      "title": "How to regain control of your feed if you’re sticking with social media",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "description": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
+      "published_at": "2027-01-01T18:00:00+00:00",
+      "category": "Business & startups"
+    },
+    {
+      "id": "83fbfef8a6b90b3af351df773ec06cb28b4eb179c1eee4172574766b959d79a0",
+      "source": "MarketWatch",
+      "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "description": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
+      "published_at": "2027-01-01T17:45:00+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "7f1e986d464a69bf0ce89fb89b1d92f70252a06a01d88efa57989143a3d60c12",
+      "source": "Bloomberg Technology",
+      "title": "Top Democrat Jeffries Calls for AI Development Pause, FT Says",
+      "url": "https://www.bloomberg.com/news/articles/2027-01-01/top-democrat-jeffries-calls-for-ai-development-pause-ft-says",
+      "description": "Democratic Representative Hakeem Jeffries, who’s poised to become speaker of the US House, called on artificial intelligence companies to pause the development of advanced models, the Financial Times reported.",
+      "published_at": "2027-01-01T17:38:20+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "29ca90c2391974f9044cf7b6eac22b33f6678fd90c137226a6777b8709f32929",
+      "source": "Ars Technica",
+      "title": "Physical AI’s big year came with warning signs of a possible slowdown",
+      "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+      "description": "Physical AI trends to watch are remaking work, war, and robotics supply chains.",
+      "published_at": "2027-01-01T12:00:59+00:00",
+      "category": "General technology"
+    },
+    {
+      "id": "f4e83abd2c290bc6e3c5867cac4535f1edcb2374865ccff301e12c1037b11223",
+      "source": "Bloomberg Technology",
+      "title": "Everybody’s Business: Is OpenAI’s Skydive Worth the Price Tag?",
+      "url": "https://www.bloomberg.com/news/videos/2027-01-01/everybody-s-business-is-openai-s-skydive-worth-the-price-tag",
+      "description": "It was a fast-moving year for agentic AI development. In December, OpenAI rolled out Skydive, which allows you to control your computer with your voice. Panic World co-host Ryan Broderick Ryan Broderick and longtime technology journalist Katie Notopoulos join Max Chafkin on the Everybody’s Business podcast to look back on 2026 and discuss all the best and the worst of the year. (Source: Bloomberg)",
+      "published_at": "2027-01-01T11:47:01+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "c409d2b3aa3296f4bb1ebd5ff6cf9de11967aadcb046526b85844ea897848977",
+      "source": "Bloomberg Technology",
+      "title": "Adani Eyes AI, Compute Services to Expand Beyond Data Centers",
+      "url": "https://www.bloomberg.com/news/articles/2027-01-01/adani-eyes-ai-compute-services-to-expand-beyond-data-centers",
+      "description": "Billionaire Gautam Adani outlined plans to offer artificial intelligence models and computing power as services, moving beyond data centers as part of five “generational bets” that will shape his conglomerate’s expansion.",
+      "published_at": "2027-01-01T09:59:13+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "4f434a0cc0470ef617e57db3295955b13f1751f8fc410dbcd81bd6c04cdc7847",
+      "source": "Bloomberg Technology",
+      "title": "China Stresses Safety, Vows to Counter Foreign Curbs in AI Bill",
+      "url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law",
+      "description": "China published a draft of its first comprehensive law governing artificial intelligence, pledging to keep the technology under human control and authorizing Beijing to hit back at “discriminatory” foreign restrictions that undermine the country’s interests.",
+      "published_at": "2027-01-01T07:47:57+00:00",
+      "category": "Finance & markets"
+    },
+    {
+      "id": "82dcf9b67c1b5fe042690cafd97330805f1a170d41cab3395b9dbb2b2cb46986",
+      "source": "Bloomberg Markets",
+      "title": "Wall Street’s 2027 Risks to Watch Span AI Chaos to Debt Crisis",
+      "url": "https://www.bloomberg.com/news/articles/2027-01-01/wall-street-2027-risks-span-ai-oil-debt-bonds-trump",
+      "description": "Wall Street has plenty of predictions for 2027. It’s the scenarios missing from those forecasts that may prove the most consequential.",
+      "published_at": "2027-01-01T06:15:00+00:00",
+      "category": "Finance & markets"
     },
     {
       "id": "9d3769e1de725768983fb66ea6f7f79c2a46304104608c081477a6c61ac5f5a6",
@@ -379,6 +487,15 @@
       "description": "Chinese stocks are ending the year on a dour note, as early optimism fueled by AI-driven gains gave way to pressure from a sluggish economy, geopolitical concerns, and stiff competition from other Asian markets.",
       "published_at": "2026-12-31T00:00:00+00:00",
       "category": "Finance & markets"
+    },
+    {
+      "id": "6f39456b75c00c80f6578a3baa68c6f9af6011338ba9ebdd10caa794c9880da1",
+      "source": "Hugging Face Blog",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "description": "",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "category": "Open source & tools"
     },
     {
       "id": "65191137d7409e0bed5112f87053f17d8484fcbc99512b928ecc5d425e173d44",
@@ -696,15 +813,6 @@
       "category": "Business & startups"
     },
     {
-      "id": "6f39456b75c00c80f6578a3baa68c6f9af6011338ba9ebdd10caa794c9880da1",
-      "source": "Hugging Face Blog",
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "description": "",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "category": "Open source & tools"
-    },
-    {
       "id": "b299141d7289401000c07101611230170567b615276796a22c421c95e4ec85e6",
       "source": "TechCrunch AI",
       "title": "We dug, we pestered, we published: our favorite scoops of 2026",
@@ -946,114 +1054,6 @@
       "description": "Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
       "published_at": "2026-12-26T21:30:32+00:00",
       "category": "Business & startups"
-    },
-    {
-      "id": "6fabc8c5650c1139e4cde69aecca40270ca6e95baaabed2879b99d8fdbe4380c",
-      "source": "TechCrunch AI",
-      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
-      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-      "description": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
-      "published_at": "2026-12-26T18:25:12+00:00",
-      "category": "Business & startups"
-    },
-    {
-      "id": "498ace7e7129dc1e9430e4317282eb8571d3ff21af8c5d6bd533f8d3c998b77c",
-      "source": "TechCrunch AI",
-      "title": "2026 was the year AI pace-quitting became a thing",
-      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "description": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond.",
-      "published_at": "2026-12-25T23:25:29+00:00",
-      "category": "Business & startups"
-    },
-    {
-      "id": "9da119d5ee88c39fb35a275667dd57de48b4460db1254d28b16de4b3899fcbc7",
-      "source": "arXiv cs.AI",
-      "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
-      "url": "https://arxiv.org/abs/2612.39780",
-      "description": "Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models, we are often interested in what a model learned from its training data, including which organisms contributed sequences, which task it learned and which motifs it recognises. We tested five large language models (LLMs), two frontier and three open-weight, in a Python sandbox that prohibited forward passes and Internet access. We scrambled each target's weights without changing its function and varied the information available to the agent. From weights alone, Opus 5.5 correctly ordered checkpoints in all 54 attempts and identified the type of edit in 69 of 72. Given eight unlabelled references, Opus 5.5 and Fable 5.2 always found both DNA models from the target's training clade but named the clade correctly in only 13 of 36 and 7 of 12 attempts, respectively. Across the five LLMs, clade accuracy rose from 6-50% with transformer blocks alone to 92-100% with one labelled reference per clade. Fable 5.2 recovered the sequence period of all ten models trained with period 5 or 7, and when provided with attention measurements, Fable 5.2 and Opus 5.5 answered correctly on every attempt under both prompts. Across four ESM-2 model sizes, Opus 5.5 recovered 99.6% of the scrambled amino-acid assignments and identified 85% of the top attention heads for residue contacts in the largest model. In this study, we show how to disentangle the contributions of model weights, reference labels and prior knowledge to an agent's interpretation. By linking features such as residue contacts to individual components of biological foundation models, we can turn observations about what these models have learned into measurable hypotheses about how they make predictions.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "9442db640d4795c22ec2498b90265bb97dd7a131003a8640c1dfdec7f430fa95",
-      "source": "arXiv cs.LG",
-      "title": "Scaling Laws of Machine Learning Conference Peer Review",
-      "url": "https://arxiv.org/abs/2612.39915",
-      "description": "Submissions to machine learning conferences have grown exponentially over the past decade. Under this increasing strain, how well does peer review succeed at identifying good papers to accept and strong papers to award? We answer these questions with a model of the review process, grounded in the measurable outcome of how a submission fares if reviewed by two independent committees, and calibrated to real NeurIPS 2014 and 2021 experimental data. The answer depends primarily on how each tier -- Accepted, Spotlight, Oral, Best Papers -- scales with the number of submissions. We find that: (1) The number of submissions in each tier follows a power law in the number of submissions N; (2) Best Papers (N^0) are a lottery among good papers that become ever less meritocratic as submissions grow; (3) Acceptances (N^1.05) are invariant to conference size, but remain coin tosses; (4) Oral or Better (N^0.59) & Spotlight or Better (N^0.70) live in the middle; (5) Chairs give about half of the awards to papers the scores would not pick, usually without saying why; and (6) More reviewers cannot fix the award process, because the chair unilaterally decides. These conclusions are robust to modeling assumptions we tested, including rubric scores, noise distributions, and reviewer inattention. Overall, ML conference peer review is largely a lottery at every tier, and its awards become more of a lottery as conferences grow. Our recommendation is that machine learning conferences should (a) drop the meritocratic facade and allocate acceptances and awards by explicit lottery, or (b) work to reduce the number of submissions, or (c) commit to more independent chair reviewers and test by duplicating award decisions.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "53c4614972f8219ecf36ee9bd3e2a690f772134a9854f7c802a87ef549fc809b",
-      "source": "arXiv cs.AI",
-      "title": "Safe Automated Research",
-      "url": "https://arxiv.org/abs/2612.39815",
-      "description": "As AI systems approach human-level capabilities in reasoning and problem-solving, we face an unprecedented opportunity: the automation of alignment research. This thesis reframes the superalignment problem from controlling superintelligence to creating trustworthy automated research assistants who can work thousands of hours on alignment problems. The key insight is that solving this more immediate challenge enables us to multiply our research capacity by orders of magnitude, transforming our ability to address harder alignment problems. Through three complementary multi-agent approaches, we develop practical frameworks for ensuring automated researchers remain aligned with their intended purpose. First, we introduce Shaper, which demonstrates how less capable systems can influence more sophisticated ones through strategic interaction, achieving 45% higher collective rewards in complex environments. Second, we develop debate protocols that enable verification of AI-generated research outputs, allowing non-expert judges to achieve 88% accuracy in evaluating expert conclusions despite lacking domain knowledge. Finally, we create adaptive monitoring systems for extended deployment, reducing harmful outputs by 80% while maintaining 98% capability through dynamic behavior assessment. These methods are particularly suited to AI research automation, where verification becomes more crucial than specification, temporal robustness prevents gradual drift, and multiplicative safety scales with capability. By focusing on human-level automated researchers rather than abstract superintelligence, this work provides immediate practical value for the critical transition period we now approach. Every improvement in our ability to safely oversee automated researchers directly multiplies our capacity to solve alignment challenges, creating a foundation for bootstrapping our way to more capable systems.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "de988dfe9385c6b426b6f974e1fbf78e15ea499db3872455c6b1d56541a7300e",
-      "source": "arXiv cs.LG",
-      "title": "Quantized Tensor-Train Compressed Neural Operators for 3D Extended-Magnetohydrodynamics Simulation",
-      "url": "https://arxiv.org/abs/2612.39875",
-      "description": "The sparsified time-dependent Fourier neural operator (STFNO) learns the time evolution of coupled multi-field systems of partial differential equations, such as the extended-magnetohydrodynamics equations solved by the fusion code NIMROD, with one small Fourier neural operator (FNO) block per governing equation. For 3D data, the spectral weights of each block nevertheless dominate the model size, because they grow with the cube of the number of Fourier modes and the square of the channel width. We propose two models that compress the operator of each block with a quantized tensor-train (QTT) decomposition: STFNO-QTT, which applies the QTT to the spectral weights, and ST-NO-QTT, which replaces the Fourier-space operator by a real-space kernel represented as a QTT. We compare them with STFNO-TT, which applies the tensor-train (TT) decomposition used in existing tensorized FNOs to the spectral weights of each STFNO block. For one-step prediction on a 3D NIMROD simulation, averaged over several random seeds and train/test splits, STFNO-TT is the most accurate model: its test error is 35% lower than that of the best uncompressed STFNO with 41x fewer parameters. STFNO-QTT and ST-NO-QTT are up to 85 and about 400 times smaller than the uncompressed STFNO, respectively, and remain more accurate than the trivial forecast of unchanged fields, at the cost of a lower accuracy than STFNO-TT and a higher sensitivity to the random seed.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "cbb02be045009ed45462ad81fcfef005fbaf391461f9012c5f88ad5174b26716",
-      "source": "arXiv cs.LG",
-      "title": "Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions",
-      "url": "https://arxiv.org/abs/2612.39812",
-      "description": "Diffusion MRI (dMRI) is a critical non-invasive technique for characterizing white matter integrity. Predicting high angular resolution fiber orientation distribution (FOD) is crucial in clinical practice. Existing learning-based methods enable such FOD angular super resolution task but ignore the spherical-native geometry of FOD. To address this, we first reformulate FOD angular super resolution as a spherical operator learning problem, rather than conventional FOD regression. Based on this, we propose Neural Fiber Operator (NFO), a novel antipodal-symmetry-based neural operator, which efficiently learns the solution operator from FOD while preserving the antipodal symmetry of FOD. To exploit NFO, we design NFONet, a patch-based neural operator model for whole-brain or partial-brain FOD modeling. Extensive experiments are conducted on three complementary diffusion MRI datasets covering in-domain reconstruction, zero-shot generalization to independent cohorts and acquisition protocols, and ex-vivo biological validation. NFO consistently achieves state-of-the-art performance and {a favorable accuracy-efficiency trade-off}. More importantly, NFO demonstrates robust generalization across progressively increasing distribution shifts, suggesting that the learned operator captures intrinsic properties of FOD angular super resolution. These results establish NFO as a principled framework for dMRI reconstruction and FOD modeling, and suggest that learning physically consistent solution operators provides a natural formulation for brain structure. The code is publicly available at: https://github.com/haot2025/NFO.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "6343729905f99038d7ee3021d19ed2ce41aafe024b018861ce1b7c854ab66595",
-      "source": "arXiv cs.AI",
-      "title": "MateriAl: A virtual characterization engineer for short fiber-reinforced composites",
-      "url": "https://arxiv.org/abs/2612.39837",
-      "description": "The composites community is increasingly exploring large language model-assisted knowledge retrieval and agentic simulations, yet much of its data is subject to ITAR/EAR, limiting the use of cloud-based models. We hypothesize that the community can derive most of its agentic value from physics rather than from model scale, and we test this by presenting MateriAl, a virtual characterization engineer for short fiber-reinforced composites. MateriAl pairs a locally deployed mixture-of-experts language model with differentiable micromechanics surrogates, a staged physics-constrained inverse solver, and a Fisher Information Matrix-based identifiability analysis. The language model only selects tools and reports results, while all scientific inference is carried out by the physics layer. MateriAl takes in limited experimental data, estimates the missing microstructural and material properties, recommends the next best experiment, and stores every value with provenance metadata in a traceable material card, with no external API calls. Across forward and inverse benchmarks, MateriAl achieved 100 percent tool routing accuracy, with mean absolute percentage errors of 0.18 percent for forward predictions and below 0.42 percent for well-posed inverse problems, and it correctly flagged ambiguous and under-determined inputs. Transferring a material card between two printing systems predicted independently measured thermal expansion coefficients with errors of 12.8 to 22.4 percent. These results show that when the scientific capability of an engineering agent resides in its physics layer, a small, locally deployable language model is sufficient to operate it. We call this automation intelligence: the intelligence is offloaded to decades of physics-based research rather than to the size of frontier models.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "d75d8926063fa9a4d9457995cfaa9bef7129bffb716d6b641830ff4aa5f7bb7f",
-      "source": "arXiv cs.LG",
-      "title": "MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference",
-      "url": "https://arxiv.org/abs/2612.39913",
-      "description": "Masked diffusion models (MDMs) offer a promising alternative to autoregressive language models by enabling parallel token generation. Recent self-correction techniques, such as remasking, can improve generation quality, but their behavior under parallel token updates still remains poorly understood. In particular, the induced transition kernels can deviate from the desired sampling dynamics, undermining the motivation of diffusion-based generation. In this work, we introduce BReSC (Balanced Remasking with Staleness Control), a training-free remasking sampler grounded in a principled Markov chain Monte Carlo (MCMC) viewpoint. We identify two fundamental biases in parallel remasking: drift bias caused by unbalanced transitions, and a staleness bias caused by simultaneously updating coupled tokens from stale contexts. BReSC addresses these biases through an entropy-balanced remasking policy satisfying coordinate-wise detailed balance, together with an online optimization routine that reduces a staleness proxy by suppressing high-interference parallel updates. We theoretically characterize both biases under idealized assumptions, guiding the design of our practical sampler. We benchmark BReSC on OpenWebText unconditional generation and downstream LLaDA tasks against existing baselines.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "4a16f4f015ae5b73b3f3f471ce6e17992d90087a5f9cfeaee13a292ba8b44a13",
-      "source": "arXiv cs.LG",
-      "title": "Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4",
-      "url": "https://arxiv.org/abs/2612.39772",
-      "description": "Linear attention replaces the softmax of a transformer with a dot product, so the whole past fits in a fixed-size state matrix. Recent production models use it in most of their layers. We ask whether such a model can carry out any computation, and prove in Lean 4 that it can. For every partial recursive function f, there is one fixed transformer with a single layer that, given the prompt bos a^n and greedy chain-of-thought decoding over exact rational numbers, halts exactly when f(n) is defined and then outputs f(n) in unary. This holds for vanilla linear attention, normalized linear attention and the delta rule, and halting is undecidable for all three. The proof simulates counter machines one token per step: the last token carries the machine's label, and the attention state holds its counters. A Lean proof of Minsky's theorem links counter machines to the partial recursive functions, and all proofs use only Lean's standard axioms. With fixed precision the same models accept only regular languages, so precision is the resource that must grow. Our constructions need O(log t) bits after t tokens for vanilla and normalized attention, and O(t) bits for the delta rule. We compare the model part by part with deployed linear-attention models and with earlier proofs, and we read unbounded precision as an idealization of competence rather than a defect of the result.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "ebc61cf0582583d38280a0c3a7bd37189f2dfb4ddee22a166360f96c3d1de922",
-      "source": "arXiv cs.LG",
-      "title": "Learning with Erasures",
-      "url": "https://arxiv.org/abs/2612.39885",
-      "description": "We study learning with erasures, where each training sample reveals its label and a random subset of its input coordinates. Each coordinate is retained independently with probability q, and the goal is to predict on fully observed inputs. Which concept classes can be learned from polynomially many such samples, and which admit polynomial-time algorithms? We answer these questions for halfspaces with margin γ on the unit ball in R^d. For fixed q\\in(0,1) and constant accuracy and confidence, we show that the distribution-free sample complexity is \\exp(Θ_q(\\min\\d,1/√(γ)\\)). We give a proper learner with running time polynomial in the dimension and sample size, and prove a matching statistical lower bound against computationally unrestricted, possibly improper learners. The algorithm uses a low-degree convex polynomial loss with unbiased gradient estimates from erased samples. The lower bound combines moment matching with contraction of Hermite components under coordinate erasure. In contrast, we show that access to independent, fully observed unlabeled samples from the same input distribution removes this exponential cost. Our algorithm uses O_q(1/γ^2) erased labeled samples and the same number of clean unlabeled samples.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
-    },
-    {
-      "id": "1387e36085422bd0be40f7f862743a9dc0ecbc221ba3825e809810f277f46e94",
-      "source": "arXiv cs.LG",
-      "title": "Learning Instance-Specific Neural Decision Trees with Hypernetworks",
-      "url": "https://arxiv.org/abs/2612.39928",
-      "description": "Decision trees are widely used for their conceptual simplicity and inherently interpretable rule-based structure. However, their interpretability is typically achieved through a single global model, which can limit predictive performance on complex tabular tasks, compared with modern black-box methods. Moreover, many decision-support applications primarily require explanations of individual predictions, rather than global model understanding. Motivated by this, we introduce Hypernetwork-based Neural Decision Trees (HNDT), an end-to-end framework for learning instance-specific decision trees with hypernetworks. By combining the expressive power of deep neural networks with the interpretability of decision trees, HNDT derives its predictive capacity from a continuum of locally adapted trees rather than a single global tree. Each generated tree operates directly in the original feature space, providing human-readable if--then rules that explain its prediction. Unlike post-hoc explanation methods, HNDT produces intrinsic, rule-based explanations directly from its predictive mechanism, without relying on external approximations. Experiments on diverse tabular benchmarks show that HNDT outperforms linear models and conventional decision trees, while achieving predictive performance comparable to multilayer perceptrons, instance-specific linear predictors, and explainable boosting machines. These results demonstrate the potential of HNDT for accurate and intrinsically interpretable tabular learning.",
-      "published_at": "2026-12-25T05:00:00+00:00",
-      "category": "Research papers"
     }
   ]
 }

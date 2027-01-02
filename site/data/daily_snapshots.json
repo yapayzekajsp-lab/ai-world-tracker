@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:09:14.089138+00:00",
+  "generated_at": "2027-01-02T05:54:58.465923+00:00",
   "definition": {
     "approved_news_count": "Merged curated news published on this date (UTC). Recounted after the day ends; news_complete is false while the day is running.",
     "approved_impact_count": "All merged high-confidence impact records as of this snapshot.",
@@ -182,7 +182,7 @@
     },
     {
       "snapshot_date": "2026-12-30",
-      "approved_news_count": 36,
+      "approved_news_count": 35,
       "approved_impact_count": 34,
       "occupation_topics_count": 4,
       "sector_topics_count": 8,
@@ -190,8 +190,7 @@
       "category_breakdown": {
         "Finance & markets": 17,
         "Business & startups": 2,
-        "Research papers": 16,
-        "Open source & tools": 1
+        "Research papers": 16
       },
       "created_at": "2026-12-30T12:24:02.359720+00:00",
       "definition_version": "v5-ai-filter-revalidated-recounted-days-utc",
@@ -199,7 +198,7 @@
     },
     {
       "snapshot_date": "2026-12-31",
-      "approved_news_count": 26,
+      "approved_news_count": 27,
       "approved_impact_count": 36,
       "occupation_topics_count": 4,
       "sector_topics_count": 8,
@@ -207,7 +206,8 @@
       "category_breakdown": {
         "Finance & markets": 8,
         "Business & startups": 2,
-        "Research papers": 16
+        "Research papers": 16,
+        "Open source & tools": 1
       },
       "created_at": "2026-12-31T06:05:26.712544+00:00",
       "definition_version": "v5-ai-filter-revalidated-recounted-days-utc",
@@ -215,15 +215,32 @@
     },
     {
       "snapshot_date": "2027-01-01",
-      "approved_news_count": 16,
+      "approved_news_count": 10,
       "approved_impact_count": 38,
       "occupation_topics_count": 4,
       "sector_topics_count": 8,
       "country_mentions_count": 6,
       "category_breakdown": {
-        "Research papers": 16
+        "Finance & markets": 8,
+        "Business & startups": 1,
+        "General technology": 1
       },
       "created_at": "2027-01-01T06:09:14.089138+00:00",
+      "definition_version": "v5-ai-filter-revalidated-recounted-days-utc",
+      "news_complete": true
+    },
+    {
+      "snapshot_date": "2027-01-02",
+      "approved_news_count": 18,
+      "approved_impact_count": 41,
+      "occupation_topics_count": 5,
+      "sector_topics_count": 9,
+      "country_mentions_count": 6,
+      "category_breakdown": {
+        "Research papers": 16,
+        "Finance & markets": 2
+      },
+      "created_at": "2027-01-02T05:54:58.465923+00:00",
       "definition_version": "v5-ai-filter-revalidated-recounted-days-utc",
       "news_complete": false
     }

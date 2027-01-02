@@ -236,6 +236,15 @@
       "category": "Finance & markets"
     },
     {
+      "id": "6f39456b75c00c80f6578a3baa68c6f9af6011338ba9ebdd10caa794c9880da1",
+      "source": "Hugging Face Blog",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "description": "",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "category": "Open source & tools"
+    },
+    {
       "id": "65191137d7409e0bed5112f87053f17d8484fcbc99512b928ecc5d425e173d44",
       "source": "Bloomberg Technology",
       "title": "Italy Startup Domyn Said to Make Last-Minute AI Gigafactory Bid",
@@ -549,15 +558,6 @@
       "description": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
       "published_at": "2026-12-30T00:02:26+00:00",
       "category": "Business & startups"
-    },
-    {
-      "id": "6f39456b75c00c80f6578a3baa68c6f9af6011338ba9ebdd10caa794c9880da1",
-      "source": "Hugging Face Blog",
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "description": "",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "category": "Open source & tools"
     },
     {
       "id": "b299141d7289401000c07101611230170567b615276796a22c421c95e4ec85e6",

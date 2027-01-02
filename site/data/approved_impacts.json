@@ -1,7 +1,107 @@
 {
-  "generated_at": "2027-01-01T06:09:14.089138+00:00",
+  "generated_at": "2027-01-02T05:54:58.465923+00:00",
   "note": "Merged curated rule-based matches; every record, old or new, must pass the current high-confidence rules. Mentions do not prove workplace adoption, automation, or job displacement.",
   "impacts": [
+    {
+      "id": "9752f4aa5bcbb3a394178f1aacfc31bffcd07e0689d98b541ea2bfbee4801350",
+      "article_id": "b0b94e49732c1880e838401d5288d692fa10801c81abbc0b8a3a4a4d4ad4cca2",
+      "title": "Law Firms Feared an AI Bust. Instead They Got a Boom.",
+      "url": "https://www.wsj.com/tech/ai/law-firms-feared-an-ai-bust-instead-they-got-a-boom-1e6cd1cb?mod=rss_Technology",
+      "source": "WSJ Technology",
+      "published_at": "2027-01-01T20:08:00+00:00",
+      "occupations": [
+        {
+          "id": "lawyer",
+          "name": "Lawyer",
+          "matched_terms": [
+            "law firm",
+            "lawyer"
+          ],
+          "match_strength": "strong",
+          "sector": "Legal"
+        }
+      ],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        },
+        {
+          "id": "legal",
+          "name": "Legal services",
+          "matched_terms": [
+            "law firm",
+            "lawyer"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2027-01-02T05:55:00.692654+00:00"
+    },
+    {
+      "id": "86ef2e26b6dc319d04e1f11434e8e5f8a670a519445573ef2b23b403d9f24292",
+      "article_id": "29ca90c2391974f9044cf7b6eac22b33f6678fd90c137226a6777b8709f32929",
+      "title": "Physical AI’s big year came with warning signs of a possible slowdown",
+      "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+      "source": "Ars Technica",
+      "published_at": "2027-01-01T12:00:59+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "manufacturing",
+          "name": "Manufacturing",
+          "matched_terms": [
+            "supply chain"
+          ],
+          "match_strength": "strong"
+        },
+        {
+          "id": "transport",
+          "name": "Transport & logistics",
+          "matched_terms": [
+            "supply chain"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2027-01-02T05:55:00.663793+00:00"
+    },
+    {
+      "id": "f516d776f7077799da4b375c9cb91f92f9aed11d0004ecd9b93b461d58e44088",
+      "article_id": "c409d2b3aa3296f4bb1ebd5ff6cf9de11967aadcb046526b85844ea897848977",
+      "title": "Adani Eyes AI, Compute Services to Expand Beyond Data Centers",
+      "url": "https://www.bloomberg.com/news/articles/2027-01-01/adani-eyes-ai-compute-services-to-expand-beyond-data-centers",
+      "source": "Bloomberg Technology",
+      "published_at": "2027-01-01T09:59:13+00:00",
+      "occupations": [],
+      "sectors": [
+        {
+          "id": "technology",
+          "name": "Technology",
+          "matched_terms": [
+            "data center"
+          ],
+          "match_strength": "strong"
+        }
+      ],
+      "countries": [],
+      "impact_type": "General AI development",
+      "evidence_level": "General news signal — evidence not established",
+      "review_status": "approved",
+      "created_at": "2027-01-02T05:55:00.678482+00:00"
+    },
     {
       "id": "a3b78f261ac388e9f25b57b0a133c70bcbf5a68f8689d25385a64ce6169a60e2",
       "article_id": "9d3769e1de725768983fb66ea6f7f79c2a46304104608c081477a6c61ac5f5a6",
